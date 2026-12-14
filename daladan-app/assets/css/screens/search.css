@@ -1,0 +1,53 @@
+/* search package: search, filter.  Screen prefix: sr-
+ * Numbers come from the Figma dumps (.work/spec/2-20677.txt, 2-23418.txt); every colour comes from tokens.css, so light and dark share the rules. */
+
+/* ============ search: pinned field + scrolling page + tab bar ============ */
+.sr-head { flex: none; padding: var(--top) var(--pad-x) 0; }                      /* field 345x42 at y 64 */
+.sr-page { padding: 16px var(--pad-x) 24px; }                                      /* title row at y 122, suggestions at y 130 */
+
+/* the field: shared .searchbar (42 px pill) + the green 1 px stroke of the typing states (state class, not :focus, so a deep link / screenshot shows it too) */
+.sr-field { gap: 10px; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s; }
+.sr-field:focus-within, .sr-screen.is-typing .sr-field { box-shadow: inset 0 0 0 1px var(--brand); }
+.sr-field__main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: text; }
+.searchbar .sr-field__ic { flex: none; width: 24px; height: 24px; display: grid; place-items: center; }
+.searchbar .sr-field__ic .ic { color: var(--text-2); }                              /* OVERRIDE of the shared .searchbar .ic (green): the magnifier is grey in this design */
+.sr-input { flex: 1 1 auto; min-width: 0; height: 24px; padding: 0; font-size: var(--fs-17); line-height: 22px; color: var(--text); caret-color: var(--brand); }
+[data-theme="light"] .sr-input:not(:placeholder-shown) { font-size: var(--fs-13); font-weight: var(--fw-bold); }   /* the light frames draw the typed text 13 bold, the dark twins 17 regular (= base): both are kept as designed */
+.sr-sliders { flex: none; width: 24px; height: 24px; display: grid; place-items: center; color: var(--brand); }
+.sr-sliders:active { opacity: .7; }
+
+/* the iOS keyboard is not drawn: while typing the tab bar goes away (it sits under the keyboard in the design) */
+.sr-screen.is-typing .tabbar { display: none; }
+
+/* ============ title rows, word rows (recent / suggestions) ============ */
+.sr-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 26px; }
+.sr-title { font-size: var(--fs-20); font-weight: var(--fw-bold); color: var(--text); }
+.sr-count { font-size: var(--fs-17); font-weight: var(--fw-bold); color: var(--text-2); }
+.sr-sec + .sr-sec { margin-top: 32px; }                                            /* recent list (y 176..358) -> "Ko'p qidirilganlar" title at y 390 */
+.sr-recent .sr-list { margin-top: 28px; }
+.sr-sugg { margin-top: 8px; }
+.sr-titlerow + .pgrid, .sr-pop > .sr-title + .pgrid, .sr-pop > .sr-title + .sr-empty { margin-top: 16px; }
+
+.sr-list { display: flex; flex-direction: column; gap: 8px; }
+.sr-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 30px; padding-bottom: 8px; }
+.sr-row::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); opacity: .5; pointer-events: none; }   /* Figma: 0.5 px stroke = a half-covered pixel row */
+.sr-row__t { flex: 1 1 auto; min-width: 0; padding: 0; font-size: var(--fs-17); line-height: 22px; color: var(--text); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.sr-x { position: relative; flex: none; width: 16px; height: 16px; display: grid; place-items: center; color: var(--text-2); }
+.sr-x::before { content: ''; position: absolute; inset: -9px; }                    /* bigger tap area, same look */
+
+/* active region / district filter (only while a filter is saved) */
+.sr-fchip { margin-bottom: 16px; }
+.sr-fchip .chip { gap: 8px; }
+
+/* ============ "Topilmadi": illustration 240x193 at y 190 + title 24 + text 17 ============ */
+.sr-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 68px; }
+.sr-empty--sm { margin-top: 24px; }
+.sr-empty__img { width: 240px; height: 193px; max-width: none; }
+.sr-empty__txt { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; text-align: center; }
+.sr-empty__title { font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); }
+.sr-empty__text { font-size: var(--fs-17); color: var(--text-2); }
+
+/* ============ filter: title-only header (centred), two selects, CTA 40 px above the bottom ============ */
+.sr-filter .appbar__title { text-align: center; }
+.sr-fpage { display: flex; flex-direction: column; gap: 16px; padding: 24px var(--pad-x); }   /* first label at y 119, second field at y 203 */
+.sr-fcta { flex: none; padding: 0 var(--pad-x) 40px; }                                          /* CTA at y 754..812 */

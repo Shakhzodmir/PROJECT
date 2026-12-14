@@ -1,0 +1,127 @@
+/* screens/public-auth.css - styles of package "public-auth" only (shared pieces live in components.css)
+ * index    = .s-index (screen class) + .ix-*     (design frame 2:66096, 1440 wide; mobile twin 2:84366, 412 wide)
+ * register = .auth--register                      (design frame 2:83592; the shared .auth-* classes do the rest)
+ * login    = shared .auth-* only (reference screen of the foundation) */
+
+/* ================= index ================= */
+/* section rhythm of the design (page y): hero 128 - 945 | features 1009 (gap 64) | kimlar uchun 1881 (64) | courses 2425 (24) | video 3509 (64) | feedback 4318 (56) | footer 4797 (51) */
+.s-index .h-hero { color: var(--text); }
+
+/* ---- hero: title block 850 wide, then the 4 arches (group 1289 x 532, scaled by percentages so the same composition works at every width) ---- */
+.ix-hero { padding-top: 32px; }
+.ix-hero__text { max-width: 850px; margin: 0 auto; text-align: center; }
+.ix-hero__title { font: 600 64px/83px var(--font); color: var(--text); }   /* design 130 % = 83.2: two lines are 166 */
+.ix-hero__lead { margin-top: 16px; font: 400 20px/28px var(--font); color: var(--text); }
+.ix-arches { position: relative; width: 1289px; max-width: 100%; margin-top: 47px; aspect-ratio: 1289 / 532; }   /* the design group is 1289 wide (the column is 1290) */
+.ix-arch { position: absolute; width: 23.274%; height: auto; aspect-ratio: 300 / 420; object-fit: cover; border-radius: 999px; }
+.ix-arch--1 { left: 0; top: 0; }
+.ix-arch--2 { left: 25.601%; top: 21.053%; }
+.ix-arch--3 { left: 51.203%; top: 18.797%; }
+.ix-arch--4 { left: 76.725%; top: 0; }
+
+/* ---- Afzalliklarimiz: gray band, 6 cards (3 x 410, gap 30 / 32). Card = border 1 + padding 15/11 = the design's 16/12 measured from the outer edge ---- */
+.ix-feat { margin-top: 64px; padding: 40px 0; background: var(--gray-fill); }
+.ix-feat__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 30px; margin-top: 32px; }
+.ix-card { display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 308px; padding: 15px 11px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; text-align: center; }
+.ix-card__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-soft); }
+.ix-card__icon .ic { width: 32px; height: 32px; }
+.ix-card__title { font: 600 20px/26px var(--font); color: var(--text); white-space: pre-wrap; }
+.ix-card__text { font: 400 16px/24px var(--font); color: var(--text); }
+@media (min-width: 1440px) { .ix-card--hug { align-self: center; min-height: 0; } }   /* the design lets the third card hug its content (284 px) and centres it in the row */
+
+/* ---- Bu platforma kimlar uchun?: 630 x 400 picture + text, row 440 high ---- */
+.ix-aud { margin-top: 64px; padding: 40px 0; }
+.ix-aud__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: center; min-height: 440px; }
+.ix-aud__img { width: 100%; height: auto; aspect-ratio: 630 / 400; object-fit: cover; border-radius: var(--r-lg); }
+.ix-aud__h { margin-bottom: 43px; font: 600 32px/40px var(--font); color: var(--text); }   /* design: 59 px box (40 line + 19) + 24 gap */
+.ix-aud__p { font: 400 20px/28px var(--font); color: var(--text); }
+
+/* ---- Bizning kurslarimiz: shared course cards, design overrides: thumbnail 300 x 200, row gap 24, centred tabs ---- */
+.ix-courses { margin-top: 24px; padding: 40px 0; }
+.s-index .course-grid { gap: 24px 30px; }
+.s-index .course-card__thumb { aspect-ratio: 3 / 2; }
+.s-index .tabs { justify-content: center; }
+.ix-courses__cta { display: flex; justify-content: center; margin-top: 40px; }
+.ix-cta { padding: 0 8px 0 12px; color: #f5f5f5; }          /* design button 194 x 48: padding 12 / 8 / 12 / 12, gap 8, arrow 20 */
+
+/* ---- Platformadan foydalanish qo'lamasi: poster 1287 x 625 at x = 71 (design offset), play button 64 ---- */
+.ix-video { margin-top: 64px; padding-top: 40px; }
+.ix-poster { position: relative; width: 1287px; max-width: calc(100% + 4px); margin: 40px 0 0 -4px; aspect-ratio: 1287 / 625; overflow: hidden; border-radius: var(--r-lg); background: var(--gray-fill); }
+.ix-poster img { width: 100%; height: 100%; object-fit: cover; }
+.ix-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(0, 0, 0, .75); color: #fff; cursor: pointer; transition: transform .15s, background-color .15s; }
+.ix-play:hover { background: rgba(0, 0, 0, .9); transform: scale(1.08); }
+.ix-play .ic { width: 33px; height: 33px; }
+
+/* ---- Feedback: 4 cards 300 x 260 on gray ---- */
+.ix-fb { margin-top: 56px; padding: 40px 0 91px; }          /* 40 section padding + 51 to the footer */
+.ix-fb__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: 40px; }
+.ix-fb__card { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; border-radius: var(--r-lg); background: var(--gray-fill); text-align: center; }
+.ix-fb__avatar { flex: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.ix-fb__name { font: 600 16px/24px var(--font); color: var(--text); }
+.ix-fb__text { margin-top: 8px; font: 400 14px/20px var(--font); color: var(--text); }
+
+/* ---- below the design width (no tablet frames: interpolated; the 412 px twin is the reference below 560) ---- */
+@media (max-width: 1100px) {
+  .ix-hero__title { font-size: 48px; line-height: 62px; }
+  .ix-aud__h { font-size: 28px; line-height: 36px; margin-bottom: 24px; }
+  .ix-aud__p { font-size: 18px; line-height: 26px; }
+  .ix-fb__row { gap: 20px; }
+}
+@media (max-width: 900px) {
+  .s-index .h-hero { font-size: 32px; line-height: 40px; }
+  .ix-hero { padding-top: 24px; }
+  .ix-hero__title { font-size: 36px; line-height: 44px; }
+  .ix-hero__lead { font-size: 18px; line-height: 26px; }
+  .ix-arches { margin-top: 24px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .ix-feat, .ix-aud, .ix-courses, .ix-video, .ix-fb { margin-top: 24px; }
+  .ix-feat { padding: 24px 0; }
+  .ix-feat__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+  .ix-card { min-height: 0; }
+  .ix-aud { padding: 24px 0; }
+  .ix-aud__row { grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; }
+  .ix-aud__h { font-size: 24px; line-height: 32px; margin-bottom: 8px; }
+  .ix-aud__p { font-size: 16px; line-height: 24px; }
+  .ix-courses { padding: 24px 0; }
+  .s-index .h-hero + .course-block { margin-top: 24px; }
+  .s-index .course-grid { gap: 20px; }
+  .s-index .tabs.ix-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ix-tabs::-webkit-scrollbar { display: none; }
+  .ix-tabs .tab { flex: none; }
+  .ix-courses__cta { margin-top: 24px; }
+  .ix-video { padding-top: 24px; }
+  .ix-poster { width: 100%; max-width: none; margin: 16px 0 0; }
+  .ix-fb { padding: 24px 0; }
+  .ix-fb__row { display: flex; gap: 17px; margin: 16px -16px 0; padding: 0 16px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .ix-fb__card { flex: 0 0 272px; padding: 24px 12px; scroll-snap-align: start; }
+  .ix-fb__avatar { width: 64px; height: 64px; }
+}
+@media (max-width: 560px) {
+  .s-index .h-hero { font-size: 24px; line-height: 32px; }
+  .ix-hero__title { font-size: 28px; line-height: 36px; }
+  .ix-hero__lead { font-size: 16px; line-height: 24px; }
+  .ix-arches { max-width: 368px; }
+  .ix-feat__grid { grid-template-columns: minmax(0, 1fr); }
+  .ix-card__icon { width: 44px; height: 44px; }
+  .ix-card__icon .ic { width: 29px; height: 29px; }
+  .ix-card__title { font-size: 16px; line-height: 24px; }
+  .ix-card__text { font-size: 14px; line-height: 20px; }
+  .ix-aud__img { aspect-ratio: 380 / 234; }
+  .ix-aud__h { font-size: 20px; line-height: 26px; }
+  .ix-aud__p { font-size: 14px; line-height: 20px; }
+  .ix-tabs .tab { min-width: 0; height: 40px; padding: 8px; }
+  .ix-tabs .tab:first-child { min-width: 67px; }
+  .s-index .course-grid { gap: 24px; }
+  .s-index .course-card { flex-direction: row; align-items: flex-start; gap: 8px; padding-bottom: 0; }
+  .s-index .course-card__thumb { flex: none; width: 120px; height: 120px; aspect-ratio: 1; }
+  .s-index .course-card__body { flex: 1 1 auto; min-width: 0; }
+  .s-index .course-card__desc { -webkit-line-clamp: 2; }
+  .ix-poster { aspect-ratio: 380 / 200; border-radius: 8px; }
+  .ix-play { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .ix-play .ic { width: 17px; height: 17px; }
+}
+
+/* ================= register (desktop: the card top sits at y = 147 as in the design frame; the card hugs its content) ================= */
+@media (min-width: 901px) {
+  .auth--register .auth-side { align-items: flex-start; padding-top: clamp(58px, calc(100vh - 877px), 147px); padding-bottom: 0; }
+  .auth--register .auth-aside { top: auto; bottom: 100%; margin: 0 0 16px; }      /* the Demo hint sits above the card (the card is as tall as the window) */
+}

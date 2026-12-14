@@ -1,0 +1,70 @@
+/* tokens.css - design tokens of "Online o'quv markazi" (TOMU), taken from the Figma dumps. Light theme only:
+ * the design has no dark twins, DEMO.theme.init() keeps data-theme="light". Never hard-code these values elsewhere. */
+:root {
+  color-scheme: light;
+
+  /* ---- required by stage.css (screen background, modal / sheet skin) ---- */
+  --bg: #ffffff;
+  --text: #1b1d20;
+  --sheet-bg: #ffffff;
+
+  /* ---- colour ---- */
+  --muted: #758195;            /* labels, placeholders, secondary text */
+  --border: #dcdfe3;           /* inputs, cards, popovers, sidebar */
+  --divider: #e4e7ec;          /* footer divider */
+  --primary: #1d7afc;          /* buttons, links, active tab / sidebar item */
+  --primary-hover: #0c66e4;    /* not drawn in the design: derived */
+  --primary-press: #0055cc;    /* not drawn in the design: derived */
+  --primary-soft: #e9f2ff;     /* active sidebar item, check badges */
+  --primary-dark: #0056c9;     /* check marks on the mobile cards */
+  --danger: #e34935;
+  --danger-hover: #c9372c;
+  --danger-ink: #601e17;       /* confirm text on the logout modal */
+  --success: #22a06b;
+  --star: #ffa500;
+  --icon: #465670;             /* line icons */
+  --gray-btn: #758195;         /* "Orqaga" */
+  --gray-btn-hover: #5f6b7d;
+  --gray-btn-mobile: #8490a1;  /* mobile menu "Tizimdan chiqish" */
+  --gray-fill: #f1f2f4;        /* zoom block, tariff band */
+  --avatar-bg: #8270db;
+  --scrim: rgba(0, 0, 0, .25);
+  --footer-text: #475467;
+  --footer-muted: #667085;
+  --table-head-bg: #fafafc;
+  --table-text: rgba(50, 71, 92, .87);
+  --table-muted: rgba(50, 71, 92, .6);
+  --table-border: rgba(50, 71, 92, .12);
+  --editor-icon: rgba(50, 71, 92, .54);
+  --focus-ring: 0 0 0 3px rgba(29, 122, 252, .18);
+
+  /* ---- type ---- */
+  --font: 'Roboto Variable', Roboto, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;       /* body, buttons, tables */
+  --font-ui: 'Inter Variable', Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;      /* auth, form labels + inputs, tariffs */
+
+  /* ---- shape ---- */
+  --r-sm: 8px;                 /* inputs, buttons, chips, tabs */
+  --r-md: 12px;                /* sidebar items */
+  --r-lg: 16px;                /* cards, popovers, modals */
+  --r-xl: 24px;                /* auth card, auth photo */
+  --shadow-pop: 0 32px 48px -16px rgba(0, 0, 0, .2);                                       /* popover / modal / auth card */
+  --shadow-auth: 0 32px 48px 0 rgba(0, 0, 0, .2);                                          /* auth card (login / register / staff-login) */
+  --shadow-btn: 0 2px 0 rgba(0, 0, 0, .04);
+  --shadow-btn-2: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-card: 0 4px 6px -2px rgba(16, 24, 40, .03), 0 12px 16px -4px rgba(16, 24, 40, .08); /* tariff card */
+  --shadow-table: 0 2px 6px 4px rgba(50, 71, 92, .02), 0 4px 9px 1px rgba(50, 71, 92, .04), 0 2px 9px rgba(50, 71, 92, .06);
+
+  /* ---- layout (desktop design width 1440) ---- */
+  --container: 1290px;         /* public + student body column, starts at x = 75 */
+  --gutter: 75px;
+  --header-h: 96px;            /* public + student header */
+  --sidebar-w: 276px;          /* staff sidebar */
+  --staff-top-h: 76px;         /* staff top bar */
+  --staff-pad-l: 32px;         /* staff body starts at x = 308 */
+  --staff-pad-r: 24px;         /* staff body ends at x = 1416 */
+  --staff-chip-r: 75px;        /* the user chip of the staff top bar ends at x = 1365 */
+}
+
+/* tablets / phones: the same tokens, tighter layout (breakpoint of the hamburger = 900px, see components.css) */
+@media (max-width: 1100px) { :root { --gutter: 32px; --staff-chip-r: 24px; } }
+@media (max-width: 900px)  { :root { --header-h: 56px; --staff-top-h: 56px; --gutter: 16px; --staff-pad-l: 16px; --staff-pad-r: 16px; --staff-chip-r: 16px; } }

@@ -1,0 +1,150 @@
+/* screens/student-cabinet.css - styles of package "student-cabinet" (my courses, course hub, lesson player). Prefix .s-
+ * Numbers come from the Figma dumps (design width 1440): hub 2:66458 / 2:80642, player 2:81006 / 2:81127 / 2:81238, mobile 2:84768 / 2:84843 / 2:85077.
+ * Breakpoints as in components.css: <= 900 = the 412 px mobile frames, <= 560 = narrow phones. */
+
+.s-demo { margin-top: 24px; font: 400 12px/16px var(--font); color: var(--muted); text-align: center; }
+
+/* ================= course title block (hub + player) ================= */
+.s-head { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.s-head__title { font: 600 32px/40px var(--font); color: var(--text); }
+.s-head__link:hover { color: var(--primary); }
+.s-head__desc { max-width: calc(100% - 190px); font: 400 16px/24px var(--font); color: var(--text); }
+.s-head__job { position: absolute; right: 0; top: 26px; min-height: 48px; padding: 0 12px; border-color: var(--primary); color: #f5f5f5; }
+
+/* ================= hub: four cards ================= */
+.s-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 30px; margin-top: 64px; }
+.s-card { position: relative; height: 480px; border-radius: var(--r-lg); background: var(--gray-fill); overflow: hidden; }
+.s-card__title { position: absolute; left: 24px; top: 24px; font: 600 20px/26px var(--font); color: var(--text); }
+/* start state: illustration 120 + gap 24 + button 240x48 = a 240x192 group centred in the card */
+.s-start { position: absolute; left: 50%; top: 50%; width: 240px; display: flex; flex-direction: column; align-items: center; gap: 24px; transform: translate(-50%, -50%); }
+.s-start__art { width: 120px; height: 120px; object-fit: contain; }
+.s-start__btn { width: 240px; min-height: 48px; padding: 0 12px; border-color: var(--primary); color: #f5f5f5; }
+.s-start__btn .ic { width: 24px; height: 24px; }
+/* loaded state: link rows */
+.s-list { position: absolute; left: 0; right: 0; top: 62px; display: flex; flex-direction: column; gap: 8px; }
+.s-list--homework { top: 66px; }
+.s-row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 24px; color: var(--text); font: 600 16px/24px var(--font); }
+a.s-row:hover .s-row__t, .s-grow__main:hover .s-row__t { color: var(--primary); }
+.s-row__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-dot { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; }
+.s-dot .ic { width: 20px; height: 20px; }
+.s-dot--file .ic { width: 16px; height: 16px; }
+/* Video darslar: rows 596x64 in a list that scrolls inside the card (the design clips it after row 5) */
+.s-modules { position: absolute; left: 16px; right: 18px; top: 70px; bottom: 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; overflow-y: auto; scrollbar-width: none; }
+.s-modules::-webkit-scrollbar { display: none; }
+.s-mod { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 16px 24px; border: 1px solid var(--border); border-radius: var(--r-lg); color: var(--text); transition: border-color .15s, background-color .15s; }
+.s-mod:hover { border-color: var(--primary); background: rgba(255, 255, 255, .6); }
+.s-mod__t { font: 600 24px/32px var(--font-ui); white-space: nowrap; }
+.s-mod__meta { display: flex; align-items: center; gap: 16px; font: 400 14px/20px var(--font-ui); white-space: nowrap; }
+.s-mod__meta > span { display: inline-flex; align-items: center; gap: 8px; }
+.s-mod__meta .ic { width: 24px; height: 24px; }
+/* Gramatika: rows 630x50, pencil + trash on the right */
+.s-list--grammar { top: 66px; gap: 4px; }
+.s-grow { display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 24px; }
+.s-grow__main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 100%; color: var(--text); font: 600 16px/24px var(--font); text-align: left; }
+.s-grow__acts { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.s-grow__acts button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; }
+.s-grow__acts button:hover { background: rgba(0, 0, 0, .06); }
+.s-empty { position: absolute; left: 0; right: 0; top: 66px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 24px; text-align: center; color: var(--muted); }
+
+/* ================= hub modals ================= */
+/* notice, frame 2:66550: card 640x640, art 500x375 at y = 34, title 20 (Inter), button 560x50 pinned to the bottom */
+.demo-layer.demo-modal.ui-modal.s-notice .demo-panel { display: flex; flex-direction: column; height: 640px; padding: 40px; }
+.s-notice__in { display: flex; flex-direction: column; align-items: center; }
+.s-notice__art { width: 500px; max-width: 100%; height: 375px; margin-top: -6px; object-fit: contain; }
+.s-notice__title { margin-top: 32px; font: 600 20px/24px var(--font-ui); color: #000; text-align: center; }
+.s-notice .ui-modal-actions { width: 100%; margin-top: auto; }
+.s-notice .ui-modal-actions .btn { flex: 1 1 100%; }
+.s-demo-pill { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--muted); font: 500 12px/16px var(--font); white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); cursor: pointer; }
+.s-demo-pill:hover { color: var(--primary); }
+/* application, frame 2:66649: card 640x480, title 32 + 24, two fields (gap 24), 110 px free space, button 50 */
+.s-apply { min-height: 344px; }
+.s-apply > .btn:last-child { margin-top: auto; }
+.s-apply .field__label { color: var(--text); }
+.s-zoom-note { margin-bottom: 16px; font: 400 16px/24px var(--font); color: var(--text); text-align: center; }
+
+/* ================= lesson player ================= */
+.s-player { margin-top: 64px; }
+.s-player--module { margin-top: 66px; }
+.s-player__h { margin-bottom: 24px; font: 600 24px/32px var(--font); color: var(--text); }
+.s-player__row { display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 30px; align-items: start; }
+.s-lessons { padding-top: 4px; }
+.s-lessons__title { margin-bottom: 16px; font: 600 24px/32px var(--font); color: var(--text); }
+.s-lessons__list { display: flex; flex-direction: column; gap: 16px; }
+.s-lesson { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 8px; border-radius: var(--r-sm); color: var(--text); font: 700 14px/20px var(--font-ui); text-align: left; transition: background-color .15s; }
+.s-lesson .ic { flex: none; width: 24px; height: 24px; }
+.s-lesson__t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-lesson__time { flex: none; font-weight: 400; }
+.s-lesson:hover:not(.is-sel) { background: var(--gray-fill); }
+.s-lesson.is-sel { background: var(--primary-soft); color: var(--primary); }
+.s-lesson.is-lock { cursor: not-allowed; }
+.s-video { position: relative; aspect-ratio: 850 / 600; border-radius: var(--r-lg); background: var(--gray-fill); overflow: hidden; }
+.s-video__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+/* the round button always sits on top of the poster: it also hides the remains of the play button that was baked into the photo */
+.s-video__play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(0, 0, 0, .75); color: #fff; transition: background-color .15s; }
+.s-video__play:hover { background: rgba(0, 0, 0, .88); }
+.s-video__play .ic { width: 32px; height: 32px; }
+.s-video__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 28px 20px 14px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); color: #fff; font: 500 13px/16px var(--font-ui); }
+.s-video__track { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.s-video__fill { display: block; width: 0; height: 100%; background: #fff; }
+.s-video__demo { padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, .25); font-size: 11px; }
+.s-player__next { display: flex; justify-content: center; margin-top: 24px; }
+.s-next { min-height: 40px; padding: 8px 12px 8px 16px; border-color: var(--primary); color: #f5f5f5; }
+
+/* ================= responsive ================= */
+@media (max-width: 1100px) {
+  .s-mod__meta > span + span { display: none; }                /* "77 Lectures" only while the card is wide */
+}
+@media (max-width: 900px) {
+  .s-screen .page-main { padding-top: 24px; padding-bottom: 32px; }
+  .s-head { padding: 0; gap: 8px; }
+  .s-head__title { font-size: 20px; line-height: 26px; }
+  .s-head__desc { max-width: none; font-size: 14px; line-height: 20px; }
+  .s-head__job { position: static; width: 100%; margin-top: 16px; }
+  .s-hub { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+  .s-card { height: 360px; }
+  .s-card.is-loaded { height: auto; padding: 12px; }
+  .s-card.is-loaded .s-card__title { position: static; margin-bottom: 12px; }
+  .s-card.is-loaded .s-list, .s-card.is-loaded .s-modules, .s-card.is-loaded .s-empty { position: static; }
+  .s-list, .s-list--homework, .s-list--grammar { gap: 16px; }
+  .s-list--grammar { gap: 8px; }
+  .s-row { height: 24px; padding: 0; font-size: 14px; line-height: 20px; }
+  .s-dot { width: 24px; height: 24px; }
+  .s-dot .ic { width: 18px; height: 18px; }
+  .s-dot--file .ic { width: 12px; height: 12px; }
+  .s-grow { height: 40px; padding: 0; }
+  .s-grow__main { font-size: 14px; line-height: 20px; }
+  .s-grow__acts { padding: 0; }
+  .s-grow__acts .ic { width: 20px; height: 20px; }
+  .s-modules { max-height: 340px; gap: 12px; padding-bottom: 0; }
+  .s-mod { height: 56px; padding: 12px 16px; }
+  .s-mod__t { font-size: 18px; line-height: 24px; }
+  .s-mod__meta { gap: 8px; font-size: 12px; line-height: 16px; }
+  .s-mod__meta .ic { width: 20px; height: 20px; }
+  .s-empty { padding: 24px 0; }
+  .s-demo { margin-top: 16px; }
+  /* notice, frame 2:85229: card 380x600, art 356x267 */
+  .demo-layer.demo-modal.ui-modal.s-notice .demo-panel { width: min(380px, calc(100vw - 32px)); height: min(600px, calc(100vh - 32px)); padding: 24px; }
+  .s-notice__art { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-top: 0; }
+  .s-notice__title { margin-top: 24px; font: 400 16px/24px var(--font); }
+  .s-notice .ui-modal-actions .btn { min-height: 48px; }
+  .s-apply.form--page { min-height: 0; }
+  .s-apply.form--page .field__label { font-family: var(--font); }
+  /* player: poster 380x218 first, rows 348 wide below it */
+  .s-player, .s-player--module { margin-top: 24px; }
+  .s-player__h { display: none; }
+  .s-player__row { display: flex; flex-direction: column; gap: 16px; }
+  .s-video { order: -1; aspect-ratio: 380 / 218; border-radius: var(--r-sm); }
+  .s-video__play { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .s-video__play .ic { width: 16px; height: 16px; }
+  .s-video__bar { padding: 16px 12px 8px; }
+  .s-lessons { padding: 0 16px; }
+  .s-lessons__title { display: none; }
+  .s-player--module .s-lessons__title { display: block; margin: 0 0 12px -16px; font-size: 20px; line-height: 26px; }
+  .s-next { width: 100%; }
+  .s-player__next { margin-top: 24px; }
+}
+@media (max-width: 560px) {
+  .s-notice__title { font-size: 16px; }
+  .s-lessons { padding: 0 8px; }
+}

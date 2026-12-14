@@ -1,0 +1,112 @@
+/* index.css - page-only rules of index.html (builder: package "home").
+ * Numbers come from the Figma frame "Home" (2:101787, 1440 x 9800): hero 0-700, stats card y=607, sections start at y = 934 / 3238 / 4061 / 5319 /
+ * 6175 / 7323 / 8190 / 8656 (140 px apart), footer y = 9371 (91 px under the contact block).
+ * Prefix: .s-  (s-hero, s-stats, s-port, s-pcard, s-tech, s-faq, s-clients ...). Shared components (service / advantage / news cards, accordion,
+ * contact block, buttons) come from components.css and are NOT restyled here, except the few overrides marked "override" below. */
+
+/* the hero replaces the page-title stub: it starts at y = 0 under the overlay header; 91 px between the contact block and the footer */
+#main { padding-top: 0; padding-bottom: 91px; }
+#afzaliklar { scroll-margin-top: 40px; }
+
+/* ============================ 1. hero ============================ */
+/* 1440 x 700: header (80, floats on top) + 40 gap + content block 1248 x 450 (text column 720 x 340 centred, illustration 417 x 450) + 130 */
+.s-hero {
+  position: relative; min-height: 700px; padding: 120px 0 130px;
+  background: #e8edfc url("../../img/home/hero-bg.jpg") center / cover no-repeat;   /* soft lilac-cyan gradient (30 % image fill in the design) */
+}
+.s-hero__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.s-hero__text { display: flex; flex: 0 1 720px; flex-direction: column; gap: 24px; min-width: 0; }
+.s-hero__title { font-size: clamp(28px, 7.4vw, 40px); font-weight: 700; line-height: var(--lh-130); color: var(--navy); overflow-wrap: anywhere; }
+.s-hero__accent { color: #1654b3; }
+.s-hero__lead { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 8px 0; }
+.s-hero__lead p { font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+.s-hero__btn { font-weight: 500; --ls: .02em; }                      /* override: this Large button is Medium / 2 % in the design (140 x 64), the kit default is Bold / 1 % */
+.s-hero__art { flex: 0 1 417px; width: 417px; min-width: 240px; height: auto; aspect-ratio: 417 / 450; object-fit: contain; }
+@media (min-width: 1200px) { .s-hero__title { position: relative; top: 1px; } }   /* text nudge, see base.css */
+
+/* ============================ 2. stats card ============================ */
+/* 1248 x 187, r16, shadow, 4 columns of 282 (gap 24), padding 24 / 24 / 32 / 24; overlaps the hero by 93 px (card y = 607) */
+.s-stats {
+  position: relative; z-index: 2; margin-top: -93px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; padding: 24px 24px 32px;
+  border-radius: var(--r-16); background: #fff; box-shadow: var(--shadow-stats);
+}
+.s-stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.s-stat__num { font-size: var(--fs-64); font-weight: 600; line-height: var(--lh-130); color: var(--navy); }
+.s-stat__cap { font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+
+/* ============================ sections ============================ */
+.s-sec { margin-top: var(--section-gap); }
+.s-sec > .section-title { margin-bottom: var(--title-gap); }
+
+/* ============================ 3. portfolio ============================ */
+/* the design frame is 1250 wide (2 px wider than the 1248 column): same at >= 1440 so the right-hand text and the second card column sit on the design x */
+@media (min-width: 1440px) { .s-port { margin-right: -2px; } }
+.s-port__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 48px; margin-bottom: var(--title-gap); }
+.s-port__lead { flex: 0 1 612px; font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+.s-port__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--row-gap) var(--grid-gap); }
+.s-port__more { display: flex; justify-content: center; margin-top: var(--title-gap); }
+@media (max-width: 699px) { .s-port__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* big portfolio card (613 x 610): cover 613 x 500 r16 + 8 + title 32 (42) + 8 + text box 52 (2 lines, ellipsis) */
+.s-pcard { display: flex; flex-direction: column; gap: 8px; color: inherit; text-align: left; }
+.s-pcard__img { display: block; width: 100%; height: auto; aspect-ratio: 613 / 500; object-fit: cover; border-radius: var(--r-16); background: var(--tint); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.s-pcard__body { display: flex; flex-direction: column; gap: 8px; }
+.s-pcard__title { font-size: var(--fs-32); font-weight: 600; line-height: var(--lh-130); color: var(--ink); transition: color var(--t-fast) ease; }
+.s-pcard__text {
+  height: 44px; margin-bottom: 8px; overflow: hidden; font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-140); color: var(--text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+a.s-pcard:hover .s-pcard__img { transform: translateY(-3px); box-shadow: var(--shadow-hover); }   /* hover is not designed: the kit's card lift */
+a.s-pcard:hover .s-pcard__title { color: var(--blue); }
+@media (max-width: 767px) { .s-pcard__title { font-size: 26px; } }
+
+/* ============================ 5. technologies ============================ */
+.s-tech .accordion--tech { gap: 32px; }                               /* override: 32 px between the rows on the home page (kit default 16): 338 + 4 x 116 + 4 x 32 = 930 */
+@media (max-width: 899px) { .s-tech .accordion--tech { gap: 16px; } }
+
+/* ============================ 7. FAQ ============================ */
+/* two nested boxes (r32, 2 px #d1e1f9 stroke, 8 px bottom padding each) around the 5 rows; the stroke is drawn ABOVE the rows (as in Figma),
+ * so it is an overlay, not a border (a border would make the rows 8 px narrower and could rewrap the 32 px answer) */
+.s-faq__box { position: relative; padding-bottom: 8px; border-radius: var(--r-32); overflow: hidden; }
+.s-faq__box::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--tint); border-radius: inherit; pointer-events: none; }
+.s-faq .accordion__item:last-child { box-shadow: none; }               /* the last row has no divider in the design */
+
+/* ============================ 10. contact ============================ */
+/* override: in the home frame the panel is 498 px high (form column 418 = 57 + 57 + 168 + 64 + 3 x 24); the kit pulls the first field up by 4 px */
+.s-contact .contact-block__form .field:first-child { margin-bottom: 0; }
+
+/* ============================ 9. clients ============================ */
+/* 5 x 2 tiles of 188 x 80 (the PNGs already carry the tinted tile + radius) and the "100+" counter (188 wide) on the right */
+.s-clients__body { display: grid; grid-template-columns: minmax(0, 1036fr) minmax(0, 188fr); gap: 24px; align-items: start; }
+.s-clients__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px var(--grid-gap); }
+.s-clients__grid img { display: block; width: 100%; height: auto; aspect-ratio: 188 / 80; border-radius: var(--r-16); }
+.s-clients__num { font-size: var(--fs-56); font-weight: 600; line-height: var(--lh-130); color: var(--ink); }
+.s-clients__cap { font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+
+/* ============================ responsive ============================ */
+@media (max-width: 1099px) {
+  .s-hero__art { flex-basis: 340px; width: 340px; }
+}
+@media (max-width: 899px) {
+  /* hero: text on top, illustration under it */
+  .s-hero { min-height: 0; padding: 112px 0 150px; }
+  .s-hero__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .s-hero__text { flex: none; }
+  .s-hero__art { align-self: center; flex: none; width: min(100%, 360px); }
+  .s-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  /* clients: tiles in 3 columns, the counter goes under them */
+  .s-clients__body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .s-clients__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--grid-gap); }
+}
+@media (max-width: 767px) {
+  #main { padding-bottom: 56px; }
+  .s-hero { padding: 104px 0 120px; }
+  .s-stats { margin-top: -72px; padding: 20px 20px 24px; column-gap: 16px; }
+  .s-stat__num { font-size: 44px; }
+  .s-stat__cap { font-size: 14px; }
+  .s-clients__num { font-size: 44px; }
+}
+@media (max-width: 599px) {
+  .s-clients__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}

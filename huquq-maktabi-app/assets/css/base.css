@@ -1,0 +1,83 @@
+/* base.css - reset, typography, form-control reset, focus ring, hidden scrollbars inside the phone stage.
+ * Loaded after stage.css (which owns #stage / #device / .screen / toast / sheet / modal mechanics). */
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; }
+svg { flex: none; vertical-align: middle; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; -webkit-appearance: none; appearance: none; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+table { border-collapse: collapse; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- typography (design: Satoshi 15/20, tracking -0.23px; here Figtree) ---------- */
+#device, #overlays {
+  font-family: var(--font);
+  font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.23px;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+.t-display { font: 700 28px/34px var(--font); letter-spacing: .38px; }      /* login title */
+.t-title   { font: 700 20px/26px var(--font); letter-spacing: 0; }          /* app bar title */
+.t-h2      { font: 700 22px/28px var(--font); letter-spacing: -.26px; }
+.t-h3      { font: 700 16px/24px var(--font); letter-spacing: -.2px; }      /* card titles */
+.t-body    { font: 400 15px/20px var(--font); letter-spacing: -.23px; }
+.t-sm      { font: 400 14px/20px var(--font); letter-spacing: -.15px; }
+.t-helper  { font: 400 13px/18px var(--font); letter-spacing: -.08px; color: var(--text-helper); }
+.t-xs      { font: 400 12px/14px var(--font); letter-spacing: 0; }
+.muted  { color: var(--text-muted); }
+.strong { font-weight: 700; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clamp-2, .clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-2 { -webkit-line-clamp: 2; }
+.clamp-3 { -webkit-line-clamp: 3; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* tiny layout helpers */
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.center { text-align: center; }
+.icon { display: inline-block; flex: none; vertical-align: middle; }
+
+/* ---------- form-control reset ---------- */
+input, select, textarea {
+  font: inherit; color: inherit; letter-spacing: inherit; margin: 0; border: 0; border-radius: 0; background: none; outline: 0;
+  -webkit-appearance: none; appearance: none; width: 100%;
+}
+textarea { resize: none; }
+input::placeholder, textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
+input[type="number"] { -moz-appearance: textfield; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input::-webkit-search-decoration, input::-webkit-search-cancel-button { -webkit-appearance: none; }
+input[type="checkbox"], input[type="radio"] { width: auto; }
+select { cursor: pointer; }
+select option { color: #090a0a; }
+input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--field-bg) inset; -webkit-text-fill-color: var(--text); }
+
+/* ---------- focus ring (keyboard users); fields draw their own ring on the wrapper ---------- */
+:focus { outline: 0; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.input__el:focus-visible, .textarea__el:focus-visible, .otp__box:focus-visible { outline: 0; }
+
+/* ---------- hidden scrollbars inside the phone stage (scrolling still works) ---------- */
+#app, #app *, #overlays, #overlays * { scrollbar-width: none; -ms-overflow-style: none; }
+#app *::-webkit-scrollbar, #overlays *::-webkit-scrollbar, #app::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ---------- iPhone home indicator: bezel only (a real phone-sized window has its own) ---------- */
+@media (min-width: 501px) and (min-height: 521px) {
+  body.demo-phone #device::after {
+    content: ""; position: absolute; left: 50%; bottom: 8px; z-index: 45; width: 134px; height: 5px; margin-left: -67px;
+    border-radius: 3px; background: var(--text); pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

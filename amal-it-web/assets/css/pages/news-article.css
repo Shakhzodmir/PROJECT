@@ -1,0 +1,19 @@
+/* news-article.css - page-only rules of news-article.html (builder: package "content").
+ * Design (1440 px): h1 at y=160, cover 1248x700 (r32) 64 px below it, text 40 px below the cover (20 px / 140 % / #475467, 22 lines = 616 px),
+ * the text ends 91 px above the footer. */
+#main { padding-bottom: 91px; }
+
+.article { display: flex; flex-direction: column; gap: 40px; }
+.article__cover { width: 100%; height: auto; aspect-ratio: 1248 / 700; object-fit: cover; border-radius: var(--r-32); background: var(--tint); }
+.article__text {
+  margin-right: -4px;                                      /* slack: Inter 4.x is ~0.5 % wider than the design's Inter 3.19, line 12 ("... bosqichidir.") fits the 1248 px box in Figma by 2 px (trap 3 in BUILD_NOTES) */
+  font-size: var(--fs-20); font-weight: 500; line-height: var(--lh-140); color: var(--muted); overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) { .article { gap: 32px; } }
+@media (max-width: 767px) {
+  #main { padding-bottom: 56px; }
+  .article { gap: 24px; }
+  .article__cover { border-radius: var(--r-16); }
+  .article__text { font-size: var(--fs-18); }
+}

@@ -1,0 +1,83 @@
+/* screens/staff-courses.css - package "staff-courses": director/courses + admin/courses (page body, add-course modal, Demo strip).
+ * Prefix: .sfc-page (page), .sfc-title/.sfc-head/.sfc-add, .sfc-demo, .sfc-modal/.sfc-upload/.sfc-editor/.sfc-tool (modal "Yangi kurs qo’shish").
+ * Numbers from the Figma dumps (design width 1440, body x = 308..1416):
+ *   director 2:67498 - first heading at y = 132 (shell body starts at y = 100 -> +32), cards at y = 188, "Barcha kurslar" heading at y = 550 (gap 44)
+ *   admin    2:68010 - heading row 48 (heading + button) at y = 116 (+16), cards at y = 188, "Barcha kurslar" heading at y = 530 (gap 24)
+ *   variant  2:68531 - only "Barcha kurslar": heading row 48 at y = 100, tabs / grid 16 px apart, grid rows 16 px apart
+ *   cards 255 x 318 (thumb 160), column gap 30, row gap 24, tabs 112 x 48 gap 8 (all of it comes from the shared .course-card / .tabs). */
+
+.staff-main.sfc-main { padding-bottom: 44px; }
+.sfc-page { display: flex; flex-direction: column; min-width: 0; }
+.sfc-page--director { padding-top: 32px; gap: 44px; }
+.sfc-page--admin { padding-top: 16px; gap: 24px; }
+.sfc-page .course-block { min-width: 0; }
+.sfc-page .course-grid { column-gap: 30px; row-gap: 24px; }
+.sfc-title { font: 600 24px/32px var(--font); color: var(--text); }
+.sfc-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 0; }
+
+/* "Yangi kurs qo’shish": 192 x 48, padding 12, plus icon 24 + 8 + text 136 (design colour of the label is #f5f5f5) */
+.sfc-add { flex: none; min-height: 48px; padding: 0 11px; gap: 8px; color: #f5f5f5; }
+.sfc-add .ic { width: 24px; height: 24px; }
+.sfc-head--all .sfc-add { display: none; }             /* only the variant 2:68531 keeps the button next to "Barcha kurslar" */
+
+/* variant 2:68531 (admin): only the "Barcha kurslar" block */
+.sfc-page--admin.is-all-only { padding-top: 0; gap: 0; }
+.is-all-only .sfc-recent { display: none; }
+.is-all-only .sfc-head--all .sfc-add { display: inline-flex; }
+.is-all-only .sfc-all { gap: 16px; }
+.is-all-only .course-grid { row-gap: 16px; }
+
+/* the card that was just added */
+.course-card.is-added .course-card__thumb { background: var(--gray-fill); }
+
+/* ---------- Demo strip (outside the design area) ---------- */
+.sfc-demo { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border); color: var(--muted); font: 400 12px/16px var(--font); }
+.is-all-only .sfc-demo { margin-top: 32px; }
+.sfc-demo__chip { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); font: 500 12px/16px var(--font); cursor: pointer; }
+.sfc-demo__chip:hover { border-color: var(--primary); color: var(--primary); }
+.sfc-demo__chip[aria-current] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); cursor: default; }
+
+/* ---------- modal "Yangi kurs qo’shish" (640 x 628: title 24/32, fields gap 24, banner box 98, comment box 128, button 50) ---------- */
+.sfc-modal .sfc-form { gap: 24px; }
+.sfc-upload { position: relative; display: flex; align-items: center; justify-content: center; height: 98px; padding: 30px 20px; border: 1px solid var(--table-border); border-radius: 6px; background: #fff center / cover no-repeat; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.sfc-upload:hover { border-color: var(--primary); }
+.sfc-upload:focus-within { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.sfc-upload__btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(50, 71, 92, .08); color: var(--editor-icon); }
+.sfc-upload__btn .ic { width: 24px; height: 24px; }
+.sfc-upload.has-file { border-color: var(--primary); }
+.sfc-upload.has-file .sfc-upload__btn { background: rgba(255, 255, 255, .9); color: var(--primary); }
+.field.has-error .sfc-upload { border-color: var(--danger); }
+.sfc-editor { display: flex; flex-direction: column; height: 128px; padding: 20px; border: 1px solid var(--table-border); border-radius: 6px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.sfc-editor:focus-within { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.sfc-editor__area { flex: 1 1 auto; min-height: 0; overflow-y: auto; font: 400 14px/21px var(--font); letter-spacing: .15px; color: var(--text); outline: none; overflow-wrap: anywhere; }
+.sfc-editor__area:empty::before { content: attr(data-placeholder); color: rgba(50, 71, 92, .38); pointer-events: none; }
+.sfc-editor__tools { flex: none; display: flex; justify-content: flex-end; }
+.sfc-tool { display: grid; place-items: center; width: 28px; height: 28px; padding: 4px; border-radius: 4px; color: var(--editor-icon); cursor: pointer; transition: background-color .15s, color .15s; }
+.sfc-tool:hover { background: var(--gray-fill); }
+.sfc-tool.is-on { background: var(--primary-soft); color: var(--primary); }
+.sfc-tool .ic { width: 20px; height: 20px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  /* 412 px frames: sections have 24 px above and below (48 between), tabs scroll sideways inside their own row */
+  .sfc-page--director, .sfc-page--admin { padding-top: 8px; gap: 48px; }
+  .sfc-page--admin.is-all-only { padding-top: 8px; gap: 0; }
+  .sfc-page .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sfc-page .tabs::-webkit-scrollbar { display: none; }
+  .sfc-page .tab { flex: none; min-width: 0; height: 40px; padding: 8px; }
+  .sfc-page .course-grid { column-gap: 20px; row-gap: 24px; }
+  .sfc-demo { margin-top: 8px; }
+}
+@media (max-width: 560px) {
+  /* mobile twin 2:86412 / 2:86903: horizontal cards - photo 120 x 120 (r16) + text (title 20/26, meta, 2 text lines), gap 24 between cards */
+  .sfc-title { font-size: 22px; line-height: 28px; }
+  .sfc-page .course-grid { row-gap: 24px; }
+  .sfc-page .course-card { flex-direction: row; align-items: flex-start; gap: 8px; padding-bottom: 0; }
+  .sfc-page .course-card__thumb { flex: none; width: 120px; height: 120px; aspect-ratio: auto; }
+  .sfc-page .course-card__body { flex: 1 1 auto; min-width: 0; height: 120px; overflow: hidden; }
+  .sfc-page .course-card__desc { -webkit-line-clamp: 2; }
+  .sfc-add { width: 40px; min-height: 40px; padding: 0; justify-content: center; }
+  .sfc-add__text { display: none; }
+  .sfc-modal .sfc-form { gap: 20px; }
+  .sfc-demo__chip { padding: 5px 12px; }
+}

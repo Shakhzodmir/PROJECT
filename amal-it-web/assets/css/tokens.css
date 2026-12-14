@@ -1,0 +1,109 @@
+/* tokens.css - design tokens of the Amal IT website (taken from the Figma dumps: services, contact, service-web,
+ * portfolio, news-article, about, home hero + stats, button sheet, accordion / FAQ / tab / developer-card sets).
+ * The design has ONE theme (light). There are no dark twins, so no [data-theme="dark"] block and no theme toggle.
+ * Rule: pages and packages use these variables, they never hard-code a colour or a radius. */
+:root {
+  /* ---------- colour: brand + neutrals ---------- */
+  --blue: #1b68e0;            /* brand blue: primary button, icons, active tab */
+  --blue-hover: #1757bd;      /* invented: primary hover  (the design has no hover states) */
+  --blue-press: #134aa0;      /* invented: primary pressed */
+  --tint: #d1e1f9;            /* light blue: tinted button, icon chip, footer divider / logo / copyright */
+  --tint-hover: #c2d6f5;      /* invented: tinted hover */
+  --gray-fill: #f2f4f5;       /* gray button fill */
+  --gray-hover: #e6e9ec;      /* invented: gray hover */
+  --navy: #0b2a5a;            /* logo, page / section titles, header menu */
+  --ink: #05152d;             /* strongest text (card titles, header language), footer background */
+  --text: #394352;            /* body text on cards / paragraphs */
+  --muted: #475467;           /* secondary text: news date + excerpt, accordion / FAQ text, article text */
+  --muted-2: #6c7685;         /* inactive tab */
+  --muted-3: #b5bbc2;         /* role line on the developer card */
+  --label: #040d14;           /* form label + input text */
+  --placeholder: #afafaf;     /* input placeholder (italic) */
+  --req: #1d28fa;             /* required asterisk */
+  --border: #dddedf;          /* input border */
+  --divider: #dadde1;         /* FAQ row divider */
+  --chev: #1c1b1f;            /* accordion chevron */
+  --white: #ffffff;
+  --danger: #d92d20;          /* invented: validation error */
+  --success: #12805c;         /* invented: form success note */
+
+  /* translucent light-blue surfaces (always composited over white in the design) */
+  --tint-20: rgba(209, 225, 249, .2);    /* = #f6f9fe on white: contact panel, open accordion / FAQ row */
+  --tint-35: rgba(209, 225, 249, .35);   /* = #eff5fd on white: advantage card */
+  --tint-50: rgba(209, 225, 249, .5);    /* footer divider, copyright text */
+  /* service card = 20 % layer + 35 % layer stacked (= #e9f1fc on white): use  background: var(--surface-service) */
+  --surface-service: linear-gradient(var(--tint-35), var(--tint-35)) var(--tint-20);
+
+  /* semantic aliases (stage.css / core.js overlays read these three) */
+  --bg: #ffffff;
+  --sheet-bg: #ffffff;
+  --footer-bg: var(--ink);
+
+  /* ---------- typography ---------- */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-alt: 'Public Sans', var(--font);   /* only the header language label ("O'zbek tili") uses it in the design */
+  --ls: .02em;                              /* letter-spacing 2 % on almost every text of the design */
+  --fs-64: 64px;  /* big numbers (stats) */
+  --fs-56: 56px;  /* page title h1 */
+  --fs-48: 48px;  /* section title h2 */
+  --fs-40: 40px;  /* service-card + accordion title */
+  --fs-32: 32px;  /* footer column title, accordion body, portfolio card title (home) */
+  --fs-30: 30px;  /* logo, advantage-card title */
+  --fs-24: 24px;  /* tabs, news title, portfolio title, developer name */
+  --fs-20: 20px;  /* footer links, article / list text */
+  --fs-18: 18px;  /* body text, header menu, buttons */
+  --fs-16: 16px;  /* captions, language label, copyright */
+  --fs-14: 14px;  /* input text */
+  --fs-13: 13px;  /* form label */
+  --lh-130: 1.3;  /* titles */
+  --lh-140: 1.4;  /* body */
+  --lh-150: 1.5;  /* list text of the service-web page */
+
+  /* ---------- radii ---------- */
+  --r-4: 4px;       /* inputs */
+  --r-8: 8px;       /* small button, developer card, portfolio image, news cover on the portfolio page */
+  --r-12: 12px;     /* medium button */
+  --r-16: 16px;     /* large button, icon chip, news cover, accordion, about photo */
+  --r-32: 32px;     /* service / advantage card, contact panel, article cover */
+  --r-full: 999px;  /* flag, round icon */
+
+  /* ---------- shadows ---------- */
+  --shadow-stats: 0 6px 30px rgba(11, 42, 90, .15);   /* home stats card (the only card shadow of the design) */
+  --shadow-dev: 0 8px 24px rgba(0, 0, 0, .25);        /* developer card (hover variant) */
+  --shadow-hover: 0 10px 28px rgba(11, 42, 90, .14);  /* invented: card hover lift */
+  --shadow-pop: 0 18px 48px rgba(5, 21, 45, .28);     /* invented: modal / mobile menu */
+
+  /* ---------- spacing scale (design gaps) ---------- */
+  --sp-4: 4px;  --sp-8: 8px;  --sp-12: 12px;  --sp-16: 16px;  --sp-24: 24px;  --sp-32: 32px;
+  --sp-40: 40px;  --sp-64: 64px;  --sp-96: 96px;  --sp-140: 140px;
+
+  /* ---------- layout ---------- */
+  --container: 1440px;      /* page frame width; content = 1440 - 2 x gutter = 1248 */
+  --gutter: 96px;           /* side padding (shrinks on small windows, see below) */
+  --header-h: 80px;
+  --page-top: 80px;         /* header bottom -> page title (title top = 160 px on every page) */
+  --title-gap: 64px;        /* page title -> first block (297 px from the top of the page) */
+  --section-gap: 140px;     /* gap between big sections on the detail pages */
+  --grid-gap: 24px;         /* column gap of every card grid */
+  --row-gap: 40px;          /* row gap of every card grid */
+
+  /* ---------- motion + z-index ---------- */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: .16s;
+  --z-header: 20;
+  --z-overlay: 100;
+}
+
+/* Figma rounds every line height to whole pixels (18 px x 140 % = 25.2 -> 25, 56 px x 130 % = 72.8 -> 73), so 3 lines of body text are 75 px
+ * high there, not 75.6. Browsers that know round() get the same whole pixels (cards, footer and everything below stay on the design's pixel grid);
+ * the others keep the plain factors above. Use  line-height: var(--lh-140)  on text classes, never a hard-coded factor. */
+@supports (line-height: round(1.3em, 1px)) {
+  :root { --lh-130: round(1.3em, 1px); --lh-140: round(1.4em, 1px); --lh-150: round(1.5em, 1px); }
+}
+
+/* The design only exists at 1440 px. Below that the layout is fluid: gutters and the big type shrink,
+ * the desktop look (>= 1440 px) never changes. */
+@media (max-width: 1199px) { :root { --gutter: 48px; --section-gap: 96px; } }
+@media (max-width: 767px) {
+  :root { --gutter: 20px; --page-top: 40px; --title-gap: 32px; --section-gap: 64px; --row-gap: 24px; }
+}

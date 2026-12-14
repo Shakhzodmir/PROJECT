@@ -1,0 +1,202 @@
+/* components.css - shared UI pieces of "CEFR center".  Markup comes from assets/js/ui.js (window.UI); numbers come from the Figma dumps.
+ * Rules: screens add their own CSS in assets/css/screens/<package>.css with a per-screen prefix (see BUILD_NOTES.md); they only compose these classes.
+ * Stage defaults (backdrop, sheet radius, ...) are overridden HERE, never in stage.css. */
+
+/* ===== phone stage extras ===== */
+/* home indicator: every Figma frame has it; the stage does not draw it (hidden on a real phone-sized window) */
+body.demo-phone #device::after {
+  content: ""; position: absolute; left: 50%; bottom: 8px; z-index: 70; width: 139px; height: 5px;
+  border-radius: 100px; background: #000; transform: translateX(-50%); pointer-events: none;
+}
+body.demo-phone.ind-light #device::after { background: #fff; }
+@media (max-width: 500px), (max-height: 520px) { body.demo-phone #device::after { display: none; } }
+
+/* sheet / modal / toast skins (override stage.css) */
+.demo-backdrop { background: var(--backdrop); }
+.demo-sheet .demo-panel { border-radius: var(--r-sheet) var(--r-sheet) 0 0; box-shadow: var(--shadow-sheet); max-height: 92%; font-family: var(--font); }
+.demo-modal .demo-panel { border-radius: 20px; font-family: var(--font); }
+.demo-toast { font-family: var(--font); }
+
+/* ===== buttons ===== */
+/* .btn is the big orange pill (361 x 52, Figtree 16/24).  Tone: --grey --peach --outline.  Size: --md (48) --sm (40, SF-style 15/20).  Width: full by default, --auto = content. */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex: none;
+  width: 100%; height: var(--ctl-h); padding: 14px 20px; border-radius: var(--r-pill);
+  background: var(--brand); color: var(--text-on-brand);
+  font: 400 16px/24px var(--font); text-align: center; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .08s ease;
+}
+.btn:active { transform: scale(.985); }
+.btn--primary { background: var(--brand); color: var(--text-on-brand); }
+.btn--grey { background: var(--surface-2); color: var(--text-2); }
+.btn--peach { background: var(--brand-soft); color: var(--brand); }
+.btn--outline { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.btn--md { height: 48px; padding-top: 12px; padding-bottom: 12px; }
+.btn--sm { height: 40px; padding: 7px 14px; border-radius: 40px; font: 400 15px/20px var(--font-ui); letter-spacing: -.23px; }
+.btn--auto { display: inline-flex; width: auto; }
+.btn--link { display: inline-flex; width: auto; height: 38px; padding: 0 6px; background: none; color: var(--link); border-radius: 40px; }
+.btn--link:active { transform: none; opacity: .6; }
+/* not allowed / not ready yet: the grey look of the design.  Use aria-disabled (not [disabled]) so a click can still explain why. */
+.btn[aria-disabled="true"], .btn:disabled { background: var(--surface-2); color: var(--text-2); box-shadow: none; cursor: default; transform: none; }
+.btn[aria-disabled="true"]:active { transform: none; }
+
+/* dark "Testni boshlash" pill with the orange chevron chip (362 x 52) */
+.btn-start {
+  position: relative; display: flex; align-items: center; justify-content: center; flex: none;
+  width: 100%; height: var(--ctl-h); border-radius: var(--r-pill); background: var(--slate-pill); color: #fff;
+  font: 400 17px/22px var(--font-ui); letter-spacing: -.43px; cursor: pointer;
+}
+.btn-start__chip { position: absolute; left: 6px; top: 6px; display: flex; align-items: center; justify-content: center; width: 64px; height: 40px; border-radius: var(--r-pill); background: var(--brand-ui); color: #fff; }
+.btn-start:active .btn-start__chip { filter: brightness(.94); }
+
+/* ===== page footer: a CTA pinned under the scroll area (layout:'fixed' screens).  CTAs sit 31-35 px above the bottom edge in the frames (home-indicator zone) ===== */
+.page-foot { flex: none; padding: 0 var(--pad-x) 32px; }
+.page-foot--tab { margin-bottom: var(--tabbar-h); padding-bottom: 16px; }          /* when the tab bar overlays the bottom of the screen */
+
+/* ===== app bar (iOS nav header): back chevron left, centred title, optional right slot ===== */
+.appbar { position: relative; flex: none; display: flex; align-items: center; justify-content: center; height: var(--appbar-h); margin-top: 5px; padding: 6px 56px; }
+.appbar__title { font: 600 17px/22px var(--font-ui); letter-spacing: -.43px; color: var(--text-black); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appbar__back, .appbar__right { position: absolute; top: 6px; height: 44px; display: flex; align-items: center; color: var(--ios-blue); cursor: pointer; }
+.appbar__back { left: 0; width: 49px; padding-left: 16px; }
+.appbar__right { right: 0; min-width: 49px; padding: 0 16px; justify-content: flex-end; }
+
+/* ===== tab bar (Home / My results / Profile) ===== */
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: var(--tabbar-h); padding: 7px 42px 0;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  background: var(--tabbar-bg); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); box-shadow: 0 -1px 0 var(--hairline);
+}
+.tabbar__item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 48px; height: 40px; color: rgba(54, 62, 83, .5); font: 500 10px/12px var(--font-ui); letter-spacing: .12px; white-space: nowrap; cursor: pointer; }   /* "My results" is wider than the 48 px item: it overflows centred, never wraps */
+.tabbar__item[aria-current="page"] { color: var(--brand-ui); }
+.tabbar__ico { display: flex; align-items: center; justify-content: center; width: 48px; height: 24px; }
+.tabbar__ico svg { flex: none; }
+.scroll--tab { padding-bottom: calc(var(--tabbar-h) + 16px); }   /* the bar overlays the scroll area */
+
+/* ===== bottom sheet content (opened with UI.sheet / DEMO.sheet).  Layout: grabber y=6, title row y=14 (30 high), 1 px divider at y=64, body from y=80 ===== */
+.sheet { position: relative; padding-bottom: var(--sheet-pb, 35px); }    /* bottom padding differs per sheet in the design: 31 / 35 / 53 -> UI.sheet({pb}) */
+.sheet__grab { position: absolute; left: 50%; top: 6px; width: 36px; height: 5px; border-radius: 100px; background: var(--grabber); transform: translateX(-50%); }
+.sheet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; height: 65px; padding: 14px 16px 0; border-bottom: 1px solid var(--border); }
+.sheet__title { flex: 1 1 auto; min-width: 0; font: 500 20px/30px var(--font); color: var(--text-black); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.sheet__close { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--close-bg); color: var(--close-fg); cursor: pointer; }
+.sheet--noline .sheet__head { height: 56px; border-bottom: 0; }      /* rule sheet: no divider under the title, body starts 15 px lower than the head */
+.sheet__body { padding: 15px 16px 0; }
+.sheet__list { padding-left: 21px; list-style: disc; font: 400 16px/24px var(--font); letter-spacing: -.016em; color: var(--text-black); }   /* tighter: long Regular lines must break like the design (340 px wide) */
+.sheet__foot { padding: var(--sheet-foot-pt, 16px) 16px 0; }                 /* space between divider and button: 16 (sound) / 24 (language) */
+.sheet__foot--line { margin-top: var(--sheet-gap, 13px); border-top: 1px solid var(--border); }   /* space between the last row and the divider: 13 (sound) / 25 (language) */
+
+/* ===== form fields ===== */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field__label { font: 500 16px/24px var(--font); color: var(--text); }
+.field__hint { font: 400 12px/14px var(--font); color: var(--text-3); }
+.field--error .input { border-color: var(--danger); }
+.field--error .field__hint { color: var(--danger); }
+/* .input: pill, 1 px border; the HEIGHT COMES FROM THE CONTENT like in the design (text 24 -> 50 px, 14/20 text -> 48 px, "Add" link 22 -> 50 px, 24 px icon -> 52 px).
+ * Default = profile-info look (16/24, text starts at x=16).  --sm = sign-up profile (14/20, grey placeholder).  --phone = sign-up phone ("+998" prefix + divider, 50 high). */
+.input {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 15px;
+  border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--text-2);
+  font: 400 16px/24px var(--font); text-align: left; transition: border-color .15s ease;
+}
+.input:focus-within { border-color: var(--brand); }
+.input__el { flex: 1 1 auto; min-width: 0; width: 100%; height: 24px; padding: 0; font: inherit; line-height: 24px; color: inherit; background: none; }
+.input__el::placeholder { color: var(--text-2); }
+.input--sm { padding: 13px 19px; font-size: 14px; line-height: 20px; }
+.input--sm .input__el { height: 20px; line-height: 20px; }
+.input--sm .input__el::placeholder, .input--sm .input__ph { color: var(--text-3); }
+.input--phone { padding: 12px 20px; gap: 8px; }
+.input__prefix { flex: none; font: 500 16px/24px var(--font); color: var(--text); }
+.input__sep { flex: none; width: 1px; height: 24px; background: var(--border); }
+.input__ph { flex: 1 1 auto; min-width: 0; color: var(--text-2); }
+.input__ph.is-filled { color: var(--text); }
+.input__val { flex: 1 1 auto; min-width: 0; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.input__ico { display: flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--icon); }
+.input__add { flex: none; font: 400 17px/22px var(--font-ui); letter-spacing: -.43px; color: var(--link); cursor: pointer; }
+.input--btn { cursor: pointer; }
+textarea.input__el { height: auto; min-height: 96px; padding: 0; line-height: 24px; resize: none; }
+.input--area { align-items: flex-start; border-radius: var(--r-card); }
+
+/* ===== switch (iOS, 51 x 31) ===== */
+.switch { position: relative; flex: none; width: 51px; height: 31px; border-radius: var(--r-pill); background: var(--switch-off); cursor: pointer; transition: background-color .2s ease; }
+.switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-knob); transition: transform .2s ease; }
+.switch[aria-checked="true"] { background: var(--brand); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 32px; font: 400 16px/24px var(--font); color: var(--text-black); }
+
+/* ===== radio row (language list) ===== */
+.radio-row { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; text-align: left; font: 400 16px/24px var(--font); color: var(--text-black); cursor: pointer; }
+.radio-row__dot { display: flex; flex: none; width: 16px; height: 16px; color: var(--icon); }
+.radio-row__dot .on { display: none; }
+.radio-row[aria-checked="true"] .radio-row__dot { color: var(--brand); }
+.radio-row[aria-checked="true"] .radio-row__dot .on { display: block; }
+.radio-row[aria-checked="true"] .radio-row__dot .off { display: none; }
+.radio-row__label { flex: 1 1 auto; }
+.radio-row__flag { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+.radio-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* ===== segmented control (iOS, 361 x 28) ===== */
+.seg { display: flex; padding: 2px; border-radius: 9px; background: var(--control-bg); }
+.seg__btn { flex: 1 1 0; min-width: 0; height: 24px; border-radius: 7px; font: 400 13px/18px var(--font-ui); letter-spacing: -.08px; color: var(--text-black); cursor: pointer; transition: background-color .15s ease; }
+.seg__btn[aria-selected="true"] { background: #fff; box-shadow: var(--shadow-seg); font-weight: 600; }
+
+/* ===== cards and rows ===== */
+.divider { height: 1px; background: var(--border); }
+/* white row with a 32 px arrow chip (rules list on home / rules) */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.list--16 { gap: 16px; }
+.list-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 11px; border: 1px solid var(--border); border-radius: var(--r-card);
+  background: var(--surface); color: var(--text); font: 500 16px/24px var(--font); text-align: left; cursor: pointer; transition: background-color .12s ease;
+}
+.list-row:active { background: var(--surface-2); }
+.list-row__text { flex: 1 1 auto; min-width: 0; }
+.list-row__chip { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--icon); }
+/* grey menu card with icon rows (profile) */
+.menu-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-card); background: var(--surface-2); }
+.menu-row { display: flex; align-items: center; gap: 12px; width: 100%; height: 56px; padding: 0 24px; color: var(--text); font: 400 16px/24px var(--font); text-align: left; cursor: pointer; transition: background-color .12s ease; }
+.menu-row:active { background: #e7e9ec; }
+.menu-row__ico { display: flex; flex: none; width: 24px; height: 24px; color: var(--icon); }
+.menu-row__text { flex: 1 1 auto; min-width: 0; }
+.menu-stack { display: flex; flex-direction: column; gap: 16px; }
+/* two stat cards in a row (profile) */
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.stat-card { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 58px; padding: 8px 16px; border-radius: var(--r-stat); background: var(--surface-2); text-align: center; }
+.stat-card__val { font: 500 16px/24px var(--font); color: var(--text); }
+.stat-card__label { font: 400 12px/14px var(--font); color: var(--text-2); }
+/* avatar: initials on peach, or a photo */
+.avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; background: var(--brand-tint); color: var(--text); font: 500 24px/32px var(--font); }
+.avatar--sm { width: 44px; height: 44px; font-size: 16px; line-height: 24px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+/* result ring (56 x 56): track + coloured arc starting at 12 o'clock, value in the middle */
+.ring { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 56px; height: 56px; color: var(--text-2); font: 400 12px/14px var(--font); }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring__track { stroke: var(--surface-2); }
+.ring__arc { stroke: var(--ring, var(--success)); stroke-linecap: round; }
+/* home tile (173 x 240 / 173 x 112, r24): colour class + arrow top right + label bottom left */
+.tile { position: relative; display: flex; align-items: flex-end; padding: 16px; overflow: hidden; border-radius: var(--r-tile); color: var(--text); font: 500 24px/32px var(--font); text-align: left; cursor: pointer; }
+.tile__arrow { position: absolute; top: 16px; right: 16px; display: flex; color: var(--icon); }
+.tile--green { background: var(--tile-green); }
+.tile--purple { background: var(--tile-purple); }
+.tile--pink { background: var(--tile-pink); }
+/* title block of the sign-up screens: heading 28/36 + sub line 16/24 */
+.titleblock { padding: 0 var(--pad-x); }
+.titleblock__h { font: 500 28px/36px var(--font); color: var(--text); }
+.titleblock__sub { margin-top: 8px; font: 400 16px/24px var(--font); color: var(--text-2); }
+
+/* ===== sign-up widgets ===== */
+/* 4 OTP boxes (78 x 56, gap 16); .is-active = focused box (orange border, r12, blinking caret when empty) */
+.code { display: flex; gap: 16px; }
+.code__box { display: flex; flex: 1 1 0; align-items: center; justify-content: center; height: 56px; border: 1px solid var(--border); border-radius: var(--r-stat); background: var(--surface); color: var(--text); font: 500 24px/32px var(--font); }
+.code__box.is-active { border-color: var(--brand); border-radius: var(--r-code-on); }
+.code__box.is-active:empty::after { content: ""; width: 1.5px; height: 15px; background: var(--brand); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+/* in-page numeric keypad (iOS look, 393 x 291): 3 columns x 4 rows, "0" in the middle column; the empty slot is not a button */
+.numpad { display: grid; flex: none; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 46px); gap: 7px 6px; height: 291px; padding: 6px 6px 0; background: var(--kbd-bg); font-family: var(--font-ui); -webkit-user-select: none; user-select: none; }
+.numpad__key { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 46px; padding-top: 3px; border-radius: 4.6px; background: #fff; box-shadow: var(--shadow-key); color: #000; cursor: pointer; transition: background-color .06s ease; }
+.numpad__key:active { background: #b4bac4; }
+.numpad__digit { font: 400 25px/27px var(--font-ui); letter-spacing: 0; }
+.numpad__letters { margin-top: 1px; padding-left: 2px; font: 700 10px/10px var(--font-ui); letter-spacing: 2px; }
+.numpad__key--zero { justify-content: center; padding-top: 0; }
+.numpad__key--back { background: none; box-shadow: none; justify-content: center; padding-top: 0; }
+.numpad__key--back:active { background: none; opacity: .55; }
+.numpad__key[aria-disabled="true"] { cursor: default; }     /* delete key while the field is empty: looks the same as in the design */
+.numpad__gap { display: block; }

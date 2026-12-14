@@ -1,0 +1,68 @@
+/* base.css - reset, typography, form-control reset, focus ring, hidden scrollbars.
+ * Load order: fonts.css, tokens.css, stage.css, base.css, components.css, screens/<package>.css */
+html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh);
+  letter-spacing: var(--ls-ui);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; font: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+input, select, textarea { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; -webkit-appearance: none; appearance: none; }
+input::placeholder, textarea::placeholder { color: var(--text-2); opacity: 1; }
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+button:disabled, [aria-disabled="true"] { cursor: default; }
+
+/* typography helpers (design: line-height 130% everywhere) */
+.t-xl { font-size: 24px; font-weight: var(--fw-semibold); }     /* greeting, kcal on the product page */
+.t-l { font-size: 20px; font-weight: var(--fw-semibold); }      /* screen titles, headlines */
+.t-m { font-size: 16px; font-weight: var(--fw-semibold); }      /* buttons, section titles, chips */
+.t-s { font-size: 14px; font-weight: var(--fw-semibold); }      /* row labels, prices */
+.t-body { font-size: 14px; font-weight: var(--fw-regular); }   /* hints, descriptions */
+.t-note { font-size: 12px; font-weight: var(--fw-regular); }   /* notes, small text */
+.t-tab { font-size: 12px; font-weight: var(--fw-semibold); }    /* tab labels, chips */
+.c-text { color: var(--text); }
+.c-2 { color: var(--text-2); }
+.c-brand { color: var(--brand); }
+.c-flame { color: var(--flame); }
+.c-danger { color: var(--danger); }
+.center { text-align: center; }
+.ff-nort { font-family: var(--font-nort); letter-spacing: var(--ls-nort); }   /* texts the design sets in FF Nort instead of SF Pro Text (see BUILD_NOTES section 5) */
+.nowrap { white-space: nowrap; }
+
+/* layout helpers */
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.pad { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+.gap-4 { gap: 4px; } .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-32 { gap: 32px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap; }
+.hscroll { display: flex; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.hscroll > * { flex: none; scroll-snap-align: start; }
+
+/* the phone stage has no visible scrollbars (screens still scroll by wheel / touch / keys) */
+body.demo-phone *, body.demo-phone { scrollbar-width: none; -ms-overflow-style: none; }
+body.demo-phone *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* dark theme: darker page behind the phone bezel; the invented theme needs no other global fix */
+[data-theme="dark"] body.demo-phone { background: #0c0d10; }
+[data-theme="dark"] #stage-note, [data-theme="dark"] #stage-note a { color: #8b919b; }
+/* stage.css paints the device white; follow the theme or it flashes through the slide / fade transitions in dark mode */
+body.demo-phone #device { background: var(--bg); }
+/* fake status bar: black glyphs would vanish on the dark background (screens with statusbar:'light' are white already) */
+[data-theme="dark"] #statusbar.dark { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

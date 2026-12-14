@@ -1,0 +1,5 @@
+/* services.css - page-only rules of services.html (reference screen).
+ * In the design the cards end 91 px above the footer (the gap differs per page: 91 services / 95 contact / 67 service-web).
+ * Pattern: the desktop value from the design first, a smaller one in the media query of the narrow layout. */
+#main { padding-bottom: 91px; }
+@media (max-width: 767px) { #main { padding-bottom: 56px; } }

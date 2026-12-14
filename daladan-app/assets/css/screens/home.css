@@ -1,0 +1,68 @@
+/* home package: home + notifications.  Screen prefix: hm-
+ * Numbers = Figma frames 2:19731 (home), 2:20203 (home, "Poliz ekinlar" selected), 2:20849 / 2:20816 / 2:20935 (notifications) and their dark twins.
+ * Shared pieces (appbar, tabs, tabbar, .pgrid/.pcard, .ncard, .catchip, sheet, buttons) come from components.css; this file only places and tunes them. */
+
+/* the warning banner of the "Shikoyatlar" tab exists only in the dark frames (yellow #fed734): the light twin gets a darker amber for contrast */
+:root { --hm-warn: #a16207; --hm-warn-bg: rgba(245, 158, 11, .14); }
+[data-theme="dark"] { --hm-warn: #fed734; --hm-warn-bg: rgba(254, 215, 52, .1); }
+
+/* ============ home: header = search field (295 x 42, flex) + round bell button (42) ============ */
+.hm-head { flex: none; display: flex; align-items: center; gap: 8px; padding: var(--top) var(--pad-x) 0; }
+.hm-search { flex: 1 1 auto; min-width: 0; justify-content: space-between; }
+.hm-search > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-bell__ic { position: relative; display: grid; place-items: center; width: 20px; height: 20px; }
+.hm-bell__dot { position: absolute; left: 12px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }   /* unread dot (drawn in the dark "Poliz ekinlar" frame) */
+
+/* ============ home: banner carousel (345 x 120, radius 16; the 2nd slide peeks out at the right edge) ============ */
+.hm-page { padding-bottom: 36px; }                                     /* last grid row -> tab bar = 36 px in the frame */
+.hm-banner { gap: 12px; margin-top: 16px; padding: 0 25px 0 23px; scroll-snap-type: x mandatory; scroll-padding-left: 23px; }   /* the design puts the banner and the grid at x 23 (1 px left of the 24 px column) */
+.hm-banner::after { content: ''; flex: none; width: 13px; }
+.hm-slide { position: relative; flex: none; width: 345px; height: 120px; border-radius: var(--r-16); overflow: hidden; background: #d9d9d9; scroll-snap-align: start; }
+.hm-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============ home: category chips (hug width, gap 16, the row scrolls sideways) ============ */
+.hm-cats { align-items: flex-start; gap: 16px; margin-top: 24px; padding: 0 var(--pad-x); }
+.hm-cats::after { content: ''; flex: none; width: 8px; }
+.hm-cat { width: auto; min-width: var(--cw, 44px); }                      /* --cw = label width of the design, so the chip positions match the frame */
+.hm-cat.is-active { width: auto; min-width: calc(var(--cw, 44px) + 16px); }
+.hm-cat.is-active .catchip__ic { background: none; }                    /* the selected chip is tinted as a whole, its circle has no extra fill */
+.hm-cat .catchip__ic img { width: 32px; height: 32px; object-fit: contain; }
+.hm-cat--sm { font-size: var(--fs-11); font-weight: var(--fw-semibold); } /* the design sets the last two labels (Moyli ekinlar, Mevalar) 11 px semibold */
+[data-theme="dark"] .hm-cat.is-active { color: var(--text); }
+
+/* ============ home: feed = [section title + sub-chips when a category is selected] + 2-column grid ============ */
+.hm-feed { margin-top: 22px; }                                           /* chip row -> "Poliz ekinlar" title: 22 px */
+.hm-feed--hot { margin-top: 29px; }                                      /* chip row -> first grid row in the default state: 29 px */
+.hm-sec__title { padding: 0 25px 0 23px; font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); }
+.hm-subs { gap: 8px; margin-top: 16px; padding: 0 25px 0 23px; }
+.hm-subs::after { content: ''; flex: none; width: 17px; }
+.hm-sub { flex: none; display: flex; align-items: center; height: 42px; padding: 8px 16px; border-radius: 40px; box-shadow: inset 0 0 0 1px var(--surface); color: var(--text-2); font-size: var(--fs-20); font-weight: var(--fw-semibold); white-space: nowrap; }
+.hm-sub.is-active { background: var(--brand); box-shadow: none; color: #fff; }
+.hm-feed:not(.hm-feed--hot) .hm-body { margin-top: 16px; }
+.hm-grid { padding: 0 25px 0 23px; }
+.hm-none { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px var(--pad-x) 0; }
+.hm-none .empty { padding: 0; }
+
+/* ============ notifications ============ */
+:root { --hm-tabline: rgba(107, 107, 107, .25); }                         /* the design draws the tab baseline 2 px thick at 25 % (components.css: 1 px at 50 %) ... */
+[data-theme="dark"] { --hm-tabline: rgba(250, 250, 250, .24); }
+.hm-ntabs { flex: none; padding: 24px var(--pad-x) 0; }                  /* title row ends at y 106, tabs at y 130 */
+.hm-ntabs .tabs { box-shadow: inset 0 -1px 0 var(--hm-tabline), 0 1px 0 var(--hm-tabline); }   /* ... y 159-161, the 3 px selected bar sits centred on it (y 158.5-161.5) */
+.hm-ntabs .tabs__item[aria-selected="true"]::after { bottom: -9px; }
+.hm-nlist { display: flex; flex-direction: column; gap: 16px; padding: 24px var(--pad-x); }
+.hm-nlist--warn { padding-top: 16px; }
+.hm-warn { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--hm-warn); }   /* 32 px bubble + 11 px text, 24 px to the first card */
+.hm-warn__ic { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--hm-warn-bg); }
+.hm-warn__text { flex: 1 1 auto; min-width: 0; font-size: var(--fs-11); }
+.hm-clear { flex: none; padding: 0 var(--pad-x) 12px; }                 /* "Tozalash" 48 px, 12 px above the tab bar */
+.hm-clear.is-off .btn { visibility: hidden; }
+.hm-empty { display: flex; align-items: center; justify-content: center; min-height: 100%; padding: 0 var(--pad-x) 11px; font-size: var(--fs-17); color: var(--text-2); text-align: center; }
+
+/* notification detail sheet (title + date, full text, CTA) */
+.hm-sheet__head { display: flex; flex-direction: column; gap: 4px; padding-top: 1px; }
+.hm-sheet__title { font-size: var(--fs-17); font-weight: var(--fw-bold); color: var(--text); }
+.hm-sheet__date { font-size: var(--fs-13); color: var(--text-2); }
+.hm-sheet__text { margin-top: 8px; font-size: var(--fs-17); color: var(--text-2); }
+.hm-sheet__cta { margin-top: 47px; }                                     /* sheet = 438 px high in the frames (y 414 - 852) */
+[data-theme="dark"] .hm-sheet__title { font-size: var(--fs-20); color: var(--text-2); }   /* the dark frames set the sheet title 20 px (#eee) and the CTA 20 px semibold, still 48 px high */
+[data-theme="dark"] .hm-sheet__cta { margin-top: 43px; height: 48px; padding-top: 0; padding-bottom: 0; font-size: var(--fs-20); font-weight: var(--fw-semibold); }

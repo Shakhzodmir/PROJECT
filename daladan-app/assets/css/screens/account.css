@@ -1,0 +1,77 @@
+/* account package: favourites, my-products, profile, help-center.  Screen prefix: ac-
+ * Everything here is built from the shared components (.prow .group .list-row .acc .tabs .avatar .switch .btn ...); only the page spacing,
+ * the row popup, the empty states and the three overlays of the profile are new.  Colours come from tokens.css. */
+
+/* ---------- overlays of this package (name dialog, language sheet, logout sheet) ----------
+ * NEED (shared tokens): the dark frames paint dialog + sheets #273832 (= --surface, tokens.css says #0f221b) and the veil is #eee @ 20 % (tokens: 10 %). */
+.ac-layer .demo-panel { background: var(--sheet-bg); }
+[data-theme="dark"] .ac-layer .demo-panel { background: var(--surface); }
+[data-theme="dark"] .ac-layer .demo-backdrop { background: rgba(238, 238, 238, .2); }
+
+/* ---------- lists (favourites, my products) ---------- */
+.ac-list { display: flex; flex-direction: column; gap: 16px; margin: 0 1px 0 -1px; }                          /* design: the row column starts at x 23 (title and buttons at 24) */
+.ac-list--tight { gap: 8px; }
+.ac-list .prow__body { position: relative; top: 1px; }                                                         /* design: the text column sits 1 px lower than the shared row draws it (measured, 4 of 4 rows) */
+.ac-list .prow__loc .ic { margin: 0 2px; }                                                                     /* pin glyph 12 px inside the 16 px icon frame of the design: the text starts 20 px in */
+
+/* ---------- favourites ---------- */
+.ac-fav { display: flex; flex-direction: column; min-height: 100%; padding: 19px var(--pad-x) 16px; }          /* 95 (appbar) + 19 = first row at y 114 */
+.ac-fav__cta { margin-top: auto; padding-top: 40px; }                                                          /* list ends 710, button 750..808, tab bar 824 (911 px frame) */
+[data-theme="dark"] .ac-clear { background: transparent; border-color: var(--text); color: var(--text); }       /* dark frame: outlined button */
+.ac-fav--empty { justify-content: center; padding-bottom: 96px; }
+.ac-nofav { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.ac-nofav .empty { gap: 12px; }
+.ac-nofav__ic { width: 96px; height: 96px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+
+/* ---------- my products ---------- */
+.ac-mine { position: relative; padding: 16px var(--pad-x) 24px; }                                              /* appbar bottom 106 + 16 = first row at y 122 */
+.ac-mine .prow__btn--menu { width: 16px; height: 16px; }                                                       /* design: the dots frame is 16x16 in the corner (shared button: 24x24) */
+.ac-mine .prow__btn--menu::after { content: ''; position: absolute; inset: -10px; }                            /* keeps a 36 px tap target */
+.ac-mine .prow__btn--menu .ic { width: 3px; height: 12px; }                                                    /* the 3x12 glyph unscaled */
+.ac-pop { position: absolute; z-index: 6; width: 120px; padding: 16px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: var(--r-8); background: var(--surface); box-shadow: 0 4px 6px -2px rgba(16, 24, 40, .03), 0 12px 16px -4px rgba(16, 24, 40, .08); }
+[data-theme="dark"] .ac-pop { background: #1f2d28; }
+.ac-pop__item { display: flex; align-items: center; gap: 4px; padding: 4px 8px 4px 4px; color: var(--text-2); font-size: var(--fs-13); white-space: nowrap; }
+.ac-pop__item--edit { font-size: var(--fs-11); }
+.ac-none { padding-top: 111px; }                                                                                /* illustration top at y 217 = appbar bottom 106 + 111 */
+.ac-none__art { display: block; width: 100%; height: auto; }
+.ac-none__text { padding: 0 var(--pad-x); text-align: center; }
+.ac-none__title { margin-bottom: 8px; font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); }
+.ac-none__lead { font-size: var(--fs-17); color: var(--text-2); }
+
+/* ---------- profile ---------- */
+.ac-prof { padding: 19px var(--pad-x) 24px; }
+.ac-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 16px; border-radius: var(--r-16); background: var(--surface); }
+.ac-card__info { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 100%; text-align: center; }
+.ac-card__name { max-width: 100%; overflow-wrap: anywhere; font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); }
+.ac-card__link { font-size: var(--fs-17); color: var(--brand); }
+.ac-g1 { margin: 11px 1px 0 -1px; }                                                                                    /* card 114..307, group 318..430, group 454..630 */
+.ac-g2 { margin: 24px 1px 0 -1px; }                                                                       /* design: both groups start at x 23 (title, card at 24) */
+.ac-prof .list-row__label, .ac-card__link { position: relative; top: 1px; }                                      /* design: the text sits 1 px lower than the shared row draws it (measured) */
+.ac-src { display: none; }
+/* name dialog */
+.ac-dlg { display: flex; flex-direction: column; gap: 24px; }
+.ac-dlg__title { font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); }
+.ac-dlg__fields { display: flex; flex-direction: column; gap: 16px; }
+.ac-input { color: var(--text-2); }
+.ac-input:focus { color: var(--text); }
+/* language sheet: radio at the left, flag at the right */
+.ac-lang__list { display: flex; flex-direction: column; gap: 4px; margin: 16px 0 32px; opacity: .8; }
+.ac-lang__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 50px; font-size: var(--fs-17); font-weight: var(--fw-bold); color: var(--text); text-align: left; }
+.ac-lang__main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ac-lang__radio { flex: none; width: 24px; height: 24px; display: grid; place-items: center; color: var(--text); }
+.ac-lang__flag { flex: none; width: 50px; height: 33px; object-fit: cover; }
+.ac-lang__div { position: relative; height: 0; }
+.ac-lang__div::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line-soft); }
+/* logout sheet */
+.ac-out { display: flex; flex-direction: column; align-items: center; padding-top: 16px; text-align: center; }
+.ac-out__title { font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--danger); }
+.ac-out__text { margin-top: 24px; font-size: var(--fs-20); font-weight: var(--fw-semibold); color: var(--text); }
+.ac-out__btns { display: flex; gap: 16px; width: 100%; margin-top: 15px; }
+.ac-out__btns .btn { flex: 1 1 0; min-width: 0; }
+
+/* ---------- help center ---------- */
+.ac-help { padding: 24px var(--pad-x) 24px; }                                                                    /* appbar bottom 106 + 24 = tabs at y 130 */
+.ac-faq, .ac-contact { margin-top: 24px; }                                                                       /* tabs 130..160, list from y 184 */
+.ac-faq { display: flex; flex-direction: column; gap: 16px; }
+.ac-faq .acc__body { line-height: 17px; }                                                                     /* design: 6 lines = 102 px (13 px x 130 % would be 101.4) -> the open card is exactly 174 */
+.ac-faq .acc__body::before { margin-bottom: -1px; }                                                              /* the shared divider is a 1 px border, the design's is a 0-height line */

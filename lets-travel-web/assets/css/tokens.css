@@ -1,0 +1,71 @@
+/* Design tokens. Light = :root, dark = [data-theme="dark"] (set on <html> by DEMO.theme / layout.js).
+   Values come from the Figma file (light + dark twins). Dark values marked (inferred) were not measured on every component. */
+:root {
+  color-scheme: light;
+
+  /* typography */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: 'Onest', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* substitute for "Stapel" */
+
+  /* surfaces */
+  --bg: #f4f5f7;
+  --surface: #ffffff;        /* cards, panels */
+  --surface-2: #f4f5f7;      /* inputs inside cards, active toggle, thumbnails */
+  --sheet-bg: #ffffff;       /* bottom sheets / modals (used by core.js layers) */
+  --header-bg: #1d283b;      /* dark band: header + hero (same in dark theme) */
+  --on-header: #ffffff;
+  --field: #f0f3f5;          /* inputs on the dark hero band (stay light in the dark theme) */
+  --field-text: #1b1b1b;
+  --field-muted: #9ea9b7;
+  --overlay: rgba(0, 0, 0, .5);
+
+  /* text + lines */
+  --text: #1b1b1b;
+  --text-2: #777777;         /* icons, secondary */
+  --muted: #9ea9b7;          /* captions, placeholders */
+  --border: #ebeef0;
+
+  /* brand + status */
+  --brand: #1a9edb;
+  --brand-hover: #168bc2;
+  --on-brand: #ffffff;
+  --brand-soft: #d5f3fa;     /* chips */
+  --brand-tint: rgba(26, 158, 219, .1);
+  --soft: #edf2fa;           /* secondary button, info box */
+  --teal: #12a196;           /* prices */
+  --success: #28a745;
+  --danger: #ff4d4f;         /* discount badge, errors */
+  --error: #ee4a4a;
+  --star: #ffa500;
+
+  /* effects */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, .05);
+  --shadow-pop: 0 8px 32px rgba(0, 0, 0, .16);
+  --shadow-seg: 0 1px 2px rgba(0, 0, 0, .04);
+
+  /* radii */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 24px; --r-pill: 999px;
+
+  /* layout */
+  --content-w: 1440px;       /* content width on the 1512 design (36px side padding) */
+  --page-pad: 36px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-2: #121212;      /* measured on the dark hotels frame: price inputs, active toggle (= page bg, like the light theme) */
+  --sheet-bg: #1e1e1e;
+  --text: #e0e0e0;
+  --text-2: #a0a0a0;
+  --muted: #a0a0a0;
+  --border: #333333;
+  --brand-soft: #173b47;     /* (inferred) */
+  --brand-tint: rgba(26, 158, 219, .18);
+  --soft: #11213c;           /* measured: "Сбросить" button on the dark hotels frame */
+  --teal: #17cec0;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, .35);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, .5);
+  --overlay: rgba(0, 0, 0, .7);
+}

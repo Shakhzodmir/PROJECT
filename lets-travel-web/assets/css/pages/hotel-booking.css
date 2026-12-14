@@ -1,0 +1,115 @@
+/* hotel-booking.css - "Гости" (package "booking"; Figma 2:42803, tablet 2:40923, mobile 2:42300, dark twins 2:46495 / 2:44537 / 2:45975).
+   SHARED: the .bk-* rules are also used by excursion-booking (its css @imports this file), so keep them neutral.
+   Page-specific rules (hotel card, guest cards) use the prefix .s-hb. Shared pieces (card, btn, check, stars, divider, stepper) come from components.css. */
+
+/* ---------- layout: stepper strip, then [left column | 464 px right column] ---------- */
+.bk { display: grid; grid-template-columns: minmax(0, 1fr) 464px; column-gap: 24px; align-items: start; max-width: calc(var(--content-w) + var(--page-pad) * 2); margin: 0 auto; padding: 24px var(--page-pad) 0; }
+.bk__main, .bk__side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.bk .card > .divider { margin-top: -1px; }   /* Figma LINE: the 1 px row sits 15 px under the previous block and 16 px above the next one */
+
+/* ---------- fields ---------- */
+.bk-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-label { font: 400 16px/24px var(--font); color: var(--text); }
+.bk-input { display: block; width: 100%; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); font: 400 14px/20px var(--font); transition: box-shadow .12s; }
+.bk-input:focus, .bk-input:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--brand); border-radius: var(--r-sm); }
+.bk-input.is-invalid { box-shadow: inset 0 0 0 1px var(--danger); }
+.bk-err { font: 400 12px/18px var(--font); color: var(--danger); }
+.bk-contact__fields { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- price / consent block (hotel + excursion) ---------- */
+.bk-price__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bk-price__sum { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-price__old { font: 400 16px/24px var(--font); color: var(--muted); text-decoration: line-through; }
+.bk-price__now { font: 700 24px/32px var(--font); color: var(--text); }
+.bk-price__now.is-teal { color: var(--teal); }
+.bk-price__sub { font: 400 16px/24px var(--font); color: var(--muted); }
+.bk-toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-xs); background: var(--brand-tint); color: var(--brand); cursor: pointer; transition: background .15s; }
+.bk-toggle:hover { background: var(--brand-soft); }
+.bk-fold { display: flex; flex-direction: column; gap: 16px; }
+.bk-fold > .divider { margin-top: -1px; }
+.bk-price.is-collapsed .bk-fold { display: none; }
+.bk-tax { display: flex; flex-direction: column; gap: 8px; }
+.bk-tax__title { font: 400 16px/24px var(--font); color: var(--danger); }
+.bk-tax__row { display: flex; justify-content: space-between; gap: 16px; font: 400 16px/24px var(--font); color: var(--bk-tax-text, var(--text)); }
+[data-theme="dark"] .bk-tax__row { color: var(--muted); }
+[data-theme="dark"] .bk-tax__row span:last-child { color: var(--teal); }
+.bk-consent { align-items: flex-start; gap: 12px; }
+.bk-consent__text { flex: 1 1 auto; min-width: 0; }
+.bk-consent input.is-invalid + .check__box::before { border-color: var(--danger); }
+.bk-consent + .bk-err { margin-top: -12px; }
+.bk-link { display: inline; color: var(--brand); cursor: pointer; }
+.bk-link:hover { text-decoration: underline; }
+.bk-pay { width: 100%; font-size: 14px; line-height: 20px; }
+
+/* ---------- confirmation / gallery / consent modals ---------- */
+.bk-done { align-items: stretch; gap: 16px; padding: 32px 24px 24px; text-align: center; }
+.bk-done__icon { align-self: center; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(40, 167, 69, .12); color: var(--success); }
+.bk-done__icon svg { width: 32px; height: 32px; }
+.bk-done h2 { font: 700 24px/32px var(--font); }
+.bk-done p { color: var(--muted); }
+.bk-done__list { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); text-align: left; font: 400 14px/20px var(--font); }
+.bk-done__list > div { display: flex; justify-content: space-between; gap: 16px; }
+.bk-done__list span { color: var(--muted); }
+.bk-done__list b { font-weight: 500; text-align: right; }
+.bk-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bk-gal__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bk-gal__grid img { width: 100%; aspect-ratio: 684 / 570; object-fit: cover; border-radius: var(--r-md); background: var(--border); }
+
+/* ---------- hotel + room card (.s-hb) ---------- */
+.bk-kind { display: flex; align-items: center; gap: 12px; font: 400 14px/20px var(--font); color: var(--muted); }
+.s-hb-top { display: flex; align-items: flex-start; gap: 24px; }
+.s-hb-top__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.s-hb-title { font: 400 20px/28px var(--font); color: var(--text); }
+.s-hb-addr { align-self: flex-start; font: 400 14px/20px var(--font); color: var(--brand); text-align: left; cursor: pointer; }
+.s-hb-addr:hover { text-decoration: underline; }
+.bk-photo { position: relative; display: block; flex: none; width: 213px; height: 163px; padding: 0; border-radius: var(--r-sm); background: #d9d9d9; overflow: hidden; cursor: pointer; }
+.bk-photo img { width: 100%; height: 100%; object-fit: cover; }
+.bk-photo__count { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; height: 28px; padding: 0 8px; border-radius: var(--r-xs); background: rgba(0, 0, 0, .5); color: #fff; font: 400 14px/20px var(--font); }
+.s-hb-room { display: flex; align-items: center; gap: 16px; }
+.s-hb-room__ico { flex: none; width: 48px; height: 48px; color: var(--brand); }
+.s-hb-room__name { min-width: 0; font: 500 16px/24px var(--font); color: var(--text); }
+.s-hb-stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.s-hb-stay__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.s-hb-dates { display: flex; gap: 36px; }
+.s-hb-date b { display: block; font: 700 16px/24px var(--font); }
+.s-hb-date span { display: block; margin-top: 4px; font: 400 14px/20px var(--font); }
+.s-hb-line { display: flex; align-items: center; gap: 4px; font: 400 16px/24px var(--font); }
+.s-hb-line svg { width: 24px; height: 24px; }
+.s-hb-line.is-ok { color: var(--success); }
+.s-hb-line.is-off { color: var(--muted); }
+.s-hb-line.is-off svg { color: var(--text-2); }
+.s-hb-more { align-self: flex-start; font: 500 16px/24px var(--font); color: var(--brand); cursor: pointer; }
+.s-hb-more:hover { text-decoration: underline; }
+.s-hb-details { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); }
+.s-hb-details p { font: 400 14px/20px var(--font); color: var(--text); }
+.s-hb-details__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- guest cards (.s-hb) ---------- */
+.s-hb-guests { display: flex; flex-direction: column; gap: 19px; margin-right: 1px; }   /* Figma: 19 px between the two guest cards, 951 wide next to the 952 hotel card */
+.s-hb-guest__head { display: flex; flex-direction: column; }
+.s-hb-guest__sub { font: 400 16px/24px var(--font); color: var(--muted); }
+.s-hb-guest__row { display: flex; align-items: flex-start; gap: 16px; }
+.s-hb-guest__row .bk-field { flex: 0 0 250px; }
+
+/* ---------- tablet (Figma 2:40923: one column, 36 px sides, cards 24 apart, 88 px above the footer band) ---------- */
+@media (max-width: 1099px) {
+  .bk { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-top: 16px; padding-bottom: 88px; }
+  .s-hb-guests { gap: 24px; margin-right: 0; }
+  .s-hb-guest__row .bk-field { flex: 1 1 0; }
+  .bk-contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .bk-pay { width: auto; align-self: flex-start; padding: 0 64px; }
+}
+/* ---------- mobile (Figma 2:42300: cards pad 12 / r16, photo on top, everything stacked) ---------- */
+@media (max-width: 599px) {
+  .bk { padding-bottom: 0; }
+  .bk .card { padding: 12px; border-radius: var(--r-lg); }
+  .s-hb-top { flex-direction: column; gap: 16px; }
+  .s-hb-top .bk-photo { order: -1; width: 100%; height: 218px; }
+  .s-hb-stay { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .s-hb-guest__row { flex-direction: column; gap: 8px; }
+  .s-hb-guest__row .bk-field { flex: none; width: 100%; }
+  .bk-contact__fields { display: flex; }
+  .bk-pay { width: 100%; align-self: stretch; padding: 0; }
+  .bk-tax__title { overflow-wrap: anywhere; }
+  .bk-gal__grid { grid-template-columns: minmax(0, 1fr); }
+}

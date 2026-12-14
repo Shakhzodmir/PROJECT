@@ -1,0 +1,314 @@
+/* components.css - shared components of "Huquq maktabi". Markup is produced by assets/js/ui.js (window.UI);
+ * every class here is documented in .work/BUILD_NOTES.md. Screens add their own classes with a per-screen prefix (.s-login, .s-home ...). */
+
+/* =====================================================================
+   BUTTONS   <button class="btn btn--primary btn--lg btn--block">Log in</button>
+   kinds: --primary (default) --text --outline --soft --danger   sizes: --sm 36 / default 48 / --lg 56   --block full width   --square r8
+   ===================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px;
+  border-radius: var(--r-btn); background: var(--brand); color: var(--on-brand);
+  font: 500 16px/16px var(--font-ui); letter-spacing: 0; text-align: center; white-space: nowrap; cursor: pointer;
+  transition: background-color .12s, opacity .12s, transform .08s;
+}
+.btn--primary { background: var(--brand); color: var(--on-brand); }
+.btn:active:not(:disabled):not(.is-disabled) { transform: scale(.985); }
+.btn--primary:active:not(:disabled):not(.is-disabled) { background: var(--brand-press); }
+.btn--text { background: transparent; color: var(--brand); }
+.btn--outline { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.btn--soft { background: var(--brand-tint); color: var(--brand); }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--sm { height: 36px; padding: 0 16px; font-size: 14px; line-height: 14px; }
+.btn--lg { height: 56px; padding: 0 32px; }
+.btn--block { display: flex; width: 100%; }
+.btn--square { border-radius: var(--r-input); }
+.btn:disabled, .btn.is-disabled { background: var(--btn-disabled-bg); color: var(--btn-disabled-text); box-shadow: none; cursor: default; }
+.btn--text:disabled, .btn--text.is-disabled { background: transparent; }
+.btn .icon, .btn svg { flex: none; }
+
+/* round icon button (header actions, close buttons)  <button class="icon-btn" aria-label="..">svg</button> */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: inherit; }
+.icon-btn:active { background: rgba(127, 127, 127, .14); }
+
+/* =====================================================================
+   APP BAR (purple header with decorative image) + white content SHEET
+   <header class="appbar"><div class="appbar__row"><a class="appbar__back" data-go="home">svg</a><h1 class="appbar__title">Title</h1><div class="appbar__right">..</div></div></header>
+   <div class="scroll sheet"> ... </div>          (inside a layout:'fixed' screen; the sheet overlaps the header by 20px)
+   ===================================================================== */
+.appbar {
+  position: relative; flex: none; z-index: 0; height: var(--appbar-h); padding: 44px 16px 0; color: #fff;
+  background: var(--brand) url("../img/shared/header-bg.jpg") center / cover no-repeat;
+}
+.appbar__row { position: relative; display: flex; align-items: center; gap: 16px; height: 40px; }
+.appbar--home .appbar__row { height: 48px; }
+.appbar__back { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; color: #fff; }
+.appbar__back::after { content: ""; position: absolute; inset: -10px; }        /* bigger tap target than the 24px glyph */
+.appbar__left { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; flex: none; }
+.appbar__title {
+  position: absolute; left: 56px; right: 56px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; font: 700 20px/26px var(--font); letter-spacing: 0; text-align: center; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+.appbar--home .appbar__title { position: static; flex: 1 1 auto; min-width: 0; left: auto; right: auto; font: 500 17px/22px var(--font); letter-spacing: -.43px; }   /* Home: title is centred between avatar and right group (x=188), not on the screen */
+.appbar__right { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; margin-left: auto; color: #fff; }
+.appbar--home .appbar__right { gap: 8px; }          /* Home header right group = coin 20px + bell 20px, 8px apart (48px wide) */
+
+.sheet {
+  position: relative; z-index: 1; margin-top: calc(var(--sheet-overlap) * -1);
+  background: var(--sheet-bg); border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+}
+.sheet--pad { padding: 16px; }
+
+/* plain white navigation bar of the auth screens (no purple header): back chevron at x=18, 48px high below the 44px status area */
+.navbar { position: relative; flex: none; height: 92px; padding: 44px 0 0; }
+.navbar__back { position: absolute; left: 18px; top: 56px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--text); }
+.navbar__back::after { content: ""; position: absolute; inset: -10px; }
+
+/* =====================================================================
+   TAB BAR (shared, 5 tabs)  <nav class="tabbar"><a class="tabbar__tab" data-go="home" aria-current="page">svg</a>...</nav>
+   last child of a layout:'fixed' screen (flex column).  72px incl. 16px bottom padding for the home indicator
+   ===================================================================== */
+.tabbar {
+  position: relative; flex: none; z-index: 20; display: flex; align-items: flex-start; height: var(--tabbar-h); padding-bottom: var(--safe-bottom);
+  background: var(--sheet-bg); border-radius: 24px 24px 0 0; box-shadow: var(--sh-tabbar); margin-top: auto;
+}
+.tabbar--abs { position: absolute; left: 0; right: 0; bottom: 0; }
+.tabbar__tab { flex: 1 1 0; display: flex; align-items: center; justify-content: center; height: 56px; color: var(--icon-muted); }
+.tabbar__tab[aria-current="page"] { color: var(--brand); }
+
+/* floating bot button (opens "Savol bering"; Demo toast) - position:absolute inside the screen */
+.bot-fab {
+  position: absolute; right: 16px; bottom: calc(var(--tabbar-h) + 8px); z-index: 19; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--brand) url("../img/shared/bot.png") center / 100% 100% no-repeat; box-shadow: var(--sh-fab); cursor: pointer;
+}
+.bot-fab--low { bottom: 24px; }
+
+/* =====================================================================
+   PILL TABS   <div class="pilltabs" role="tablist"><button class="pilltab" role="tab" aria-selected="true">Barchasi</button>..</div>
+   --sm = 32px strip (12/14 text), default 38px strip (14/20 text)
+   ===================================================================== */
+.pilltabs { display: flex; gap: 0; padding: 2px; background: var(--surface-2); border-radius: 18px; }
+.pilltab {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 34px; padding: 0 8px; border-radius: var(--r-pill);
+  font: 500 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-helper); white-space: nowrap; transition: background-color .15s, color .15s;
+}
+.pilltab[aria-selected="true"] { background: var(--brand); color: #fff; }
+.pilltabs--sm .pilltab { height: 28px; font-size: 12px; line-height: 14px; letter-spacing: 0; }
+.pilltabs--auto .pilltab { flex: 0 0 auto; padding: 0 16px; }
+
+/* chips   <button class="chip" aria-pressed="true">Label</button> */
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); font: 500 14px/20px var(--font); box-shadow: inset 0 0 0 1px var(--border-input); background: var(--sheet-bg); color: var(--text-helper); }
+.chip[aria-pressed="true"] { background: var(--brand-tint); box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); }
+
+/* badge   <span class="badge badge--success">Yangi</span> */
+.badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--brand-tint); color: var(--brand); font: 500 12px/14px var(--font); letter-spacing: 0; }
+.badge--success { background: rgba(34, 160, 107, .12); color: var(--success); }
+.badge--danger { background: rgba(255, 82, 71, .12); color: var(--danger); }
+.badge--warning { background: rgba(255, 143, 31, .14); color: var(--warning); }
+.badge--solid { background: var(--brand); color: #fff; }
+
+/* avatar   <img class="avatar" style="--s:64px" src=..>   --ring = gradient story ring */
+.avatar { display: block; width: var(--s, 40px); height: var(--s, 40px); flex: none; border-radius: 50%; object-fit: cover; background: var(--surface); }
+.avatar--ring { padding: 2px; background: var(--story-ring); }
+.avatar--ring > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--sheet-bg); }
+
+.divider { height: 1px; margin: 0; border: 0; background: var(--border); }
+
+/* progress bar   <div class="progress" style="--p:30%"><i></i></div>  (4px) */
+.progress { height: 4px; border-radius: var(--r-pill); background: var(--border-input); overflow: hidden; }
+.progress > i { display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: var(--brand); transition: width .25s; }
+
+/* =====================================================================
+   FORM FIELDS (outline is drawn OUTSIDE the 48px box with box-shadow, like the Figma strokes: 1px #e3e5e5 / 2px red / 2px purple)
+   <div class="field [field--error]">
+     <label class="field__label" for="id">Ism<span class="req">*</span></label>
+     <div class="input [input--error] [input--icon]"><span class="input__icon">svg</span><input class="input__el" id="id" ..><span class="input__suffix">svg</span></div>
+     <p class="field__hint">helper or error text</p>
+   </div>
+   ===================================================================== */
+.field { display: block; min-width: 0; }
+.field + .field { margin-top: 16px; }
+.field__label { display: block; margin: 0 0 8px; font: 500 15px/20px var(--font); letter-spacing: -.23px; color: var(--text); }
+.field__label .req, .req { margin-left: 2px; color: var(--danger); }
+.field__hint { margin: 6px 0 0; font: 400 13px/18px var(--font); letter-spacing: -.08px; color: var(--text-helper); }
+.field--error .field__hint { color: var(--danger); }
+.field__link { display: inline-block; margin-top: 6px; font: 400 13px/18px var(--font); letter-spacing: -.08px; color: var(--brand); }
+
+.input {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px;
+  background: var(--field-bg); border-radius: var(--r-input); box-shadow: 0 0 0 1px var(--border-input); transition: box-shadow .12s;
+}
+.input:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+.input--error, .input--error:focus-within { box-shadow: 0 0 0 2px var(--danger); }
+.input--icon { padding-left: 12px; }
+.input--disabled { background: var(--surface); }
+.input__el { flex: 1 1 auto; min-width: 0; height: 48px; padding: 0; font: 400 15px/20px var(--font); letter-spacing: -.23px; color: var(--text); }
+.input__icon { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; color: var(--icon); }
+.input__suffix { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; margin-right: -4px; color: var(--icon-dark); cursor: pointer; }
+.input__el--ui { font: 400 16px/16px var(--font-ui); letter-spacing: 0; }       /* the login phone field is set in Inter 16 */
+
+/* phone field  [flag +998 v] [input]   (flag = UI.flagUz()) */
+.phone__cc { display: flex; align-items: center; gap: 4px; flex: none; padding-right: 12px; font: 400 15px/20px var(--font); letter-spacing: -.23px; color: var(--text); cursor: default; }
+.flag { display: block; width: 20px; height: 12px; border-radius: 1px; }
+
+/* select = .input with a native <select class="input__el"> + chevron */
+.select .input__el { padding-right: 24px; cursor: pointer; }
+.select .select__chev { position: absolute; right: 12px; top: 12px; pointer-events: none; color: var(--icon); }
+.select select:invalid, .select .is-placeholder { color: var(--text-placeholder); }
+
+/* custom dropdown list skin (advice-new shows one open)  <ul class="dropdown"><li class="dropdown__opt" aria-selected="true">Russian</li>..</ul> */
+.dropdown { margin-top: 4px; padding: 4px 0; background: var(--sheet-bg); border-radius: var(--r-input); box-shadow: var(--sh-dropdown); }
+.dropdown__opt { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 16px; font: 400 15px/20px var(--font); letter-spacing: -.23px; color: var(--text); cursor: pointer; }
+.dropdown__opt[aria-selected="true"] { background: var(--brand-tint); color: var(--info); }
+
+/* textarea with counter   <div class="textarea"><textarea class="textarea__el" maxlength="100"></textarea><span class="textarea__count">0 / 100</span></div> */
+.textarea { position: relative; padding: 8px 16px 28px; background: var(--field-bg); border-radius: var(--r-input); box-shadow: 0 0 0 1px var(--border-textarea); }
+.textarea:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+.textarea__el { display: block; min-height: 88px; padding: 0; font: 400 15px/22px var(--font); letter-spacing: -.23px; color: var(--text); }
+.textarea__count { position: absolute; right: 12px; bottom: 6px; font: 400 14px/22px var(--font-alt); letter-spacing: 0; color: var(--text-helper); }
+
+/* OTP boxes   <div class="otp"><input class="otp__box" inputmode="numeric" maxlength="1">x4</div>  (48px circles, gap 24) */
+.otp { display: flex; justify-content: center; gap: 24px; }
+.otp__box {
+  width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--field-bg); box-shadow: 0 0 0 1px var(--border-input);
+  text-align: center; font: 500 16px/16px var(--font-ui); letter-spacing: 0; color: var(--text); caret-color: var(--brand);
+}
+.otp__box:focus { box-shadow: 0 0 0 2px var(--brand); }
+.otp--error .otp__box { box-shadow: 0 0 0 2px var(--danger); }
+
+/* switch   <label class="switch"><input type="checkbox"><span class="switch__track"></span></label>  (42x24) */
+.switch { position: relative; display: inline-block; flex: none; width: 42px; height: 24px; cursor: pointer; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.switch__track { position: absolute; inset: 0; border-radius: 12px; background: var(--switch-off); transition: background-color .18s; }
+.switch__track::after { content: ""; position: absolute; left: 1.5px; top: 1.5px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .18s; }
+.switch input:checked + .switch__track { background: var(--brand); }
+.switch input:checked + .switch__track::after { transform: translateX(18px); }
+.switch input:focus-visible + .switch__track { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* checkbox / radio rows   <label class="check"><input type="checkbox"><span class="check__box"></span><span class="check__text">..</span></label>  (.radio is the round one) */
+.check, .radio { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font: 400 15px/20px var(--font); letter-spacing: -.23px; }
+.check input, .radio input { position: absolute; opacity: 0; width: 0; height: 0; }
+.check__box, .radio__dot { position: relative; flex: none; width: 20px; height: 20px; margin-top: 0; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--border-radio); background: var(--field-bg); transition: background-color .12s, box-shadow .12s; }
+.radio__dot { border-radius: 50%; }
+.check input:checked + .check__box { background: var(--brand); box-shadow: none; }
+.check input:checked + .check__box::after { content: ""; position: absolute; left: 6.5px; top: 3px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.radio input:checked + .radio__dot { box-shadow: inset 0 0 0 6px var(--brand); background: #fff; }
+.check input:focus-visible + .check__box, .radio input:focus-visible + .radio__dot { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* option row (multi/single select list: purpose of use, filter sheets)
+   <button class="option" aria-pressed="true"><span class="option__mark">svg</span><span class="option__text">..</span></button>   361x48, r8 */
+.option {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px 12px 12px; border-radius: var(--r-input);
+  background: var(--sheet-bg); box-shadow: inset 0 0 0 1px var(--border-input); font: 400 16px/24px var(--font); letter-spacing: -.2px; text-align: left; color: var(--text);
+  transition: background-color .12s, box-shadow .12s;
+}
+.option__mark { display: flex; flex: none; width: 20px; height: 20px; color: var(--border-radio); }
+.option[aria-pressed="true"], .option[aria-checked="true"] { background: var(--brand-tint); box-shadow: inset 0 0 0 1px var(--brand); }
+.option[aria-pressed="true"] .option__mark, .option[aria-checked="true"] .option__mark { color: var(--brand); }
+.option + .option { margin-top: 8px; }
+
+/* file dropzone (advice-new)  <label class="drop"><input type="file" hidden><span class="drop__icon">svg</span><span class="drop__title"><b>Click to upload</b> or drag and drop</span><span class="drop__hint">..</span></label> */
+.drop { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 24px; border-radius: var(--r-input); background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--border-drop); text-align: center; cursor: pointer; }
+.drop__icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-3); color: #475467; }
+.drop__title { font: 400 14px/20px var(--font-ui); letter-spacing: 0; color: #667085; }
+.drop__title b { font-weight: 600; color: var(--brand); }
+.drop__hint { font: 400 12px/18px var(--font-ui); letter-spacing: 0; color: #667085; }
+
+/* =====================================================================
+   CARDS / LISTS
+   ===================================================================== */
+.card { display: block; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface); }
+.card--outline { background: var(--sheet-bg); box-shadow: 0 0 0 1px var(--border); }
+a.card, button.card { width: 100%; text-align: left; }
+
+/* notification / news card (Xabarnoma list)
+   <a class="ncard [ncard--unread]" data-go="notification/1"><h3 class="ncard__title">..</h3><p class="ncard__text">..</p><div class="ncard__meta"><span>clock 10 noy 2024</span><span>eye 1363</span></div></a> */
+.ncard { position: relative; display: block; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface); color: var(--text); }
+.ncard--unread { padding-left: 24px; }
+.ncard--unread::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--success); }
+.ncard__title { margin: 0 0 8px; font: 700 16px/24px var(--font); letter-spacing: -.2px; color: var(--text-strong); }
+.ncard__text { margin: 0; font: 400 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-muted); }
+.ncard__meta { display: flex; align-items: center; gap: 24px; margin-top: 8px; font: 400 12px/14px var(--font); letter-spacing: 0; color: var(--icon-dark); }
+.ncard__meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* home news strip card 267x112   <a class="newscard" data-go="notification/1"><b>title</b><p>excerpt</p><small>date</small></a> */
+.newscard { display: flex; flex-direction: column; flex: none; width: 267px; height: 112px; padding: 12px 16px 12px 8px; border-radius: var(--r-tile); background: var(--surface); color: var(--text); overflow: hidden; }
+.newscard b { font: 700 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-strong); }
+.newscard p { flex: 1; margin: 4px 0 0; font: 400 12px/16px var(--font); letter-spacing: 0; color: var(--text-muted); overflow: hidden; }
+.newscard small { font: 400 12px/14px var(--font); color: var(--icon-dark); }
+
+/* course card 361x108   <a class="ccard" data-go="course/1"><img class="ccard__img" src=..><div class="ccard__body"><h3 class="ccard__title">..</h3><p class="ccard__text">..</p></div></a> */
+.ccard { display: flex; gap: 12px; padding: 6px; border-radius: var(--r-card); background: var(--surface); color: var(--text); }
+.ccard__img { width: 96px; height: 96px; flex: none; border-radius: 10px; object-fit: cover; background: var(--brand-100); }
+.ccard__body { flex: 1; min-width: 0; padding: 2px 8px 0 0; }
+.ccard__title { margin: 0; font: 700 16px/24px var(--font); letter-spacing: -.2px; color: var(--text-strong); }
+.ccard__text { margin: 2px 0 0; font: 400 16px/24px var(--font-alt); letter-spacing: 0; color: var(--text-body); }
+
+/* book card (library grid)   <a class="bcard" data-go="book/1"><img class="bcard__img"><b class="bcard__title">..</b><span class="bcard__author">..</span></a> */
+.bcard { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--text); }
+.bcard__img { width: 100%; aspect-ratio: 3 / 4; border-radius: var(--r-input); object-fit: cover; background: var(--brand-100); }
+.bcard__title { font: 700 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-strong); }
+.bcard__author { font: 400 12px/14px var(--font); letter-spacing: 0; color: var(--text-muted); }
+
+/* grouped list card with rows (profile menu, settings)
+   <div class="list"><a class="list-row" data-go="faq"><span class="list-row__icon">svg</span><span class="list-row__text">Title</span>chevron</a>..</div> */
+.list { overflow: hidden; border-radius: var(--r-card); background: var(--surface); }
+.list-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; font: 400 16px/20px var(--font-ui); letter-spacing: 0; color: var(--text); text-align: left; }
+.list-row + .list-row { box-shadow: inset 0 1px 0 var(--border); }
+.list-row__icon { display: flex; flex: none; width: 24px; height: 24px; color: var(--text); }
+.list-row__text { flex: 1 1 auto; min-width: 0; }
+.list-row__sub { display: block; font: 400 12px/14px var(--font); color: var(--text-muted); }
+.list-row__chev { flex: none; color: var(--icon-dark); }
+
+/* accordion row (FAQ)   <div class="acc [is-open]"><button class="acc__head"><span>Question</span><i class="acc__plus"></i></button><div class="acc__body">answer</div></div> */
+.acc { box-shadow: inset 0 -1px 0 var(--border); }
+.acc__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 0; font: 500 14px/20px var(--font); letter-spacing: -.15px; color: var(--text); text-align: left; }
+.acc__plus { position: relative; flex: none; width: 11px; height: 11px; transition: transform .2s; }
+.acc__plus::before, .acc__plus::after { content: ""; position: absolute; background: var(--brand); border-radius: 1px; }
+.acc__plus::before { left: 0; right: 0; top: 4.75px; height: 1.5px; }
+.acc__plus::after { top: 0; bottom: 0; left: 4.75px; width: 1.5px; }
+.acc__body { display: none; padding: 0 0 16px; font: 400 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-muted); }
+.acc.is-open .acc__body { display: block; }
+.acc.is-open .acc__plus { transform: rotate(45deg); }
+
+/* empty state   <div class="empty"><div class="empty__art">img/svg</div><h2 class="empty__title">..</h2><p class="empty__text">..</p><a class="btn">..</a></div> */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px 32px; text-align: center; }
+.empty__art { display: flex; align-items: center; justify-content: center; min-height: 120px; margin-bottom: 12px; }
+.empty__art img { max-width: 220px; max-height: 200px; }
+.empty__title { font: 700 16px/24px var(--font); letter-spacing: -.2px; color: var(--text-strong); }
+.empty__text { max-width: 280px; font: 400 14px/20px var(--font); letter-spacing: -.15px; color: var(--text-muted); }
+.empty .btn { margin-top: 12px; }
+
+/* home grid tile 112x80   <a class="tile" data-go="courses"><img><span>Kurslar</span></a> */
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 80px; border-radius: var(--r-tile); background: var(--sheet-bg); box-shadow: var(--sh-tile); font: 400 12px/14px var(--font); letter-spacing: 0; text-align: center; color: var(--text); }
+.tile img { width: 24px; height: 24px; }
+
+/* =====================================================================
+   DIALOG + BOTTOM SHEET SKINS (content for DEMO.modal() / DEMO.sheet(); UI.openDialog / UI.openSheet wrap them)
+   .dlg   = "popover" 327px: title 28/36 bold centred, text 16/24 muted, stacked pill buttons
+   .alert = alert dialog 320px r8: 64px icon, title 16/24, text 14/16, blue OK pill
+   ===================================================================== */
+.demo-modal.dlg-layer .demo-backdrop { background: var(--overlay); }
+.demo-modal.dlg-layer .demo-panel { width: 327px; max-width: 92%; padding: 0; border-radius: var(--r-card); background: var(--sheet-bg); overflow: hidden; }
+.demo-modal.dlg-layer--alert .demo-panel { width: 320px; border-radius: 8px; }
+.demo-sheet.sheet-layer .demo-backdrop { background: rgba(9, 10, 10, .7); }
+.dlg { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+.dlg__head { display: flex; flex-direction: column; gap: 8px; }
+.dlg__title { margin: 0; font: 700 28px/36px var(--font); letter-spacing: 0; text-align: center; color: var(--text-strong); }
+.dlg__text { margin: 0; font: 400 16px/24px var(--font); letter-spacing: 0; text-align: center; color: var(--text-muted); }
+.dlg__actions { display: flex; flex-direction: column; gap: 12px; }
+.dlg__actions .btn { width: 100%; font: 400 20px/28px var(--font); }       /* popover buttons: 48px pills, Satoshi Regular 20/28 */
+
+.alert { color: var(--text-dialog); }
+.alert { padding-top: 20px; }
+.alert__body { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 12px 20px; text-align: center; }
+.alert__img { width: 100%; height: 160px; object-fit: cover; margin: -20px 0 10px; }
+.alert__title { margin: 0; font: 700 16px/24px var(--font); letter-spacing: 0; color: var(--text-dialog); }
+.alert__text { margin: 0; font: 400 14px/16px var(--font); letter-spacing: 0; color: var(--text-dialog); }
+.alert__foot { padding: 8px 12px 12px; }
+.alert__ok { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; border-radius: var(--r-pill); background: var(--info); color: #fff; font: 400 16px/24px var(--font); letter-spacing: 0; }
+
+/* bottom sheet content   <div class="sheetx"><i class="sheetx__grip"></i><h2 class="sheetx__title">..</h2>..</div> */
+.sheetx { padding: 8px 16px 24px; }
+.sheetx__grip { display: block; width: 36px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: var(--border); }
+.sheetx__title { margin: 0 0 16px; font: 700 20px/26px var(--font); letter-spacing: 0; color: var(--text-strong); text-align: center; }
+.sheetx__foot { margin-top: 20px; }

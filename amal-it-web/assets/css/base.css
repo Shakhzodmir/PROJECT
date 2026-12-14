@@ -1,0 +1,78 @@
+/* base.css - reset, typography, form-control reset, focus style, page frame helpers.
+ * Loaded after fonts.css + tokens.css, before components.css. */
+/* letter-spacing INHERITS AS AN ABSOLUTE LENGTH (18px body x .02em = 0.36px would reach a 56px h1), so every element resolves its own
+ * var(--ls) against its own font-size. To change the tracking of a block set  --ls: 0  (or .01em) on it - not letter-spacing. */
+*, *::before, *::after { box-sizing: border-box; letter-spacing: var(--ls); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: var(--fs-18); font-weight: 500; letter-spacing: var(--ls);
+  line-height: 1.4;                                   /* unitless on purpose: it inherits as a factor; text classes use var(--lh-1xx) (whole pixels) */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  display: flex; flex-direction: column;              /* sticky footer: on a tall window the dark footer sits at the bottom, no white strip under it */
+}
+#site-footer { margin-top: auto; }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: inherit; }
+p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; max-width: 100%; }
+svg { flex: none; }
+hr { border: 0; height: 1px; background: var(--divider); margin: 0; }
+[hidden] { display: none !important; }
+
+/* form-control reset: every control inherits the page font; the look lives in components.css */
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+input, textarea, select { border-radius: 0; -webkit-appearance: none; appearance: none; }
+textarea { resize: vertical; }
+
+/* one focus style for the whole site (keyboard only) */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.site-footer :focus-visible { outline-color: var(--tint); }
+
+::selection { background: var(--tint); color: var(--ink); }
+
+/* scrollbars: the page keeps its normal scrollbar; use .no-scrollbar on inner scrollers (menus, tab strips) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- page frame ---------- */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.page { padding-top: var(--page-top); padding-bottom: var(--sp-96); }   /* the gap above the footer varies per page in the design: override padding-bottom in the page css */
+.page-title {                                                          /* h1: 56 px Bold, 160 px from the top of the page */
+  margin: 0 0 var(--title-gap);
+  font-size: clamp(32px, 11vw, var(--fs-56)); font-weight: 700; line-height: var(--lh-130); color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.section-title {                                                        /* h2: 48 px Bold (about page: --semi = 600) */
+  margin: 0;
+  font-size: clamp(28px, 7vw, var(--fs-48)); font-weight: 700; line-height: var(--lh-130); color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.section-title--semi { font-weight: 600; }
+.lead { font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+
+/* ---------- card grids (2 / 3 / 4 columns -> 1 column on narrow windows) ---------- */
+.grid { display: grid; gap: var(--row-gap) var(--grid-gap); align-items: start; }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .grid--2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .grid--3, .grid--4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* text nudge: Blink floors the half-leading above a line, Figma rounds it, so some headings / labels sit 1 px higher than in the design.
+ * Only at the design width (>= 1200 px). Measured with cross-correlation against the Figma crops: h1 56/73, 40/52 titles, nav 18/24. If a title of yours
+ * is 1 px high in compare.py, add its class to this list in YOUR page css:  { position: relative; top: 1px; } */
+@media (min-width: 1200px) { .page-title { position: relative; top: 1px; } }
+
+/* helpers */
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.flow-24 > * + * { margin-top: 24px; }

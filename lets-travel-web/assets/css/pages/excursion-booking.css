@@ -1,0 +1,113 @@
+/* excursion-booking.css - "Выберите количество билетов" (package "booking"; Figma 2:53253, state 2:53415, tablet 2:51146, mobile 2:52415).
+   The layout, fields, price block, consents and modals are the shared .bk-* rules of hotel-booking.css (imported here: the html skeleton links one stylesheet only).
+   Page-specific rules use the prefix .s-eb. */
+@import url("hotel-booking.css");
+
+/* ---------- fields on this page have no stroke (Figma) ---------- */
+.s-eb [hidden] { display: none !important; }
+.s-eb .bk-input { box-shadow: none; }
+.s-eb .bk-input:focus, .s-eb .bk-input:focus-visible { box-shadow: inset 0 0 0 1px var(--brand); }
+.s-eb .bk-input.is-invalid { box-shadow: inset 0 0 0 1px var(--danger); }
+.s-eb .bk-input::placeholder, .s-eb-date__input::placeholder { color: var(--muted); opacity: 1; }
+.s-eb-ta, .s-eb-hint { font-style: normal; }
+.s-eb-ta::placeholder, #eb-pin::placeholder { font-style: italic; }
+.s-eb-ta { display: block; height: 95px; min-height: 95px; padding: 12px 16px; resize: none; }
+.s-eb .bk__main > .card, .s-eb .bk__side > .card { gap: 16px; }
+
+/* ---------- date field (250 x 48) ---------- */
+.s-eb-date { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 250px; max-width: 100%; height: 48px; padding: 0 16px; border-radius: var(--r-sm); background: var(--surface-2); transition: box-shadow .12s; }
+.s-eb-date:focus-within { box-shadow: inset 0 0 0 1px var(--brand); }
+.s-eb-date.is-invalid { box-shadow: inset 0 0 0 1px var(--danger); }
+.s-eb-date__input { flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--text); font: 400 14px/20px var(--font); box-shadow: none; outline: 0; }
+.s-eb-date__btn { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--text-2); cursor: pointer; }
+.s-eb-date__btn:hover { color: var(--brand); }
+.s-eb-date__btn svg { width: 24px; height: 24px; }
+
+/* ---------- pick-up place: tabs + address / map ---------- */
+.s-eb-where { display: flex; flex-direction: column; gap: 12px; }
+.s-eb-tabs { position: relative; display: flex; gap: 4px; padding: 0 24px; }
+.s-eb-tabs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--border); pointer-events: none; }   /* the 1 px line lies over the 5 px bar (Figma) */
+.s-eb-tab { position: relative; display: flex; align-items: center; justify-content: center; height: 39px; padding: 0 24px 15px; color: var(--muted); font: 500 16px/24px var(--font); cursor: pointer; background: transparent; transition: color .15s; }
+.s-eb-tab::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 10px 10px 0 0; background: var(--brand); opacity: 0; transition: opacity .15s; }
+.s-eb-tab:hover { color: var(--text-2); }
+.s-eb-tab.is-on { color: var(--brand); }
+.s-eb-tab.is-on::before { opacity: 1; }
+.s-eb-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: var(--r-xs); }
+.s-eb-mappanel { display: flex; flex-direction: column; gap: 12px; }
+.s-eb-map { position: relative; height: 236px; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); cursor: crosshair; }
+.s-eb-map:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.s-eb-map img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.s-eb-pin { position: absolute; left: 0; top: 0; width: 32px; height: 32px; color: var(--brand); pointer-events: none; transition: left .18s ease, top .18s ease; }
+.s-eb-pin svg { display: block; width: 32px; height: 32px; }
+
+/* ---------- tickets card ---------- */
+.s-eb-tickets { display: flex; flex-wrap: wrap; align-items: center; column-gap: 48px; row-gap: 16px; }
+.s-eb-tickets__price { display: flex; align-items: center; gap: 16px; min-width: 270px; font: 400 16px/24px var(--font); }
+.s-eb-tickets__price b { font-weight: 500; }
+.s-eb .counter { gap: 16px; }
+.s-eb .counter__btn { border-radius: var(--r-sm); }
+.s-eb-disc { display: flex; align-items: center; gap: 16px; }
+.s-eb-disc__text { display: flex; flex-direction: column; gap: 4px; min-width: 176px; }
+.s-eb-disc__text b { font: 500 16px/24px var(--font); }
+.s-eb-disc__text span { font: 400 14px/20px var(--font); white-space: nowrap; }
+.s-eb-disc > b { font: 500 16px/24px var(--font); }
+.s-eb-total { display: flex; align-items: center; gap: 4px; font: 400 20px/28px var(--font); }
+.s-eb-total__l { font-weight: 500; }
+.s-eb-total b { font-weight: 700; }
+
+/* ---------- tour summary card ---------- */
+.s-eb-meta { display: flex; align-items: center; gap: 12px; padding-left: 4px; font: 400 14px/20px var(--font); color: var(--muted); }
+.s-eb-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-2); }
+.s-eb-rate { display: inline-flex; align-items: center; gap: 2px; }
+.s-eb-tour { display: flex; align-items: flex-start; gap: 24px; }
+.s-eb-tour__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.s-eb-tour__title { font: 400 20px/28px var(--font); color: var(--text); }
+.s-eb-lists { display: flex; align-items: flex-start; gap: 16px; }
+.s-eb-list { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; font: 400 16px/24px var(--font); color: var(--text); }
+.s-eb-list li { display: flex; align-items: flex-start; gap: 12px; }
+.s-eb-list li svg { flex: none; width: 24px; height: 24px; }
+.s-eb-list li.is-cancel { gap: 4px; color: var(--success); }
+.s-eb-list--yes li svg { color: var(--success); }
+.s-eb-list--no li svg { color: var(--text-2); }
+.s-eb .bk-photo { border-radius: var(--r-lg); }
+
+/* ---------- payment card ---------- */
+.s-eb-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.s-eb-opt { position: relative; display: block; cursor: pointer; }
+.s-eb-opt input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+.s-eb-opt__card { display: flex; flex-direction: column; gap: 16px; min-height: 96px; padding: 12px; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--muted); transition: box-shadow .12s, color .12s; }
+.s-eb-opt:hover .s-eb-opt__card { box-shadow: inset 0 0 0 1px var(--brand); }
+.s-eb-opt__top { display: flex; align-items: center; justify-content: space-between; height: 32px; color: var(--text-2); }
+.s-eb-opt__top > svg { width: 32px; height: 32px; }
+.s-eb-opt__tick { display: grid; place-items: center; width: 24px; height: 24px; color: var(--brand); opacity: 0; }
+.s-eb-opt__name { font: 400 16px/24px var(--font); }
+.s-eb-opt input:checked + .s-eb-opt__card { box-shadow: inset 0 0 0 2px var(--brand); color: var(--text); }
+.s-eb-opt input:checked + .s-eb-opt__card .s-eb-opt__top { color: var(--text); }
+.s-eb-opt input:checked + .s-eb-opt__card .s-eb-opt__tick { opacity: 1; }
+.s-eb-opt input:focus-visible + .s-eb-opt__card { outline: 2px solid var(--brand); outline-offset: 2px; }
+.s-eb-info { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: var(--r-sm); background: #edf2fa; font: 400 14px/20px var(--font); color: var(--text); }
+[data-theme="dark"] .s-eb-info { background: var(--brand-tint); }
+.s-eb-info svg { flex: none; width: 24px; height: 24px; color: var(--text-2); }
+.s-eb-info p { flex: 1 1 0; min-width: 0; margin: 0; }
+.s-eb { --bk-tax-text: #1b1b1b; }
+[data-theme="dark"] .s-eb { --bk-tax-text: var(--text); }
+
+/* ---------- tablet (Figma 2:51146: the same single column, the pay button spans the card) ---------- */
+@media (max-width: 1099px) {
+  .s-eb .bk-pay { width: 100%; align-self: stretch; padding: 0; }
+}
+/* ---------- mobile (Figma 2:52415: tabs share the width, counter under the price, photo on top, lists stacked) ---------- */
+@media (max-width: 599px) {
+  .s-eb-tabs { padding: 0; gap: 0; }
+  .s-eb-tab { flex: 1 1 0; padding: 0 8px 15px; }
+  .s-eb-tickets__price { min-width: 0; flex-wrap: wrap; gap: 4px 16px; }
+  .s-eb-disc__text { min-width: 0; flex: 1 1 0; }
+  .s-eb-disc__text span { white-space: normal; }
+  .s-eb-total { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .s-eb-tour { flex-direction: column; gap: 16px; }
+  .s-eb-tour .bk-photo { order: -1; width: 100%; height: 218px; }
+  .s-eb-lists { flex-direction: column; gap: 12px; width: 100%; }
+  .s-eb-list { width: 100%; flex: none; }
+  .s-eb-tour__title { order: -1; }
+  .s-eb-pay { gap: 12px; }
+}

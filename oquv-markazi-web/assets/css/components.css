@@ -1,0 +1,432 @@
+/* components.css - shared components of "Online o'quv markazi" (TOMU). Numbers come from the Figma dumps (design width 1440).
+ * Sections: 1 buttons  2 forms  3 tabs/chips/badges/avatar  4 course cards  5 public header + footer  6 student header
+ *           7 staff shell  8 auth layout  9 tariffs  10 overlays (modal / popover / mobile menu)  11 table + toolbar  12 misc
+ * Responsive: breakpoint 900px = hamburger (the design's 412px mobile frames are the reference below it). */
+
+/* ================= 1. buttons ================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: var(--r-sm);
+  background: transparent; color: var(--text); font: 400 16px/24px var(--font); white-space: nowrap; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.btn .ic { flex: none; width: 20px; height: 20px; }
+.btn--primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-btn); }
+.btn--primary:hover { background: var(--primary-hover); }
+.btn--primary:active { background: var(--primary-press); }
+.btn--outline { background: #fff; border-color: var(--border); }
+.btn--outline:hover { background: var(--gray-fill); }
+.btn--gray { background: var(--gray-btn); color: #fff; }
+.btn--gray:hover { background: var(--gray-btn-hover); }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--danger:hover { background: var(--danger-hover); }
+.btn--soft { background: var(--primary-soft); color: var(--primary); }
+.btn--soft:hover { background: #d6e7ff; }
+.btn--ghost:hover { background: var(--gray-fill); }
+.btn--sm { min-height: 40px; padding: 0 16px; }          /* header "Kirish" 73x40, "filtr" */
+.btn--lg { min-height: 50px; }                            /* auth + modal submit */
+.btn--block { display: flex; width: 100%; }
+.btn--ui { font-family: var(--font-ui); font-weight: 500; box-shadow: var(--shadow-btn-2); }   /* tariff buttons (Inter Medium) */
+.btn[disabled], .btn.is-disabled { opacity: .5; pointer-events: none; }
+.link { color: var(--primary); font: 600 16px/24px var(--font-ui); cursor: pointer; background: none; border: 0; padding: 0; }
+.link:hover { text-decoration: underline; }
+.link--sm { font: 400 14px/20px var(--font-ui); }
+.link--start { align-self: flex-start; }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); cursor: pointer; }
+.icon-btn:hover { background: var(--gray-fill); }
+.ic { flex: none; display: inline-block; vertical-align: middle; }
+
+/* ================= 2. forms ================= */
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field__label { font: 600 16px/24px var(--font-ui); color: var(--muted); }
+.ui-modal .field__label { color: var(--text); }
+.input {
+  width: 100%; height: 48px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: #fff; color: var(--text); font: 400 16px/24px var(--font-ui);
+  transition: border-color .15s, box-shadow .15s;
+}
+.input::placeholder { color: var(--muted); opacity: 1; }
+.input:focus { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.field.has-error .input { border-color: var(--danger); }
+.field.has-error .input:focus { box-shadow: 0 0 0 3px rgba(227, 73, 53, .16); }
+.field__error { display: none; font: 400 14px/20px var(--font); color: var(--danger); }
+.field.has-error .field__error { display: block; }
+select.input {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23465670' d='M12.0006 13.1714L16.9504 8.22168L18.3646 9.63589L12.0006 15.9999L5.63672 9.63589L7.05093 8.22168L12.0006 13.1714Z'/%3E%3C/svg%3E") no-repeat right 12px center / 24px 24px;
+}
+select.input:invalid, select.input.is-empty { color: var(--muted); }
+select.input option { color: var(--text); }
+textarea.input { height: auto; min-height: 112px; resize: vertical; }
+.input--search { padding-left: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23465670' d='M15.0271 13.8473L18.5961 17.4162L17.4176 18.5947L13.8486 15.0258C12.5654 16.0525 10.938 16.6666 9.16797 16.6666C5.02797 16.6666 1.66797 13.3066 1.66797 9.16663C1.66797 5.02663 5.02797 1.66663 9.16797 1.66663C13.308 1.66663 16.668 5.02663 16.668 9.16663C16.668 10.9366 16.0538 12.564 15.0271 13.8473ZM13.3552 13.229C14.3742 12.1788 15.0013 10.7463 15.0013 9.16663C15.0013 5.94371 12.3909 3.33329 9.16797 3.33329C5.94505 3.33329 3.33464 5.94371 3.33464 9.16663C3.33464 12.3895 5.94505 15 9.16797 15C10.7476 15 12.1801 14.3729 13.2303 13.3539L13.3552 13.229Z'/%3E%3C/svg%3E") no-repeat 14px center / 20px 20px; }
+.form { display: flex; flex-direction: column; gap: 24px; }
+.form-error-note { display: none; padding: 10px 14px; border-radius: var(--r-sm); background: #fdecea; color: var(--danger-ink); font: 400 14px/20px var(--font); }
+.form-error-note.show { display: block; }
+.demo-hint { font: 400 13px/18px var(--font); color: var(--muted); text-align: center; }
+.demo-hint b { font-weight: 600; color: var(--text); }
+
+.check { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font: 400 16px/24px var(--font); }
+.check input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-content: center; width: 20px; height: 20px; margin: 0; border: 1px solid var(--border); border-radius: 4px; background: #fff; cursor: pointer; transition: background-color .12s, border-color .12s; }
+.check input:checked { background: var(--primary); border-color: var(--primary); }
+.check input:checked::after { content: ""; width: 10px; height: 6px; margin-top: -2px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+.check--radio input { border-radius: 50%; }
+.check--radio input:checked { background: #fff; }
+.check--radio input:checked::after { width: 10px; height: 10px; margin: 0; border: 0; border-radius: 50%; background: var(--primary); transform: none; }
+.check input:focus-visible { box-shadow: var(--focus-ring); }
+.switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font: 400 16px/24px var(--font); }
+.switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: 999px; background: var(--border); cursor: pointer; transition: background-color .15s; }
+.switch input::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .2); transition: transform .15s; }
+.switch input:checked { background: var(--primary); }
+.switch input:checked::after { transform: translateX(16px); }
+.upload { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px dashed var(--border); border-radius: var(--r-sm); background: #fff; color: var(--muted); font: 400 16px/24px var(--font-ui); cursor: pointer; }
+.upload:hover { border-color: var(--primary); }
+.upload .ic { width: 24px; height: 24px; color: #32475c; opacity: .54; }
+.upload.has-file { border-style: solid; color: var(--text); }
+
+/* ================= 3. tabs / chips / badges / avatar / divider ================= */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; height: 48px; padding: 12px; border-radius: var(--r-sm); background: transparent; color: var(--text); font: 400 16px/24px var(--font); white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s; }
+.tab:hover { background: var(--gray-fill); }
+.tab.is-active { background: var(--primary); color: #f5f5f5; }
+.tab.is-active:hover { background: var(--primary-hover); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font: 400 14px/20px var(--font); cursor: pointer; }
+.chip:hover { background: var(--gray-fill); }
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font: 500 12px/16px var(--font); background: var(--gray-fill); color: var(--muted); }
+.badge--danger { background: #fdecea; color: var(--danger); }
+.badge--success { background: #e3f6ee; color: var(--success); }
+.badge--primary { background: var(--primary-soft); color: var(--primary); }
+.avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--avatar-bg); color: #fff; font: 400 16px/24px var(--font); overflow: hidden; text-transform: uppercase; }
+.avatar--sm { width: 32px; height: 32px; font-size: 13px; }
+.avatar--lg { width: 64px; height: 64px; font-size: 22px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.divider { height: 1px; background: var(--divider); border: 0; margin: 0; }
+.list-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.list-row:last-child { border-bottom: 0; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); }
+
+/* ================= 4. course cards ================= */
+.course-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 30px; }
+.course-grid--3 { --cols: 3; }
+.course-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-bottom: 16px; text-align: left; background: transparent; }
+.course-card[data-go], .course-card[data-open] { cursor: pointer; }
+.course-card__thumb { position: relative; aspect-ratio: 255 / 160; border-radius: var(--r-lg); overflow: hidden; background: var(--gray-fill); }
+.course-card--lg .course-card__thumb { aspect-ratio: 410 / 280; }
+.course-card__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.course-card[data-go]:hover .course-card__thumb img { transform: scale(1.03); }
+.course-card__body { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.course-card__title { font: 600 20px/26px var(--font); color: var(--text); }
+.course-card[data-go]:hover .course-card__title { color: var(--primary); }
+.course-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; font: 400 14px/20px var(--font); color: var(--text); }
+.course-meta > span { display: inline-flex; align-items: center; gap: 4px; }
+.course-meta .ic { width: 20px; height: 20px; }
+.course-card__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font: 400 16px/24px var(--font); color: var(--text); }
+.course-block { display: flex; flex-direction: column; gap: 24px; }
+/* heading -> course list gaps measured in the design: "Mening kurslarim" (.h-page 28/36) -> grid 24 px (frame 2:79293); "Kurslar" / "Bizning kurslarimiz" (.h-hero 40/48) -> category tabs 40 px (frames 2:66759, 2:81359); tabs -> grid 24 px = the gap above */
+.h-page + .course-block, .h-page + .course-grid { margin-top: 24px; }
+.h-hero + .course-block { margin-top: 40px; }
+.course-empty { grid-column: 1 / -1; padding: 48px 0; text-align: center; color: var(--muted); }
+
+/* ================= 5. public header + footer ================= */
+.site-header { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); padding: 16px var(--gutter); max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; }
+.site-logo { display: block; flex: none; }
+.site-logo img { width: 97px; height: 64px; }
+.site-nav { display: flex; align-items: center; gap: 8px; }
+.nav-link { display: inline-flex; align-items: center; height: 40px; padding: 8px 16px; border-radius: var(--r-sm); font: 400 16px/24px var(--font); color: var(--text); white-space: nowrap; cursor: pointer; background: none; border: 0; transition: background-color .15s, color .15s; }
+.nav-link:hover { background: var(--gray-fill); }
+/* design: the current page is NOT highlighted in the public / student header (every frame draws all items alike); aria-current only marks it for the audit + screen readers */
+.nav-link[aria-current] { color: var(--text); }
+.site-header .btn--sm { margin-left: 0; }
+.menu-btn { display: none; place-items: center; width: 40px; height: 40px; margin-right: -8px; border-radius: var(--r-sm); cursor: pointer; }
+.menu-btn .ic { width: 24px; height: 24px; }
+
+.site-footer { border-top: 1px solid var(--border); margin-top: 0; }
+.footer-inner { max-width: 1216px; margin: 0 auto; padding: 48px 0; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 64px; }
+.footer-brand { display: flex; flex-direction: column; gap: 32px; }
+.footer-brand img { width: 97px; height: 64px; }
+.footer-tag { font: 400 16px/24px var(--font-ui); color: var(--footer-text); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.footer-nav .nav-link { height: auto; padding: 0; border-radius: 4px; font: 600 16px/24px var(--font); background: none; }
+.footer-nav .nav-link:hover { background: none; color: var(--primary); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--divider); }
+.footer-copy { font: 400 16px/24px var(--font); color: var(--footer-muted); }
+.footer-phones { display: flex; gap: 32px; flex-wrap: wrap; }
+.footer-phones span { display: inline-flex; align-items: center; gap: 8px; font: 400 16px/24px var(--font); color: var(--footer-text); }
+.footer-phones .ic { width: 20px; height: 20px; }
+.demo-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding: 10px 16px; border-top: 1px dashed var(--border); background: #fafbfc; color: var(--muted); font: 400 12px/16px var(--font); text-align: center; }
+.demo-strip a { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); font-weight: 500; }
+.demo-strip a:hover { border-color: var(--primary); color: var(--primary); }
+.page-public > main, .page-student > main { display: block; }
+
+/* ================= 6. student header ================= */
+/* logo | nav | right group. The design centres the nav at x = 600 (not 720): a 1fr middle cell + a small right margin lands there at 1440 and still fits at 1000 */
+.student-header { position: relative; z-index: 20; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: var(--header-h); padding: 16px var(--gutter); max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; }
+.student-header .site-nav { justify-self: center; margin-right: 8px; }
+.header-right { display: flex; align-items: center; gap: 24px; }
+.chat-btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 8px 16px; border-radius: var(--r-sm); font: 400 16px/24px var(--font); color: var(--text); cursor: pointer; white-space: nowrap; transition: background-color .15s; }
+.chat-btn:hover, .chat-btn.is-open { background: var(--gray-fill); }
+.chat-btn img { width: 20px; height: 20px; }
+.user-chip { display: inline-flex; align-items: center; gap: 8px; text-align: left; border-radius: var(--r-sm); cursor: pointer; }
+.user-chip__text { display: flex; flex-direction: column; min-width: 0; }
+.user-chip__name { font: 600 16px/24px var(--font); color: var(--text); white-space: nowrap; }
+.user-chip__sub { font: 400 14px/20px var(--font); color: var(--text); white-space: nowrap; }
+.user-chip:hover .user-chip__name { color: var(--primary); }
+
+/* ================= 7. staff shell ================= */
+.staff { display: flex; min-height: 100vh; background: #fff; }
+.staff-sidebar { flex: 0 0 var(--sidebar-w); width: var(--sidebar-w); position: sticky; top: 0; align-self: flex-start; height: 100vh; padding: 16px 18px; border-right: 1px solid var(--border); background: #fff; overflow-y: auto; }
+.staff-logo { display: block; width: 97px; height: 64px; }
+.staff-logo img { width: 97px; height: 64px; }
+.staff-nav { display: flex; flex-direction: column; margin-top: 40px; }
+.staff-nav a { display: flex; align-items: center; gap: 8px; height: 48px; padding: 12px 16px; border-radius: var(--r-md); font: 400 16px/24px var(--font); color: var(--text); cursor: pointer; transition: background-color .15s, color .15s; }
+.staff-nav a .ic { width: 20px; height: 20px; color: var(--icon); }
+.staff-nav a:hover { background: var(--gray-fill); }
+.staff-nav a[aria-current] { background: var(--primary-soft); color: var(--primary); }
+.staff-nav a[aria-current] .ic { color: var(--primary); }
+.staff-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+/* design: the user chip sits 75 px from the right edge (x = 1365) while the page body ends at x = 1416 (24 px); the body starts 24 px under the top bar (y = 100).
+ * Exception: director/courses starts at y = 132 - its builder adds 32 px (see BUILD_NOTES). */
+.staff-top { display: flex; align-items: center; justify-content: flex-end; min-height: var(--staff-top-h); padding: 16px var(--staff-chip-r) 16px var(--staff-pad-l); }
+.staff-top .staff-logo-m { display: none; }
+.staff-main { flex: 1 1 auto; padding: 24px var(--staff-pad-r) 64px var(--staff-pad-l); }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 40px; margin-bottom: 24px; }
+.page-head--top { align-items: flex-start; }   /* admin lists: the heading is top-aligned with the 40 px toolbar */
+.page-head h1, .page-head h2 { font: 600 24px/32px var(--font); }
+.page-title { font: 600 28px/36px var(--font); }
+.page-main { padding-top: 32px; padding-bottom: 64px; }   /* vertical only: it is used together with .container, which owns the side padding */
+.section-title { font: 600 24px/32px var(--font); }
+
+/* ================= 8. auth layout (login / register / staff-login) ================= */
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; background: #fff; }
+.auth-photo { position: relative; min-height: 100vh; border-radius: var(--r-xl); overflow: hidden; background: #8fa5e0; }
+.auth-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.auth-side { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px 40px; }
+.auth-stack { position: relative; width: 100%; max-width: 640px; }
+.auth-stack .auth-card { max-width: none; }
+.auth-logo { position: absolute; left: 24px; top: 26px; display: block; }
+.auth-logo img { width: 97px; height: 64px; }
+.auth-card { width: 100%; max-width: 640px; padding: 40px 32px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--shadow-auth); display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.auth-title { font: 600 40px/48px var(--font-ui); color: var(--text); text-align: center; }
+.auth-form { width: 100%; max-width: 576px; display: flex; flex-direction: column; gap: 24px; }
+.auth-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.auth-actions .link--sm { padding: 0 8px; }
+.auth-aside { position: absolute; left: 0; right: 0; top: 100%; margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; font: 400 13px/18px var(--font); color: var(--muted); text-align: center; }
+.auth-aside .link--sm { font-size: 13px; color: var(--muted); text-decoration: underline; }
+.auth-aside .link--sm:hover { color: var(--primary); }
+.input--phone, .input--pass::placeholder { letter-spacing: 0; }
+.auth .input--pass:placeholder-shown { padding-top: 16px; padding-bottom: 4px; font-size: 39px; line-height: 24px; }   /* the design shows the placeholder "********" large (~38px) and centred; typed dots stay 16px */
+
+/* ================= 9. tariffs (shared by course pages + staff tariffs) ================= */
+.tariff-section { background: var(--gray-fill); padding: 40px 0; }
+.tariff-section__title { margin-bottom: 40px; font: 600 40px/48px var(--font); text-align: center; }
+.tariff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.tariff-card { position: relative; display: flex; flex-direction: column; padding: 39px 31px 31px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; box-shadow: var(--shadow-card); }   /* design padding 40/32/32 measured from the outer edge (the 1px border is inside it) */
+.tariff-price { font: 600 40px/60px var(--font-ui); text-align: center; color: var(--text); }
+.tariff-name { margin-top: 16px; font: 600 20px/30px var(--font-ui); text-align: center; color: var(--text); }
+.tariff-features { display: flex; flex-direction: column; gap: 16px; margin: 32px 0 40px; }
+.tariff-features li { display: flex; align-items: center; gap: 12px; font: 400 16px/24px var(--font-ui); color: var(--muted); overflow-wrap: anywhere; }
+.tariff-features .ic { width: 24px; height: 24px; }
+/* "Most popular!" marker of the 12-month card. Design (relative to the card's top-left corner): hand-drawn arrow 69x57 at (237, -26), label 93x20 at (306, -30), Inter Medium 14/20 blue.
+ * Not drawn in the staff tariff pages (compact cards). Below 1100 px the arrow is dropped and only the label stays above / inside the card. */
+.tariff-popular { position: absolute; left: 236px; top: -27px; width: 69px; height: 57px; color: var(--primary); pointer-events: none; }
+.tariff-popular .ic { display: block; width: 69px; height: 57px; }
+.tariff-popular span { position: absolute; left: 69px; top: -4px; white-space: nowrap; font: 500 14px/20px var(--font-ui); }
+.tariff-grid--compact .tariff-popular { display: none; }
+.tariff-card > .btn { margin-top: auto; }
+.tariff-actions { display: flex; flex-direction: column; gap: 24px; margin-top: auto; }   /* staff cards: "Tarifga o'zgartirish kiritish" + "O'chirish" */
+.tariff-actions .btn { margin-top: 0; }
+.tariff-card .btn { white-space: normal; text-align: center; padding-top: 8px; padding-bottom: 8px; }
+.tariff-grid--compact .btn { padding-left: 12px; padding-right: 12px; }   /* a long label wraps instead of spilling out of a narrow card */
+.tariff-grid--compact .tariff-price { font: 600 32px/40px var(--font); }   /* staff frames set the price in Roboto 32/40 (the public ones in Inter 40/60) */
+
+/* ================= 10. overlays: modal / popover / mobile menu / chat blocks ================= */
+/* template bug: stage.css sets `#overlays > * { pointer-events: auto }`, which beats `.demo-toast { pointer-events: none }` - the hidden toast then swallows clicks at the bottom centre
+ * (it covered the pinned bottom buttons of the mobile menu / chat pages after a toast). Fix here, stage.css stays a verbatim template copy. */
+#overlays > .demo-toast { pointer-events: none; }
+.demo-layer.ui-modal .demo-backdrop, .demo-layer.ui-menu .demo-backdrop { background: var(--scrim); }
+.demo-layer.demo-modal.ui-modal .demo-panel {
+  width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 40px; border: 1px solid var(--border);
+  border-radius: var(--r-lg); background: var(--sheet-bg); box-shadow: var(--shadow-pop); overflow-y: auto;
+}
+.demo-layer.demo-modal.ui-modal--sm .demo-panel { width: min(560px, calc(100vw - 32px)); }
+.demo-layer.demo-modal.ui-modal--xs .demo-panel { width: min(480px, calc(100vw - 32px)); }
+.ui-modal-title { margin-bottom: 24px; font: 600 24px/32px var(--font); text-align: center; color: var(--text); }
+.ui-modal-title--ui { font-family: var(--font-ui); }
+.demo-layer.demo-modal.ui-modal--auth .demo-panel { padding: 40px 32px; border-radius: var(--r-xl); }
+.ui-modal--auth .ui-modal-title { margin-bottom: 32px; font: 600 40px/48px var(--font-ui); }
+.ui-modal--auth .auth-form { margin: 0 auto; }
+.ui-x { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); color: var(--text); cursor: pointer; }
+.ui-x:hover { background: var(--gray-fill); }
+.ui-x .ic { width: 24px; height: 24px; }
+.ui-modal-actions { display: flex; gap: 16px; justify-content: center; margin-top: 24px; }
+.ui-modal-actions .btn { flex: 0 0 240px; min-height: 48px; }
+.ui-confirm { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ui-confirm__art { width: 240px; height: 240px; object-fit: contain; margin: 0 0 24px; }
+.ui-confirm__text { color: var(--danger-ink); font: 600 16px/24px var(--font); }
+/* logout confirm, desktop frame 2:79900: card 640x560, padding 40; title 32 -> 12 -> art 240 -> 20 -> text 24 -> 104 -> buttons 2 x 240 (gap 24) */
+.ui-modal--confirm .ui-modal-title { margin-bottom: 12px; }
+.ui-modal--confirm .ui-confirm__art { margin-bottom: 20px; }
+.ui-modal--confirm .ui-modal-actions { margin-top: 104px; gap: 24px; }
+.ui-notice { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.ui-notice__art { width: min(480px, 100%); aspect-ratio: 3 / 2; object-fit: contain; }
+.ui-notice__title { font: 600 20px/30px var(--font-ui); color: var(--text); }
+.ui-notice__text { max-width: 560px; font: 400 16px/24px var(--font-ui); color: #3a3a3a; }
+
+.demo-layer.demo-modal.ui-pop .demo-backdrop { background: transparent; }
+.demo-layer.demo-modal.ui-pop .demo-panel { left: 0; top: 0; width: 400px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); padding: 24px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--sheet-bg); box-shadow: var(--shadow-pop); transform: translateY(-4px); opacity: 0; transition: opacity .14s ease, transform .14s ease; overflow-y: auto; }
+.demo-layer.demo-modal.ui-pop.open .demo-panel { transform: none; opacity: 1; }
+.demo-layer.demo-modal.ui-pop.ui-pop--center .demo-backdrop { background: var(--scrim); }
+.demo-layer.demo-modal.ui-pop.ui-pop--center .demo-panel { left: 50% !important; top: 50% !important; width: min(380px, calc(100vw - 32px)) !important; transform: translate(-50%, -48%); }
+.demo-layer.demo-modal.ui-pop.ui-pop--center.open .demo-panel { transform: translate(-50%, -50%); }
+.pop-title { font: 600 16px/24px var(--font); color: var(--text); }
+.pop-chat { display: flex; flex-direction: column; min-height: 400px; }
+.pop-chat--list { min-height: 0; gap: 16px; }
+.pop-chat__body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px 0 24px; text-align: center; }
+.pop-chat__art { width: 120px; height: 120px; object-fit: contain; }
+.pop-chat__text { font: 600 16px/24px var(--font); color: var(--text); }
+.zoom-box { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: var(--r-sm); background: var(--gray-fill); }
+.zoom-link { color: var(--primary); font: 400 14px/20px var(--font); text-align: left; word-break: break-all; cursor: pointer; }
+.zoom-link:hover { text-decoration: underline; }
+.zoom-card { color: var(--muted); font: 400 12px/18px var(--font); word-break: break-all; }
+.pop-user { display: flex; flex-direction: column; gap: 24px; }
+.pop-profile { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.pop-profile .user-chip__text { flex: 1 1 auto; }
+.pop-profile > .ic { width: 24px; height: 24px; }
+.pop-items { display: flex; flex-direction: column; gap: 16px; }
+.pop-item { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-sm); font: 400 16px/24px var(--font); color: var(--text); cursor: pointer; transition: background-color .15s; }
+.pop-item:hover { background: var(--gray-fill); }
+.pop-item .ic { width: 20px; height: 20px; }
+.pop-sub { margin-top: -20px; font: 400 14px/20px var(--font); color: var(--muted); }
+
+/* mobile menu (full-screen layer). Design frames 412 x 909: header 56 (logo 48x32 + the SAME hamburger icon), list from y = 80, the action buttons are pinned to the bottom.
+ * public: links 44 high / gap 8 + "Kirish" (bottom 32);  student: profile (y 91), 2 ruled links, 2 icon rows, "Tizimdan chiqish" (bottom 29);
+ * staff: nav rows 48 / r12 from y = 80, bottom stack profile / "Login va parolni o'zgartirish" / "Tizimdan chiqish" with 24 gaps. */
+.demo-layer.demo-modal.ui-menu .demo-panel { left: 0; top: 0; width: 100%; height: 100%; max-height: none; padding: 0; border: 0; border-radius: 0; background: #fff; transform: none; opacity: 1; box-shadow: none; overflow-y: auto; display: flex; flex-direction: column; }
+.demo-layer.demo-modal.ui-menu .demo-backdrop { display: none; }
+.menu-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 12px 16px; }
+.menu-head .site-logo img { width: 48px; height: 32px; }
+.menu-close { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -8px; border-radius: var(--r-sm); cursor: pointer; }
+.menu-close:hover { background: var(--gray-fill); }
+.menu-close .ic { width: 24px; height: 24px; }
+.menu-list { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 24px 16px 32px; }
+.menu-link { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 0; font: 600 16px/24px var(--font); color: var(--text); cursor: pointer; text-align: left; width: 100%; }
+.menu-link .ic { width: 20px; height: 20px; color: var(--icon); }
+.menu-actions { display: flex; flex-direction: column; gap: 24px; margin-top: auto; padding-top: 24px; }
+.menu-actions .btn { min-height: 48px; justify-content: center; }
+.menu-actions .btn--gray { background: var(--gray-btn-mobile); }
+.menu-profile { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; text-align: left; }
+button.menu-profile { cursor: pointer; }
+.menu-list--student { padding-bottom: 29px; }
+.menu-list--student .menu-profile { margin-top: 11px; margin-bottom: 16px; }
+.menu-rules { display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border); }
+.menu-rows { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 0 -7px; }   /* the design draws this group 7 px left of the others */
+.menu-row { display: flex; align-items: center; gap: 8px; height: 40px; padding: 8px 16px; border-radius: var(--r-sm); font: 600 16px/24px var(--font); color: var(--text); text-align: left; cursor: pointer; }
+.menu-row:hover { background: var(--gray-fill); }
+.menu-row img { width: 24px; height: 24px; }
+.menu-list--staff { gap: 0; padding-bottom: 29px; }
+.menu-staff-nav { display: flex; flex-direction: column; }
+.menu-staff-nav a { display: flex; align-items: center; gap: 8px; height: 48px; padding: 12px 16px; border-radius: var(--r-md); font: 400 16px/24px var(--font); cursor: pointer; }
+.menu-staff-nav a:hover { background: var(--gray-fill); }
+.menu-staff-nav a .ic { color: var(--icon); width: 20px; height: 20px; }
+.menu-staff-nav a[aria-current] { background: var(--primary-soft); color: var(--primary); }
+.menu-staff-nav a[aria-current] .ic { color: var(--primary); }
+.menu-list--staff .menu-actions { padding-top: 24px; }
+.menu-list--staff .btn--outline { font-weight: 400; }
+
+/* full-screen pages (<= 900 px): live chat + application. Design: title at y = 80 (24/32), fields from y = 136 (gap 24), the button pinned to the bottom */
+.ui-fullpage .fp-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 24px; padding: 24px 16px 32px; }
+.fp-title { font: 600 24px/32px var(--font); color: var(--text); }
+.fp-center { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.fp-actions { margin-top: auto; }
+.form--page { flex: 1 1 auto; }
+.form--page > .btn:last-child { margin-top: auto; }
+
+/* ================= 11. data table + toolbar ================= */
+.toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.toolbar .grow { flex: 1 1 auto; }
+.search-field { position: relative; width: 240px; max-width: 100%; }
+.search-field .ic { position: absolute; left: 12px; top: 10px; width: 20px; height: 20px; color: var(--icon); pointer-events: none; }
+.search-field .input { height: 40px; padding: 8px 12px 8px 40px; font-family: var(--font); }
+.table-wrap { overflow-x: auto; border-radius: var(--r-sm); background: #fff; box-shadow: var(--shadow-table); }
+.data-table { width: 100%; border-collapse: collapse; font-family: var(--font); }
+.data-table th { height: 54px; padding: 16px 16px 16px 20px; background: var(--table-head-bg); color: var(--table-text); font: 500 12px/16px var(--font); letter-spacing: .17px; text-transform: uppercase; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--table-border); }
+.data-table td { height: 50px; padding: 8px 16px 8px 20px; border-bottom: 1px solid var(--table-border); color: var(--table-text); font: 400 16px/24px var(--font); letter-spacing: .15px; }
+.data-table td.is-strong { font-weight: 500; font-size: 14px; letter-spacing: .1px; }
+.data-table td.is-muted { color: var(--table-muted); }
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover td { background: #fafbfc; }
+.row-actions { display: inline-flex; align-items: center; gap: 12px; }
+.row-actions button { display: grid; place-items: center; width: 24px; height: 24px; cursor: pointer; }
+.row-actions .ic { width: 24px; height: 24px; }
+.table-empty { padding: 40px 16px; text-align: center; color: var(--muted); }
+
+/* ================= 12. misc ================= */
+.is-flash { animation: ui-flash 1.2s ease; }
+@keyframes ui-flash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 4px rgba(29, 122, 252, .28); } }
+.hand-note { display: inline-flex; align-items: flex-end; gap: 6px; color: var(--primary); }
+.pill-note { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--gray-fill); color: var(--muted); font: 500 12px/16px var(--font); }
+
+/* ================= responsive ================= */
+@media (max-width: 1319px) {
+  .tariff-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* staff tariff cards (3 x 349 wide at 1440) need ~309 px each to keep the price and the button label on one line */
+}
+@media (max-width: 1100px) {
+  .course-grid { --cols: 3; }
+  .footer-inner { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .tariff-popular { left: auto; right: 16px; top: -31px; width: auto; height: 20px; }
+  .tariff-popular .ic { display: none; }
+  .tariff-popular span { position: static; }
+}
+@media (max-width: 900px) {
+  .site-header, .student-header { display: flex; justify-content: space-between; padding: 12px 16px; gap: 12px; }
+  .site-logo img { width: 48px; height: 32px; }
+  .site-header .site-nav, .site-header .btn--sm, .student-header .site-nav, .student-header .header-right { display: none; }
+  .menu-btn { display: grid; }
+  .course-grid { --cols: 2; gap: 20px; }
+  /* footer: the 412 px frame stacks everything centred (padding 24, logo 48x32, tagline 14/20, links, divider, phones, copyright) */
+  .footer-inner { max-width: none; padding: 24px 22px; }
+  .footer-top { flex-direction: column; align-items: center; gap: 16px; padding: 0 32px 16px; text-align: center; }
+  .footer-brand { align-items: center; gap: 8px; }
+  .footer-brand img { width: 48px; height: 32px; }
+  .footer-tag { font: 400 14px/20px var(--font); color: var(--footer-text); }
+  .footer-nav { flex-direction: column; align-items: center; gap: 8px; }
+  .footer-bottom { flex-direction: column-reverse; align-items: center; gap: 8px; padding-top: 12px; text-align: center; }
+  .footer-copy { font-family: var(--font-ui); }
+  .footer-phones { flex-direction: column; align-items: center; gap: 8px; }
+  .footer-phones span { gap: 4px; font: 400 14px/20px var(--font); }
+  .staff { display: block; }
+  .staff-sidebar { display: none; }
+  .staff-top { justify-content: space-between; padding: 12px 16px; }
+  .staff-top .staff-logo-m { display: block; }
+  .staff-top .staff-logo-m img { width: 48px; height: 32px; }
+  .staff-top .user-chip { display: none; }
+  .staff-main { padding-top: 16px; }
+  .tariff-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .tariff-popular { top: 12px; right: 12px; }
+  .tariff-section__title { font-size: 32px; line-height: 40px; }
+  .auth { grid-template-columns: 1fr; }
+  .auth-photo { display: none; }
+  .auth-side { padding: 96px 16px 32px; align-items: flex-start; min-height: 100vh; }
+  .auth-aside { position: static; margin-top: 16px; }
+  .auth-card { padding: 24px 16px; box-shadow: none; border: 1px solid var(--border); gap: 24px; }
+  .auth-title { font-size: 28px; line-height: 36px; }
+  .demo-layer.demo-modal.ui-modal .demo-panel { padding: 24px; width: min(412px, calc(100vw - 32px)); }
+  .demo-layer.demo-modal.ui-modal--auth .demo-panel { padding: 24px 16px; }
+  .ui-modal--auth .ui-modal-title { font-size: 28px; line-height: 36px; margin-bottom: 24px; }
+  .ui-modal-actions { flex-direction: column; gap: 12px; }
+  .ui-modal-actions .btn { flex: none; width: 100%; }
+  .ui-modal-actions.ui-modal-actions--row { flex-direction: row; gap: 24px; }
+  .ui-modal-actions.ui-modal-actions--row .btn { flex: 1 1 0; width: auto; min-width: 0; }
+  /* logout confirm, mobile frame 2:85514: tall card (97 px from the top, 96 px from the bottom of the 909 px frame), padding 24, only the X on top, art 240 + 24 + text centred in the free space, buttons 2 x 154 (gap 24) pinned to the bottom */
+  .demo-layer.demo-modal.ui-modal--confirm .demo-panel { display: flex; flex-direction: column; height: max(calc(100vh - 193px), 480px); padding-bottom: 28px; }
+  .ui-modal--confirm .ui-confirm { flex: 1; justify-content: center; }
+  .ui-modal--confirm .ui-confirm__art { margin-bottom: 24px; }
+  .ui-modal--confirm .ui-modal-actions { margin-top: 24px; gap: 24px; }
+  .demo-layer.demo-modal.ui-pop .demo-panel { left: 50% !important; top: 50% !important; width: min(380px, calc(100vw - 32px)); transform: translate(-50%, -48%); }
+  .demo-layer.demo-modal.ui-pop.open .demo-panel { transform: translate(-50%, -50%); }
+  .demo-layer.demo-modal.ui-pop .demo-backdrop { background: var(--scrim); }
+}
+@media (max-width: 560px) {
+  .course-grid { --cols: 1; }
+  .page-title, .h-page { font-size: 24px; line-height: 32px; }
+}

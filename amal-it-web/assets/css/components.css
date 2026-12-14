@@ -1,0 +1,278 @@
+/* components.css - shared components of the Amal IT website.
+ * Owner: foundation. Package builders reuse these classes and put page-only rules in assets/css/pages/<page>.css.
+ * Naming: block__element--modifier (BEM-ish). Hover / focus / pressed states are NOT designed in Figma: the set below is the
+ * ONE invented, subtle set (links: colour, buttons: darker fill, cards: small lift) - nobody restyles it per page.
+ * Contents: 1 buttons  2 icon chip  3 header  4 footer  5 cards  6 forms  7 contact block  8 tabs  9 accordion
+ *           10 small bits (chip, badge, avatar, divider, list row, checkbox / radio / switch / select)  11 overlays (toast, modal, sheet) */
+
+/* =============================== 1. buttons =============================== */
+/* sizes: .btn--lg 64 px (r16, Bold 18)  .btn (md) 48 px (r12, Medium 18)  .btn--sm 36 px (r8, Regular 16)
+ * styles: .btn--primary (default) .btn--tinted .btn--gray .btn--plain      icons: <span class="btn__icon">svg</span> before / after the label */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 12px 18px; border: 0; border-radius: var(--r-12);
+  background: var(--blue); color: #fff;
+  font-size: var(--fs-18); font-weight: 500; line-height: 24px; white-space: nowrap;
+  cursor: pointer; user-select: none; text-align: center;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) ease;
+}
+.btn:hover { background: var(--blue-hover); }
+.btn:active { background: var(--blue-press); transform: translateY(1px); }
+.btn--lg { gap: 8px; min-height: 64px; padding: 16px 24px; border-radius: var(--r-16); font-weight: 700; --ls: .01em; }
+.btn--sm { min-height: 36px; padding: 6px 12px; border-radius: var(--r-8); font-size: var(--fs-16); font-weight: 400; line-height: 20px; }
+.btn--tinted { background: var(--tint); color: var(--blue); }
+.btn--tinted:hover { background: var(--tint-hover); }
+.btn--tinted:active { background: var(--tint-hover); }
+.btn--gray { background: var(--gray-fill); color: var(--blue); }
+.btn--gray:hover { background: var(--gray-hover); }
+.btn--gray:active { background: var(--gray-hover); }
+.btn--plain { background: transparent; color: var(--blue); }
+.btn--plain:hover { background: rgba(27, 104, 224, .08); }
+.btn--plain:active { background: rgba(27, 104, 224, .14); }
+.btn--block { display: flex; width: 100%; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.btn__icon { display: inline-flex; flex: none; width: 24px; height: 24px; margin-left: -6px; }   /* the design hangs the icon 6 px into the padding */
+.btn__icon svg { width: 100%; height: 100%; }
+.btn__icon + .btn__label ~ .btn__icon, .btn__icon--right { margin-left: 0; margin-right: -6px; }
+.btn--lg .btn__icon { width: 32px; height: 32px; margin-left: -8px; }
+.btn--lg .btn__icon + .btn__label ~ .btn__icon, .btn--lg .btn__icon--right { margin-left: 0; margin-right: -8px; }
+
+/* =============================== 2. icon chip / icon button =============================== */
+/* .icon-chip = the light-blue rounded square with a blue icon ("Large / Icon Button", not clickable inside cards):
+ *   --lg 64 px (service card)   --md 56 px (advantage card)   --sm 36 px (Small / Icon Button, use as <button class="icon-chip icon-chip--sm"> ) */
+.icon-chip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; border-radius: var(--r-16); background: var(--tint); color: var(--blue); }
+.icon-chip svg { width: 32px; height: 32px; }
+.icon-chip--md { width: 56px; height: 56px; }
+.icon-chip--sm { width: 36px; height: 36px; border-radius: var(--r-8); }
+.icon-chip--sm svg { width: 24px; height: 24px; }
+button.icon-chip, a.icon-chip { cursor: pointer; transition: background-color var(--t-fast) ease; }
+button.icon-chip:hover, a.icon-chip:hover { background: var(--tint-hover); }
+
+/* =============================== 3. header =============================== */
+/* layout.js renders:  <header class="site-header"> .site-header__inner.container > a.logo + div.site-header__bar > nav.site-nav + button.lang + a.btn
+ * + button.nav-toggle (below 1100 px the bar becomes a drop-down menu).  body[data-header="overlay"] -> .site-header--overlay (home hero). */
+#site-header { min-height: var(--header-h); }
+.site-header { position: relative; z-index: var(--z-header); }
+.site-header--overlay { position: absolute; top: 0; left: 0; right: 0; }
+#site-header.is-overlay { min-height: 0; }                                   /* overlay header takes no space: the hero starts at y = 0 */
+body[data-header="overlay"] .page { padding-top: calc(var(--header-h) + var(--page-top)); }   /* a plain .page under an overlay header */
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); padding-block: 16px; }
+.logo { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; color: var(--navy); font-size: var(--fs-30); font-weight: 700; line-height: var(--lh-130); white-space: nowrap; }
+.logo__img { width: 48px; height: 48px; flex: none; }
+.logo--light { color: var(--tint); }
+.site-header__bar { display: flex; align-items: center; gap: 32px; }
+.site-nav__list { display: flex; align-items: center; gap: 24px; }
+.site-nav__link { display: block; color: var(--navy); font-size: var(--fs-18); font-weight: 600; line-height: 24px; white-space: nowrap; transition: color var(--t-fast) ease; }
+.site-nav__link:hover, .site-nav__link[aria-current] { color: var(--blue); }
+.lang { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--font-alt); font-size: var(--fs-16); font-weight: 500; line-height: 28px; --ls: 0; white-space: nowrap; transition: opacity var(--t-fast) ease; }
+.lang:hover { opacity: .7; }
+.lang__flag { width: 32px; height: 32px; border-radius: var(--r-full); }
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-12); color: var(--navy); transition: background-color var(--t-fast) ease; }
+.nav-toggle:hover { background: rgba(11, 42, 90, .08); }
+.nav-toggle svg { width: 28px; height: 28px; }
+.nav-toggle .icon-close { display: none; }
+.site-header.is-open .nav-toggle .icon-open { display: none; }
+.site-header.is-open .nav-toggle .icon-close { display: block; }
+@media (max-width: 1099px) {
+  .nav-toggle { display: inline-flex; }
+  .site-header__bar {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 2;
+    flex-direction: column; align-items: stretch; gap: 20px;
+    padding: 16px var(--gutter) 28px; background: #fff; border-radius: 0 0 var(--r-32) var(--r-32); box-shadow: var(--shadow-pop);
+  }
+  .site-header.is-open .site-header__bar { display: flex; }
+  .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav__link { padding: 14px 0; font-size: var(--fs-20); border-bottom: 1px solid var(--divider); }
+  .lang { align-self: flex-start; }
+  .site-header__bar .btn { align-self: stretch; }
+}
+@media (min-width: 1100px) { .site-header__bar .btn { width: 128px; padding-inline: 0; } }   /* design: 128 px wide; Inter 4.x makes the label ~1 px wider and would push the whole menu 1 px left */
+
+/* =============================== 4. footer =============================== */
+/* dark block, 3 columns (Xizmatlar / Bizning afzaliklarimiz / Bog'lanish) + bottom row (logo, copyright) + "Demo" strip under the 429 px block */
+.site-footer { background: var(--footer-bg); color: #fff; }
+.site-footer__inner { display: flex; flex-direction: column; gap: 24px; padding-top: 40px; padding-bottom: 24px; }
+.site-footer__cols { display: grid; grid-template-columns: minmax(0, 401fr) minmax(0, 400fr) minmax(0, 400fr); column-gap: 24px; padding-bottom: 24px; box-shadow: inset 0 -1px 0 var(--tint-50); }
+.site-footer__col { display: flex; flex-direction: column; gap: 16px; align-content: start; min-width: 0; }
+.site-footer__title { font-size: var(--fs-32); font-weight: 700; line-height: var(--lh-140); color: #fff; }
+.site-footer__list { display: flex; flex-direction: column; gap: 8px; }
+.site-footer__link { display: inline-block; font-size: var(--fs-20); font-weight: 600; line-height: var(--lh-140); color: #fff; transition: color var(--t-fast) ease; }
+a.site-footer__link:hover { color: var(--tint); }      /* a footer link to the current page keeps the designed white: aria-current is for the audit / screen readers only */
+.site-footer__rows { display: flex; flex-direction: column; gap: 16px; }
+.site-footer__row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-20); font-weight: 600; line-height: var(--lh-140); color: #fff; }
+.site-footer__row svg { width: 24px; height: 24px; }
+.site-footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.site-footer__copy { font-size: var(--fs-16); font-weight: 500; line-height: 24px; color: var(--tint-50); text-align: right; }
+.site-footer__demo { padding: 0 var(--gutter) 14px; text-align: center; font-size: 12px; line-height: 16px; --ls: .04em; color: rgba(209, 225, 249, .38); }
+@media (min-width: 1440px) { .site-footer__cols { grid-template-columns: 401px 400px minmax(0, 1fr); } }   /* the design's column x: 96 / 521 / 945 */
+@media (max-width: 1023px) { .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 679px) {
+  .site-footer__cols { grid-template-columns: minmax(0, 1fr); }
+  .site-footer__title { font-size: 26px; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; }
+  .site-footer__copy { text-align: left; }
+}
+
+/* social icon row: <ul class="socials"> <li><button class="social" data-toast aria-label="Telegram">svg</button> ...
+ *   default = blue 32 px (contact block)   .socials--footer = white 24 px with navy holes */
+.socials { display: flex; align-items: center; gap: 32px; }
+.social { display: inline-flex; width: 32px; height: 32px; color: var(--blue); transition: opacity var(--t-fast) ease, transform var(--t-fast) ease; }
+.social svg { width: 100%; height: 100%; }
+.social:hover { opacity: .75; transform: translateY(-1px); }
+.socials--footer .social { width: 24px; height: 24px; color: #fff; --icon-hole: var(--navy); }
+
+@media (min-width: 1200px) { .site-nav__link, .lang > span, .service-card__title, .accordion__title { position: relative; top: 1px; } }   /* text nudge, see base.css */
+
+/* =============================== 5. cards =============================== */
+/* .service-card   612 wide on the page grid, title 40 / text 18, 64 px icon chip       (index + services)
+ * .advantage-card 400 wide, title 30 / text 18 (max 4 lines), 56 px icon chip           (index + service-web)
+ * .news-card      400 wide, cover 400x280 r16, date / title 24 / excerpt                (index + news)
+ * cards that are links / buttons lift 3 px on hover. Rows align to the top (align-items:start), they do not stretch. */
+.service-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; padding: 24px; text-align: left;
+  border-radius: var(--r-32); background: var(--surface-service); color: inherit;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.service-card__body { display: flex; flex-direction: column; gap: 8px; }
+.service-card__title { font-size: var(--fs-40); font-weight: 600; line-height: var(--lh-130); color: var(--ink); overflow-wrap: anywhere; }
+.service-card__text { font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+a.service-card:hover, button.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+@media (max-width: 767px) { .service-card__title { font-size: 30px; } }
+
+.advantage-card { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px 16px; border-radius: var(--r-32); background: var(--tint-35); }
+.advantage-card__body { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.advantage-card__title { font-size: var(--fs-30); font-weight: 600; line-height: var(--lh-130); color: var(--ink); overflow-wrap: anywhere; }
+.advantage-card__text {
+  height: 100px; margin-right: -4px; overflow: hidden;      /* -4 px: Inter 4.x is ~0.5 % wider than the design's Inter 3.19, the 6th card would wrap one word earlier */ font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4;
+}
+@media (max-width: 767px) { .advantage-card__title { font-size: 26px; } }
+
+.news-card { display: flex; flex-direction: column; gap: 16px; color: inherit; text-align: left; }
+.news-card__cover { width: 100%; aspect-ratio: 400 / 280; object-fit: cover; border-radius: var(--r-16); background: var(--tint); }
+.news-card__date { margin-inline: 2.5px; font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-140); color: var(--muted); }   /* date + excerpt are 395 px wide, centred in the 400 px card (x = 2.5) in the design */
+.news-card__title { font-size: var(--fs-24); font-weight: 700; line-height: var(--lh-130); color: var(--ink); transition: color var(--t-fast) ease; }
+.news-card__text { margin-inline: 2.5px; font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-140); color: var(--muted); }
+a.news-card:hover .news-card__title { color: var(--blue); }
+
+/* =============================== 6. forms =============================== */
+/* <div class="field"><label class="field__label" for="x">Label <span class="req">*</span></label><input class="input" id="x"> <p class="field__error">..</p></div>
+ * validation (ui.js: UI.initForm) toggles .is-invalid on the control and fills .field__error */
+.field { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.field__label { --ls: 0; font-size: var(--fs-13); font-weight: 400; line-height: 20px; color: var(--label); }
+.req { color: var(--req); }
+.input, .textarea, .select {
+  display: block; width: 100%; height: 36px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-4); background: #fff;
+  font-size: var(--fs-14); font-weight: 400; line-height: 21px; --ls: 0; color: var(--label);
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+.textarea { height: 147px; padding: 6px 12px; resize: none; }
+.input::placeholder, .textarea::placeholder { font-style: italic; color: var(--placeholder); opacity: 1; }
+.input:hover, .textarea:hover, .select:hover { border-color: #c4c7cb; }
+.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(27, 104, 224, .16); }
+.input.is-invalid, .textarea.is-invalid, .select.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(217, 45, 32, .12); }
+.field__error { margin-top: 4px; font-size: var(--fs-13); line-height: 18px; --ls: 0; color: var(--danger); }
+.form-note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: var(--r-12); background: #fff; color: var(--success); font-size: var(--fs-14); font-weight: 600; line-height: 1.4; --ls: 0; box-shadow: inset 0 0 0 1px rgba(18, 128, 92, .35); }
+.form-note svg { width: 22px; height: 22px; margin-top: -1px; }
+.select { padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2305152d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; cursor: pointer; }
+
+/* =============================== 7. contact block =============================== */
+/* panel (#f6f9fe, r32) centred 400 px form + 497 px info column. Used on index (bottom) and on contact. Built by UI.contactBlock(). */
+.contact-block { display: flex; align-items: flex-start; justify-content: center; gap: 24px; padding: 40px 0; border-radius: var(--r-32); background: var(--tint-20); }
+.contact-block__form { display: flex; flex-direction: column; gap: 24px; flex: 0 1 400px; min-width: 0; }
+.contact-block__form .field:first-child { margin-bottom: -4px; }      /* the Figma instance of the first field is 4 px shorter than its content */
+.contact-block__info { display: flex; flex-direction: column; gap: 32px; flex: 0 1 497px; min-width: 0; }
+.contact-block__rows { display: flex; flex-direction: column; gap: 16px; }
+.contact-row { display: flex; align-items: center; gap: 11px; font-size: var(--fs-18); font-weight: 500; line-height: var(--lh-140); color: var(--text); }
+.contact-row--top { align-items: flex-start; }
+.contact-row svg { width: 32px; height: 32px; color: var(--blue); }
+.contact-row span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 899px) {
+  .contact-block { flex-direction: column; align-items: stretch; gap: 32px; padding: 32px 20px; }
+  .contact-block__form, .contact-block__info { flex: none; }
+}
+
+/* =============================== 8. tabs / segmented filter =============================== */
+/* <div class="tabs" role="tablist"><button class="tab is-active" role="tab" aria-selected="true">Barchasi</button> ... (portfolio filter) */
+.tabs { display: flex; flex-wrap: wrap; gap: 24px; }
+.tab { padding: 0 4px 2px; border-bottom: 2px solid transparent; font-size: var(--fs-24); font-weight: 600; line-height: var(--lh-130); color: var(--muted-2); transition: color var(--t-fast) ease; }
+.tab:hover { color: var(--blue); }
+.tab.is-active, .tab[aria-selected="true"] { font-weight: 700; color: var(--blue); border-bottom-color: var(--blue); }
+
+/* =============================== 9. accordion =============================== */
+/* UI.accordion(items, {variant:'tech'|'faq'}) -> <div class="accordion accordion--tech"> <div class="accordion__item is-open"> <button class="accordion__head">...
+ * tech: closed = outlined box (2 px #d1e1f9), open = #f6f9fe fill. faq: closed = bottom divider only, open = #f6f9fe fill + divider.
+ * chevron: the design draws the SAME arrow with opposite meaning in the two sets (tech: closed ^ / open v, faq: closed v / open ^). Kept as designed. */
+.accordion { display: flex; flex-direction: column; width: 100%; }
+.accordion--tech { gap: 16px; }
+.accordion__item { display: flex; flex-direction: column; gap: 16px; padding: 32px; }
+.accordion__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; }
+.accordion__title { min-width: 0; font-size: var(--fs-40); font-weight: 700; line-height: var(--lh-130); color: var(--ink); overflow-wrap: anywhere; }
+.accordion__chev { width: 32px; height: 32px; flex: none; color: var(--chev); transition: transform .22s var(--ease); }
+.accordion__body { font-size: var(--fs-32); font-weight: 500; line-height: var(--lh-140); color: var(--muted); }
+.accordion__body > * + * { margin-top: 16px; }
+.accordion__logos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; }
+.accordion__logos svg { height: 100px; width: auto; }
+.accordion__item:not(.is-open) .accordion__body { display: none; }
+.accordion--tech .accordion__item { border-radius: var(--r-16); box-shadow: inset 0 0 0 2px var(--tint); }
+.accordion--tech .accordion__item.is-open { background: var(--tint-20); box-shadow: none; }
+.accordion--tech .accordion__item:not(.is-open) .accordion__chev { transform: rotate(180deg); }
+.accordion--faq .accordion__item { box-shadow: inset 0 -1px 0 var(--divider); }
+.accordion--faq .accordion__item.is-open { background: var(--tint-20); }
+.accordion--faq .accordion__item.is-open .accordion__chev { transform: rotate(180deg); }
+.accordion__head:hover .accordion__title { color: var(--blue); }
+@media (max-width: 899px) {
+  .accordion__item { padding: 20px; }
+  .accordion__title { font-size: 26px; }
+  .accordion__body { font-size: var(--fs-20); }
+  .accordion__logos { gap: 20px; }
+  .accordion__logos svg { height: 64px; }
+}
+
+/* =============================== 10. small bits =============================== */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-full); background: var(--tint); color: var(--blue); font-size: var(--fs-14); font-weight: 600; line-height: 20px; }
+.chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--tint); }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; padding: 2px 8px; border-radius: var(--r-full); background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; }
+.avatar { display: inline-block; width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; background: var(--tint); }
+.divider { height: 1px; border: 0; background: var(--divider); }
+.list-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; box-shadow: inset 0 -1px 0 var(--divider); }
+.checkbox, .radio { display: inline-grid; place-content: center; flex: none; width: 20px; height: 20px; border: 2px solid #c4c7cb; background: #fff; cursor: pointer; transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease; }
+.checkbox { border-radius: var(--r-4); }
+.radio { border-radius: 50%; }
+.checkbox::after { content: ""; width: 10px; height: 6px; margin-top: -2px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) scale(0); transition: transform var(--t-fast) ease; }
+.radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform var(--t-fast) ease; }
+.checkbox:checked, .radio:checked { background: var(--blue); border-color: var(--blue); }
+.checkbox:checked::after { transform: rotate(-45deg) scale(1); }
+.radio:checked::after { transform: scale(1); }
+.switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: var(--r-full); background: #c4c7cb; cursor: pointer; transition: background-color var(--t-fast) ease; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform var(--t-fast) ease; }
+.switch:checked { background: var(--blue); }
+.switch:checked::after { transform: translateX(18px); }
+
+/* =============================== 11. overlays: toast, modal, sheet =============================== */
+/* core.js appends them to #overlays (fixed, above everything). DEMO.toast(text) / DEMO.modal(html) / DEMO.sheet(html); [data-close] closes. */
+#overlays { position: fixed; inset: 0; z-index: var(--z-overlay); pointer-events: none; overflow: hidden; }
+#overlays > * { pointer-events: auto; }
+.demo-toast {
+  position: absolute; left: 50%; bottom: 32px; max-width: min(92vw, 520px); padding: 14px 24px;
+  border-radius: var(--r-16); background: var(--ink); color: #fff; box-shadow: var(--shadow-pop);
+  font-size: var(--fs-16); font-weight: 600; line-height: 1.3; text-align: center;
+  opacity: 0; transform: translate(-50%, 8px); transition: opacity .18s ease, transform .18s ease; pointer-events: none;
+}
+.demo-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.demo-layer { position: absolute; inset: 0; }
+.demo-backdrop { position: absolute; inset: 0; background: rgba(5, 21, 45, .5); opacity: 0; transition: opacity .2s ease; }
+.demo-layer.open .demo-backdrop { opacity: 1; }
+.demo-panel { position: absolute; background: var(--sheet-bg); color: var(--text); }
+.demo-sheet .demo-panel { left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; padding: 32px var(--gutter) 40px; border-radius: var(--r-32) var(--r-32) 0 0; transform: translateY(100%); transition: transform .22s var(--ease); }
+.demo-sheet.open .demo-panel { transform: none; }
+.demo-modal .demo-panel { left: 50%; top: 50%; width: min(92vw, 520px); max-height: 88%; overflow-y: auto; padding: 32px; border-radius: var(--r-32); box-shadow: var(--shadow-pop); transform: translate(-50%, -48%) scale(.96); opacity: 0; transition: transform .2s ease, opacity .2s ease; }
+.demo-modal.open .demo-panel { transform: translate(-50%, -50%); opacity: 1; }
+.modal__title { margin: 0 0 12px; font-size: var(--fs-32); font-weight: 700; line-height: var(--lh-130); color: var(--navy); }
+.modal__text { font-size: var(--fs-18); line-height: var(--lh-140); color: var(--text); }
+.modal__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

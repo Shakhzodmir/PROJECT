@@ -1,0 +1,45 @@
+/* signup package: signup-phone, signup-sms, signup-profile.  Screen prefix: su- */
+.su-page { display: flex; flex-direction: column; min-height: 100%; padding: 24px var(--pad-x) 315px; }   /* 315 = iOS keyboard (291) + 24: the CTA sits at y 479 of the 852 px frame */
+.su-head { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }   /* design: 8 + 24; Chrome snaps the fractional 36.4 px heading line one pixel differently */
+.su-hint { font-size: var(--fs-17); color: var(--text-2); }
+.su-cta { margin-top: auto; padding-top: 24px; }
+
+/* ---------- signup-sms: 4 boxes (64x56, gap 16) + the real input over them ---------- */
+.su-otp { --su-digit: #000; --su-err-bg: #feefef; display: flex; flex-direction: column; gap: 8px; width: 304px; max-width: 100%; margin: 0 auto; }
+[data-theme="dark"] .su-otp { --su-digit: #fff; --su-err-bg: var(--surface); }          /* the design uses pure black / white digits and a pink (light) or surface (dark) pill */
+.su-otp__row { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.su-otp__box { display: grid; place-items: center; height: 56px; border-radius: var(--r-8); background: var(--surface); color: var(--su-digit); font-size: var(--fs-24); font-weight: var(--fw-bold); }
+.su-otp__box.is-active { background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }      /* the box that takes the next digit (the last one when the code is complete) */
+.su-otp.is-error .su-otp__box { background: var(--surface); box-shadow: inset 0 0 0 1px var(--danger); color: var(--danger); }
+.su-otp__input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; caret-color: transparent; }   /* 16 px: iOS does not zoom the page on focus */
+.su-otp__error { display: flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 4px 24px; border-radius: 20px; background: var(--su-err-bg); color: var(--danger); font-size: var(--fs-13); }
+[data-theme="dark"] .su-otp__error { font-size: var(--fs-11); }                         /* dark frame draws the pill text at 11 px, light at 13 px */
+.su-otp__error .ic { flex: none; }
+.su-resend { margin-top: 24px; text-align: center; font-weight: var(--fw-bold); color: var(--text-2); }
+[data-theme="dark"] .su-resend { font-weight: var(--fw-regular); }                      /* light frame: Bold 17, dark frame: Regular 17 */
+.su-resend__time { color: var(--brand); }
+.su-resend__btn { color: var(--brand); font-weight: var(--fw-bold); }
+@keyframes su-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.su-otp__row.is-shake { animation: su-shake .36s ease; }
+@media (prefers-reduced-motion: reduce) { .su-otp__row.is-shake { animation: none; } }
+
+/* ---------- signup-profile: title, two labelled inputs; CTA at y 469 (Android keyboard 301 + 24) ---------- */
+.su-page--profile { padding-bottom: 325px; }
+.su-title { margin-bottom: 24px; }
+.su-fields { display: flex; flex-direction: column; gap: 16px; }
+.su-fields .field__label { font-size: var(--fs-20); }                                  /* light frame: labels Bold 20 (the dark frames draw 17) */
+.su-fields .input:not(:placeholder-shown) { font-weight: var(--fw-bold); }               /* typed text: Bold 17 in the light frames ... */
+[data-theme="dark"] .su-fields .input:not(:placeholder-shown) { font-weight: var(--fw-regular); }   /* ... Regular 17 in the dark ones */
+
+/* ---------- success modal "Tabriklaymiz" (UI.successModal + class .su-modal added by signup-profile) ----------
+ * The shared card is 16 px taller than the design (gap 40 before the spinner, design 24), the spinner ring is thinner and the six dots sit elsewhere.
+ * Design 2:19366: card 345x462, spinner 64 px with a 12.4 px ring and an angular fade starting at 6 o'clock, dots (px, relative to the 297 px content box): see below. */
+.su-modal .success > .spinner { margin-top: -16px; }
+.su-modal .success > .spinner { background: conic-gradient(from 180deg, #25b478, rgba(37, 180, 120, 0)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12.4px), #000 calc(100% - 11.9px)); mask: radial-gradient(farthest-side, transparent calc(100% - 12.4px), #000 calc(100% - 11.9px)); animation-direction: reverse; }
+.su-modal .success__dot:nth-child(1) { left: 58px !important;  top: -22px !important; width: 30px !important; height: 30px !important; }
+.su-modal .success__dot:nth-child(2) { left: 195px !important; top: -22px !important; width: 14px !important; height: 14px !important; }
+.su-modal .success__dot:nth-child(3) { left: 227px !important; top: 54px !important;  width: 24px !important; height: 24px !important; }
+.su-modal .success__dot:nth-child(4) { left: 54px !important;  top: 78px !important;  width: 8px !important;  height: 8px !important; }
+.su-modal .success__dot:nth-child(5) { left: 193px !important; top: 130px !important; width: 16px !important; height: 16px !important; }
+.su-modal .success__dot:nth-child(6) { left: 109px !important; top: 130px !important; width: 12px !important; height: 12px !important; }
+[data-theme="dark"] .su-fields .field__label { font-size: var(--fs-17); }                /* dark frames draw the labels at 17 px (group 72 px high instead of 76) */

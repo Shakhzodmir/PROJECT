@@ -1,0 +1,52 @@
+/* screens/onboarding.css - package "onboarding" (builder-owned). Class prefix per screen: .intro__*, .splash__*, .phone__* ... */
+
+/* ---- intro (reference screen): design frame 393x852, everything centred, anchored like the design ---- */
+.intro { position: relative; height: 100%; }
+.intro__art { position: absolute; top: 165px; left: 50%; width: 350px; height: 350px; margin-left: -175px; }   /* empty pale-brand illustration slot of the design */
+.intro__text { position: absolute; top: 539px; left: var(--pad-x); right: var(--pad-x); font-size: 20px; font-weight: var(--fw-semibold); text-align: center; color: var(--text); }
+.intro__pager { position: absolute; left: 0; right: 0; bottom: 152px; }
+.intro__cta { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 64px; width: auto; }
+.intro__text.is-swap { animation: intro-in .24s ease both; }
+@keyframes intro-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+/* ---- splash (2:33947): logomark 97x117 at (84.5,326), wordmark 127x24 at (189,414) of the 393x852 frame ---- */
+.splash { position: absolute; inset: 0; display: block; background: var(--bg); }
+.splash__logo { position: absolute; left: calc(50% - 112px); top: calc(50% - 100px); width: 97px; height: 117px; }
+.splash__logo svg { width: 97px; height: 117px; }
+.splash__word { position: absolute; left: calc(50% - 7.5px); top: calc(50% - 12px); width: 127px; height: 24px; color: var(--text); }
+.splash__svg { width: 127px; height: 24px; }
+
+/* ---- registration chain: shared round arrow button (56x56 at (313,481) = 24px from the right, 315px from the bottom: above the 291px keyboard) ---- */
+.reg-next { position: absolute; right: var(--pad-x); bottom: 315px; width: 56px; z-index: 2; }
+
+/* ---- phone (2:36008 / 2:36017): heading at y=158, 50px input with brand border, hint ---- */
+.phone { padding: 70px var(--pad-x) 0; }
+.phone__title { margin-bottom: 24px; }
+.phone__box { display: flex; align-items: center; gap: 10px; height: 50px; padding: 16px 12px 16px 16px; border: 1px solid var(--brand); border-radius: var(--r-s); background: var(--bg); cursor: text; }
+.phone__prefix { flex: none; font-size: 14px; font-weight: var(--fw-semibold); color: var(--text); }
+.phone__input { flex: 1 1 auto; min-width: 0; height: 18px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: var(--fw-semibold); color: var(--text); }
+.phone__input:focus-visible { outline: none; }
+.phone__hint { margin-top: 16px; }
+
+/* ---- code (2:36033 / 2:36054): 5 round cells 32x32 gap 8, hint block (FF Nort 14/140%), resend line ---- */
+.code { position: relative; padding: 70px var(--pad-x) 0; }
+.code__title { margin-bottom: 24px; }
+.code__cells { position: relative; display: flex; justify-content: center; gap: 8px; height: 32px; margin-bottom: 24px; cursor: text; }
+.code__cell { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+.code__dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.code__digit { font-family: var(--font-nort); font-size: 20px; font-weight: var(--fw-semibold); line-height: 1.3; color: var(--text); }
+.code__input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font-size: 16px; text-align: center; opacity: 0; }
+.code__info { display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center; color: var(--text-2); font-size: 14px; }
+.code__sent { margin: 0; line-height: 19px; font-weight: var(--fw-regular); }
+.code__sent b, .code__resend b { font-weight: var(--fw-semibold); }
+.code__resend { font-size: 14px; line-height: 20px; color: var(--text-2); font-weight: var(--fw-regular); text-align: center; }
+
+/* ---- register (2:36078): fields at x=24 from y=128, gap 32; round arrow 6px under the form ---- */
+.reg { display: flex; flex-direction: column; gap: 32px; padding: 40px var(--pad-x) 24px; }
+.reg .input:focus-visible { outline: none; }
+.reg .input:focus { border-color: var(--brand); }
+.reg__work { display: flex; flex-direction: column; gap: 8px; }
+.reg__bullets { margin: 0; padding: 0 0 0 18px; list-style: disc; font-size: 12px; line-height: 1.3; color: var(--text); }
+.reg__bullets li { margin: 0 0 8px; padding: 0; }
+.reg__bullets li:last-child { margin-bottom: 0; }
+.reg__next { align-self: flex-end; margin-top: -26px; flex: none; }

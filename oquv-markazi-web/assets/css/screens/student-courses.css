@@ -1,0 +1,148 @@
+/* screens/student-courses.css - styles of package "student-courses" only (shared pieces live in components.css). Class prefix: stc-
+ * Numbers come from the Figma dumps of frame 2:66759 (catalogue) and frame 2:83737 (course page), design width 1440.
+ * Responsive: <= 1100 tighter, <= 900 = mobile layout (design twins 2:85998 / 2:89035, 412 px), <= 560 cards become rows (catalogue). */
+
+/* ================= shared pieces of the two screens ================= */
+.stc-h { font: 600 32px/40px var(--font-ui); color: var(--text); }            /* Inter SemiBold 32/40: "Siz nimami o'rganasiz", "Kurs tavsifi:", "O'quv dasturi" ... */
+.stc-it { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.stc-it .ic { flex: none; width: 24px; height: 24px; }
+
+/* ================= catalogue: student/courses (frame 2:66759) ================= */
+/* 4 columns of 300 (gap 30) in the 1290 column; thumbnail 300 x 200 (the shared card uses 255 : 160); rows are 24 apart (card 334 high, row pitch 358) */
+.stc-catalog .course-grid { row-gap: 24px; }
+.stc-catalog .course-card__thumb { aspect-ratio: 3 / 2; }
+
+/* ================= course page: student/courses/:id (frame 2:83737) ================= */
+/* side card 300 + gap 30 + main column 960 (x = 75 and 405) */
+.stc-course__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 30px; align-items: start; }
+.stc-main { display: flex; flex-direction: column; gap: 51px; min-width: 0; }
+
+/* left card: title, "tab bar", buy button (300 x 380; the 1 px border is part of the 16 px padding) */
+.stc-side { position: sticky; top: 24px; }
+.stc-side__card { display: flex; flex-direction: column; gap: 31px; padding: 15px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; }
+.stc-side__head { display: flex; flex-direction: column; gap: 8px; }
+.stc-side__title { font: 600 20px/26px var(--font); color: var(--text); }
+.stc-side__desc { font: 400 14px/16px var(--font); color: var(--text); }
+.stc-side__tabs { display: flex; flex-direction: column; gap: 12px; padding: 0 8px; box-shadow: inset 1px 0 0 var(--border); }
+.stc-side__tab { display: block; width: 100%; font: 600 14px/20px var(--font); text-align: left; color: var(--text); cursor: pointer; transition: color .15s; }
+.stc-side__tab:hover, .stc-side__tab[aria-current] { color: var(--primary); }
+
+/* hero: title block (padding 12) + poster 960 x 480 */
+.stc-hero { display: flex; flex-direction: column; gap: 24px; }
+.stc-hero__head { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.stc-hero__title { font: 600 32px/40px var(--font); color: var(--text); }
+.stc-hero__desc { font: 400 16px/24px var(--font); color: var(--text); }
+.stc-hero__row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.stc-instr { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.stc-instr__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #d9d9d9; }
+.stc-instr__name { font: 600 16px/24px var(--font); color: var(--text); }
+.stc-instr__role { font: 400 14px/20px var(--font); color: var(--muted); }
+.stc-poster { position: relative; aspect-ratio: 2 / 1; border-radius: var(--r-lg); overflow: hidden; background: #d9d9d9; }
+.stc-poster img { width: 100%; height: 100%; object-fit: cover; }
+.stc-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, .75); transition: transform .15s, background-color .15s; }
+.stc-play:hover { background: rgba(0, 0, 0, .88); transform: scale(1.06); }
+.stc-play .ic { width: 34px; height: 34px; }
+.stc-buy { margin: 0 12px; }   /* mobile only (.only-md): the desktop buy button lives in the side card */
+
+/* "Siz nimami o'rganasiz": 2 x 3 cards 468 x 162, radius 24 */
+.stc-learn { display: flex; flex-direction: column; gap: 24px; }
+.stc-learn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.stc-learn__card { display: flex; align-items: flex-start; gap: 16px; padding: 15px; border: 1px solid var(--border); border-radius: var(--r-xl); }
+.stc-learn__card > .ic { flex: none; width: 32px; height: 32px; }
+.stc-learn__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.stc-learn__title { font: 600 20px/26px var(--font-ui); color: var(--text); }
+.stc-learn__text { font: 400 16px/24px var(--font-ui); color: var(--muted); }
+
+/* "Kurs tavsifi:" + outcomes list: Roboto 20/28 muted */
+.stc-block { display: flex; flex-direction: column; gap: 10px; }
+.stc-block__text { font: 400 20px/28px var(--font); color: var(--muted); }
+.stc-list li { position: relative; padding-left: 30px; }
+.stc-list li::before { content: "\2022"; position: absolute; left: 11px; top: 0; }
+
+/* "O'quv dasturi": panel 960 (padding 32 / 40), 15 module rows 880 x 64 */
+.stc-curr { display: flex; flex-direction: column; gap: 40px; padding: 32px 40px; border-radius: var(--r-lg); background: rgba(241, 242, 244, .4); }
+.stc-curr__head { display: flex; flex-direction: column; gap: 16px; }
+.stc-curr__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font: 400 14px/20px var(--font-ui); color: var(--text); }
+.stc-curr__grp { display: flex; align-items: center; gap: 16px; }
+.stc-curr__list { display: flex; flex-direction: column; gap: 24px; }
+.stc-mod { border: 1px solid var(--border); border-radius: var(--r-lg); transition: background-color .15s, border-color .15s; }
+.stc-mod:hover { border-color: #c4c9d0; }
+.stc-mod.is-open { background: #fff; }
+.stc-mod__head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 15px 23px; border-radius: 15px; text-align: left; color: var(--text); cursor: pointer; }
+.stc-mod__title { flex: 1 1 auto; min-width: 0; font: 600 24px/32px var(--font-ui); }
+.stc-mod__info { display: flex; align-items: center; gap: 16px; font: 400 14px/20px var(--font-ui); }
+.stc-mod__panel { padding: 8px 24px 24px; border-top: 1px solid var(--border); }
+.stc-lessons { display: flex; flex-direction: column; }
+.stc-lesson { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--divider); font: 400 16px/24px var(--font-ui); color: var(--text); }
+.stc-lesson .ic { flex: none; width: 20px; height: 20px; }
+.stc-lesson__t { flex: 1 1 auto; }
+.stc-lesson__d { color: var(--muted); font-size: 14px; }
+.stc-mod__panel .btn { margin-top: 20px; }
+
+/* "Feedback": 4 cards 317 x 220, the row starts at the container edge and runs to the right edge of the 1440 frame */
+.stc-feedback { margin: 64px 0 0; padding: 40px 0 80px; }
+.stc-feedback__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; max-width: calc(var(--container) + 2 * var(--gutter)); margin: 40px auto 0; padding-left: var(--gutter); }
+.stc-fb { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; border-radius: var(--r-lg); background: var(--gray-fill); text-align: center; }
+.stc-fb__avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.stc-fb__who { display: flex; flex-direction: column; gap: 8px; }
+.stc-fb__name { font: 600 16px/24px var(--font); color: var(--text); }
+.stc-fb__text { font: 400 14px/20px var(--font); color: var(--text); }
+@media (min-width: 1441px) { .stc-feedback__row { padding-right: var(--gutter); } }
+
+/* ================= <= 1100: tablet ================= */
+@media (max-width: 1100px) {
+  .stc-curr { padding: 24px; }
+  .stc-feedback__row { gap: 16px; }
+}
+
+/* ================= <= 900: mobile (design twins 412 px) ================= */
+@media (max-width: 900px) {
+  .stc-screen .page-main { padding-top: 24px; padding-bottom: 24px; }
+  .stc-catalog .h-hero { font-size: 24px; line-height: 32px; text-align: center; }
+  .stc-catalog .h-hero + .course-block { margin-top: 24px; }
+  .stc-catalog .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+  .stc-catalog .tabs::-webkit-scrollbar { display: none; }
+  .stc-catalog .tab { flex: none; height: 40px; min-width: 64px; padding: 8px; }
+
+  .stc-course__grid { display: block; }
+  .stc-main { gap: 24px; }
+  .stc-hero__head { padding: 0; gap: 4px; }
+  .stc-hero__title { font-size: 24px; line-height: 32px; }
+  .stc-hero__desc { font-size: 14px; line-height: 20px; }
+  .stc-h { font-size: 20px; line-height: 26px; }
+  .stc-learn { gap: 16px; }
+  .stc-learn__grid { gap: 24px; }
+  .stc-block__text { font-size: 16px; line-height: 24px; }
+  .stc-curr { padding: 24px 16px; gap: 16px; background: transparent; }
+  .stc-feedback { margin-top: 24px; margin-bottom: 0; padding: 24px 0; }
+  .stc-feedback .h-hero { font-size: 24px; line-height: 32px; }
+  .stc-feedback__row { display: flex; gap: 17px; margin-top: 16px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .stc-feedback__row::-webkit-scrollbar { display: none; }
+  .stc-fb { flex: 0 0 272px; scroll-snap-align: start; padding: 24px 12px; }
+}
+
+/* ================= <= 640 ================= */
+@media (max-width: 640px) {
+  .stc-learn__grid { grid-template-columns: minmax(0, 1fr); }
+  .stc-learn__card { flex-direction: column; gap: 10px; padding: 15px 15px; }
+  .stc-hero__row { display: none; }
+  .stc-mod__head { padding: 7px 11px; }
+  .stc-mod__title { font-size: 16px; line-height: 24px; }
+  .stc-mod__info { gap: 8px; }
+  .stc-long { display: none; }
+  .stc-it { gap: 4px; }
+  .stc-it .ic { width: 20px; height: 20px; }
+}
+
+/* ================= <= 560: catalogue cards become rows (thumbnail 120 x 120 + text) ================= */
+@media (max-width: 560px) {
+  .stc-catalog .course-grid { row-gap: 24px; }
+  .stc-catalog .course-card { flex-direction: row; align-items: flex-start; gap: 8px; padding-bottom: 0; }
+  .stc-catalog .course-card__thumb { flex: none; width: 120px; height: 120px; aspect-ratio: auto; }
+  .stc-catalog .course-card__body { flex: 1 1 auto; min-width: 0; }
+  .stc-catalog .course-card__desc { -webkit-line-clamp: 2; }
+}
+
+/* the design sets the tariff price with -2% letter-spacing */
+.stc-screen .tariff-price { letter-spacing: -0.02em; }
+@media (max-width: 560px) { .stc-screen .tariff-price { font-size: 32px; line-height: 40px; white-space: nowrap; } }

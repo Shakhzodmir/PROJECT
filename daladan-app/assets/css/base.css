@@ -1,0 +1,78 @@
+/* base.css - reset, typography, form-control reset, focus style, theme overrides of the stage (loaded after stage.css). */
+
+/* ---------- reset ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-17);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh);
+  letter-spacing: var(--ls);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; max-width: 100%; }
+svg { flex: none; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; -webkit-appearance: none; appearance: none; }
+input, textarea, select { border: 0; background: none; outline: 0; -webkit-appearance: none; appearance: none; border-radius: 0; }
+input::placeholder, textarea::placeholder { color: var(--text-2); opacity: 1; }
+textarea { resize: none; display: block; }
+input[type="number"] { -moz-appearance: textfield; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+[hidden] { display: none !important; }
+[data-go], [data-toast], [data-demo], [data-back], [data-close] { cursor: pointer; }
+
+/* ---------- focus: keyboard only ---------- */
+:focus { outline: 0; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: inherit; }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; box-shadow: 0 0 0 1px var(--brand); }
+
+/* ---------- hidden scrollbars inside the phone stage ---------- */
+.screen, .scroll, .demo-panel, .hscroll { scrollbar-width: none; -ms-overflow-style: none; }
+.screen::-webkit-scrollbar, .scroll::-webkit-scrollbar, .demo-panel::-webkit-scrollbar, .hscroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* ---------- the phone stage follows the theme (stage.css has fixed colours) ---------- */
+body.demo-phone { background: var(--stage-bg); }
+body.demo-phone #device { background: var(--bg); }
+#statusbar { color: var(--statusbar); }
+#statusbar.light { color: #fff; }
+.demo-backdrop { background: var(--scrim); }
+.demo-panel { color: var(--text); }
+@media (max-width: 500px), (max-height: 520px) { body.demo-phone { background: var(--bg); } }
+
+/* ---------- typography: role classes (size / weight; line-height and letter-spacing come from body) ---------- */
+.h1 { font-size: var(--fs-28); font-weight: var(--fw-bold); }
+.h2 { font-size: var(--fs-24); font-weight: var(--fw-bold); }
+.h3 { font-size: var(--fs-20); font-weight: var(--fw-bold); }
+.body { font-size: var(--fs-17); font-weight: var(--fw-regular); }
+.body-b { font-size: var(--fs-17); font-weight: var(--fw-bold); }
+.small { font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.small-b { font-size: var(--fs-13); font-weight: var(--fw-bold); }
+.tiny { font-size: var(--fs-11); font-weight: var(--fw-regular); }
+.tiny-b { font-size: var(--fs-11); font-weight: var(--fw-bold); }
+.muted { color: var(--text-2); }
+.c-brand { color: var(--brand); }
+.c-danger { color: var(--danger); }
+.c-text { color: var(--text); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- small layout helpers (use instead of inventing per-screen utilities) ---------- */
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.between { justify-content: space-between; }
+.gap-4 { gap: 4px; } .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; }
+.px { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+.hscroll { display: flex; overflow-x: auto; overflow-y: hidden; }

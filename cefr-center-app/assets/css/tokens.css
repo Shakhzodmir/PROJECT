@@ -1,0 +1,83 @@
+/* tokens.css - design tokens of "CEFR center" (numbers come from the Figma dumps; see .work/BUILD_NOTES.md).
+ * Light theme only: the design has no dark set.  stage.css needs --bg, --text and --sheet-bg (defined here). */
+:root {
+  /* ---------- brand ---------- */
+  --brand: #eb7114;            /* primary buttons, switch ON, focus, headline accent */
+  --brand-ui: #ed6726;         /* tab bar active item, chevron chip on the dark "Testni boshlash" pill */
+  --brand-logo: #fe5402;       /* logo orange (splash) */
+  --brand-soft: #fbe3d0;       /* peach secondary button ("Sotib olish") */
+  --brand-tint: #ffedea;       /* avatar background (initials) */
+  --slate: #363e53;            /* logo slate, tab bar inactive (used at 50 %) */
+  --slate-pill: #5e6c91;       /* dark "Testni boshlash" pill */
+  --icon: #465670;             /* line icons (arrow chips, menu icons, chevrons) */
+
+  /* ---------- text ---------- */
+  --text: #1f1f1f;             /* main text, headings */
+  --text-2: #33373d;           /* secondary text, input values, grey-button label */
+  --text-3: #758195;           /* placeholder / hint (14 px inputs) */
+  --text-black: #000000;       /* nav title, sheet title (iOS system text) */
+  --text-on-brand: #ffffff;
+  --link: #1d7afc;             /* text links ("Hammasi", "Add") */
+  --ios-blue: #007aff;         /* nav back chevron */
+
+  /* ---------- surfaces ---------- */
+  --bg: #ffffff;               /* screen background */
+  --surface: #ffffff;          /* cards, inputs */
+  --surface-2: #f1f2f4;        /* grey fills: disabled / grey button, stat + menu cards, ring track */
+  --sheet-bg: #ffffff;         /* bottom sheet / modal panel */
+  --border: #dcdfe3;           /* card / input / divider stroke (1 px) */
+  --hairline: #e2e2e2;         /* tab bar top line */
+  --backdrop: rgba(0, 0, 0, .2);          /* dim behind a sheet */
+  --kbd-bg: #d0d5dc;           /* in-page numpad background (sampled from the frame) */
+  --control-bg: rgba(120, 120, 128, .12); /* segmented control track */
+  --switch-off: rgba(120, 120, 128, .16); /* switch OFF track */
+  --close-bg: #dedede;         /* round close button in sheets */
+  --close-fg: #858585;
+  --grabber: #bebebe;
+  --tabbar-bg: rgba(255, 255, 255, .75);
+
+  /* ---------- semantic ---------- */
+  --success: #22a06b;
+  --warning: #d97008;
+  --danger: #e34935;
+  --tile-green: #c6ff7f;       /* "Test Tanlash" tiles on home */
+  --tile-purple: #c09ff8;
+  --tile-pink: #ffc4dd;
+
+  /* ---------- type ---------- */
+  /* Satoshi is not available as an open font -> Figtree (widths within 1 %), Inter takes over for the glyphs Figtree lacks
+     (Cyrillic and the Uzbek modifier apostrophes U+02BB / U+02BC). */
+  --font: "Figtree", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* SF Pro (nav title, tab labels, segmented control, small pill buttons) -> Inter, same widths. */
+  --font-ui: "Inter", -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* size / line-height pairs of the design (Satoshi) */
+  --fs-xs: 12px;  --lh-xs: 14px;     /* captions, stat labels, ring % */
+  --fs-sm: 14px;  --lh-sm: 20px;     /* small text, 14 px inputs, level label */
+  --fs-md: 16px;  --lh-md: 24px;     /* body, buttons, list rows (Regular 400 / Medium 500) */
+  --fs-lg: 20px;  --lh-lg: 26px;     /* section titles, names, sheet titles (Medium) */
+  --fs-xl: 24px;  --lh-xl: 32px;     /* home headline, tile "Part 1", questions (Medium) */
+  --fs-2xl: 28px; --lh-2xl: 36px;    /* sign-up headings (Medium) */
+  --fs-3xl: 40px; --lh-3xl: 48px;    /* count-down digit, emoji rating */
+
+  /* ---------- radii ---------- */
+  --r-pill: 100px;             /* buttons, inputs, chips */
+  --r-card: 16px;              /* list rows, menu cards */
+  --r-tile: 24px;              /* home tiles */
+  --r-stat: 8px;               /* stat cards, code boxes (idle) */
+  --r-code-on: 12px;           /* code box (focused) */
+  --r-sheet: 10px;             /* sheet top corners */
+
+  /* ---------- spacing / sizes ---------- */
+  --safe-top: 54px;            /* status bar height: every screen reserves it (the stage draws the fake bar) */
+  --pad-x: 16px;               /* screen side padding */
+  --appbar-h: 56px;            /* nav header; it starts 5 px below the status bar */
+  --tabbar-h: 83px;            /* tab bar incl. the 34 px home-indicator zone */
+  --ctl-h: 52px;               /* big button height */
+  --input-h: 48px;
+
+  /* ---------- shadows ---------- */
+  --shadow-sheet: 0 0 100px rgba(0, 0, 0, .05);
+  --shadow-knob: 0 3px 1px rgba(0, 0, 0, .06), 0 3px 8px rgba(0, 0, 0, .15), 0 0 0 1px rgba(0, 0, 0, .04);
+  --shadow-seg: 0 3px 1px rgba(0, 0, 0, .04), 0 3px 8px rgba(0, 0, 0, .12);
+  --shadow-key: 0 1px 0 rgba(0, 0, 0, .35);
+}

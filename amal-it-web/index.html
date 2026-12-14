@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bosh sahifa - Amal IT</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages/index.css">
+</head>
+<body data-page="index" data-header="overlay">
+<div id="site-header"></div>
+<main id="main" class="page">
+  <!-- page content: owned by the page builder (package "home"). Shared pieces: assets/js/ui.js (UI.*), classes in assets/css/components.css -->
+
+  <!-- 1. hero: paints its own background behind the overlay header (body[data-header="overlay"]) -->
+  <section class="s-hero" aria-labelledby="hero-title">
+    <div class="s-hero__inner container">
+      <div class="s-hero__text">
+        <h1 class="s-hero__title" id="hero-title">Amal IT - ishonchli <span class="s-hero__accent">raqamli loyihangiz</span> uchun hamkor</h1>
+        <div class="s-hero__lead">
+          <p>IT-autsorsing kompaniyasi ilovasi va uning maqsadi, jumladan uning xususiyatlari va maqsadli auditoriyasi bilan tanishtiring. IT-autsorsing kompaniyasi ilovasi va uning maqsadi, jumladan uning xususiyatlari va maqsadli auditoriyasi bilan tanishtiring.</p>
+          <a class="btn btn--lg s-hero__btn" href="contact.html"><span class="btn__label">Bog‘lanish</span></a>
+        </div>
+      </div>
+      <img class="s-hero__art" src="assets/img/home/hero-illustration.png" alt="" width="417" height="450">
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- 2. stats card (pulled up over the bottom of the hero) -->
+    <section class="s-stats" aria-label="Raqamlarda Amal IT">
+      <div class="s-stat"><div class="s-stat__num" data-count="56">56</div><p class="s-stat__cap">Muvaffaqiyatli topshirgan ishlarimiz soni</p></div>
+      <div class="s-stat"><div class="s-stat__num" data-count="27">27</div><p class="s-stat__cap">Muvaffaqiyatli topshirgan ishlarimiz soni</p></div>
+      <div class="s-stat"><div class="s-stat__num" data-count="12">12</div><p class="s-stat__cap">Muvaffaqiyatli topshirgan ishlarimiz soni</p></div>
+      <div class="s-stat"><div class="s-stat__num" data-count="5" data-suffix="+">5+</div><p class="s-stat__cap">Muvaffaqiyatli topshirgan ishlarimiz soni</p></div>
+    </section>
+
+    <!-- 3. portfolio: 6 big cards -> portfolio.html -->
+    <section class="s-sec s-port" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="s-port__head">
+        <h2 class="section-title" id="portfolio-title">Portfolio</h2>
+        <p class="s-port__lead">Quyida muvaffaqiyatli bajarilgan so'nggi ishimizni ko'rishingiz mumkin. Yangi texnologiyalar, yangi biznes startaplar va holatlar</p>
+      </div>
+      <div class="s-port__grid" id="port-grid"><!-- 6 cards, rendered by assets/js/pages/index.js --></div>
+      <div class="s-port__more"><a class="btn btn--lg" href="portfolio.html"><span class="btn__label">Barcha Portfoliolarni ko'rish</span></a></div>
+    </section>
+
+    <!-- 4. services: the 4 shared service cards -->
+    <section class="s-sec s-services" id="xizmatlar" aria-labelledby="services-title">
+      <h2 class="section-title" id="services-title">Xizmatlarimiz</h2>
+      <div class="grid grid--2" id="service-grid"><!-- rendered by index.js --></div>
+    </section>
+
+    <!-- 5. technologies accordion -->
+    <section class="s-sec s-tech" id="texnologiyalar" aria-labelledby="tech-title">
+      <h2 class="section-title" id="tech-title">Loyihangizni muammosiz bajarish uchun eng yangi texnologiyalardan foydalanamiz</h2>
+      <div id="tech-acc"><!-- rendered by index.js --></div>
+    </section>
+
+    <!-- 6. advantages (the footer links to index.html#afzaliklar) -->
+    <section class="s-sec s-adv" id="afzaliklar" aria-labelledby="adv-title">
+      <h2 class="section-title" id="adv-title">Bizning afzaliklarimiz</h2>
+      <div class="grid grid--3" id="adv-grid"><!-- rendered by index.js --></div>
+    </section>
+
+    <!-- 7. FAQ accordion -->
+    <section class="s-sec s-faq" id="savollar" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">Tez-tez so'raladigan savollar</h2>
+      <div class="s-faq__box"><div class="s-faq__box" id="faq-acc"><!-- rendered by index.js --></div></div>
+    </section>
+
+    <!-- 8. news: 3 shared news cards -> news-article.html -->
+    <section class="s-sec s-news" id="yangiliklar" aria-labelledby="news-title">
+      <h2 class="section-title" id="news-title">Yangiliklar</h2>
+      <div class="grid grid--3" id="news-grid"><!-- rendered by index.js --></div>
+    </section>
+
+    <!-- 9. clients: 10 logo tiles + counter -->
+    <section class="s-sec s-clients" id="hamkorlar" aria-labelledby="clients-title">
+      <h2 class="section-title" id="clients-title">Bizga ishonch bildirgan kompaniyalar:</h2>
+      <div class="s-clients__body">
+        <ul class="s-clients__grid" id="clients-grid"><!-- 10 tiles, rendered by index.js --></ul>
+        <div class="s-clients__count">
+          <p class="s-clients__num">100+</p>
+          <p class="s-clients__cap">Bizga ishonch bildirgan kompaniyalar:</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. contact block (the same shared block as contact.html) -->
+    <section class="s-sec s-contact" id="aloqa" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Biz bilan bo’glanish</h2>
+      <div id="contact-block"><!-- UI.mountContactBlock, rendered by index.js --></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<div id="overlays"></div>
+<script src="assets/js/routes.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/icons-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages/index.js"></script>
+</body>
+</html>

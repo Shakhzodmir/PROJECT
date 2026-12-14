@@ -1,0 +1,40 @@
+/* about.css - page-only rules of about.html (builder: package "company").
+ * Design (1440 px frame 2:102235): h1 at y=160, hero row (photo 612x436 r16 + text column 612 wide, gap 23, text centred vertically),
+ * 140 px gap, "Foto galereya" (48 SemiBold), 64 px gap, gallery = 4 columns x 294 px (gap 24) of 3 tiles each (heights 400 / 200 / 294, gap 24),
+ * every column is 942 px high, the cards end 91 px above the footer. Below 1440 px everything is fluid: tiles keep their aspect ratio.
+ * Class prefix: .about-  (the shared .page-title / .section-title / .lead come from base.css). */
+#main { padding-bottom: 91px; }
+
+/* ---------- hero row: photo + "Amal IT Group" text ---------- */
+.about-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 612px));    /* 612 + 23 + 612 = 1247 (the design row is 1 px short of the 1248 container) */
+  column-gap: 23px;
+  align-items: center;                                    /* the text column (402 px) is centred next to the 436 px photo */
+}
+.about-hero__photo {
+  width: 100%; height: auto; aspect-ratio: 612 / 436; object-fit: cover;
+  border-radius: var(--r-16); background: var(--tint-20);
+}
+.about-hero__text { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.about-hero__body { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- gallery ---------- */
+.about-gallery-section { margin-top: var(--section-gap); }
+.about-gallery-section .section-title { margin-bottom: var(--title-gap); }
+.about-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.about-gallery__col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.about-gallery__img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--tint-20); }   /* tiles are square-cornered in the design */
+.about-gallery__img--tall { aspect-ratio: 294 / 400; }
+.about-gallery__img--wide { aspect-ratio: 294 / 200; }
+.about-gallery__img--square { aspect-ratio: 1 / 1; }
+
+/* ---------- narrower windows ---------- */
+@media (max-width: 899px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }          /* photo on top, text under it */
+}
+@media (max-width: 767px) { #main { padding-bottom: 56px; } }
+@media (max-width: 699px) {
+  .about-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }   /* 4 columns -> 2 columns of 3 stacked tiles */
+  .about-gallery__col { gap: 16px; }
+}

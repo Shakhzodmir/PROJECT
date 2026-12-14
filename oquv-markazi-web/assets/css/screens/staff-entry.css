@@ -1,0 +1,63 @@
+/* screens/staff-entry.css - styles of package "staff-entry" only (shared pieces live in components.css).
+ * Prefixes: .s-login / .s-stafflogin (staff-login), .s-chat / .s-chat-card (teacher pages), .s-link / .ui-modal--link (link modal).
+ * Numbers come from the Figma dumps: frames 2:83719 (staff-login), 2:68975 / 2:69123 (teacher), 2:69028 (modal) and their 412 px twins. */
+
+/* ================= staff-login (frame 2:83719) ================= */
+/* card 640x480: pad 40/32, title 48, gap 32, form 320 = field 80 + 24 + field 80 + 24 + a 112 block whose button (50) sits at the bottom */
+.s-login__form { gap: 24px; }
+.s-login__actions { display: flex; align-items: flex-end; min-height: 112px; }
+/* the password placeholder here is the plain 16 px word "Parol" (login draws the big "********" instead): undo the shared 39 px rule */
+.auth.s-stafflogin .input--pass:placeholder-shown { padding: 12px 16px; font-size: 16px; line-height: 24px; }
+/* demo hint under the card (outside the design area) */
+.s-login__roles { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.s-login__roles .chip { height: 28px; padding: 0 10px; font: 400 13px/18px var(--font); color: var(--text); }
+.auth-aside b { font-weight: 600; color: var(--text); }
+.s-login__hint-m { display: none; }   /* phone copy of the hint, see the media query below */
+
+/* ================= teacher pages: heading + request cards (frames 2:68975 / 2:69123) ================= */
+.s-chat__title { font: 600 32px/40px var(--font-ui); color: var(--text); }          /* Inter SemiBold 32/40 at y = 100 (the shared .page-head is Roboto 24/32) */
+.s-chat__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 32px; margin-top: 24px; }   /* 2 x 538, gap 32, cards from y = 164 */
+.s-chat-card { display: flex; align-items: flex-end; gap: 16px; min-width: 0; padding: 20px; border-radius: var(--r-lg); background: var(--gray-fill); }   /* 538 x 192 */
+.s-chat-card__info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.s-chat-card__row { font: 400 16px/24px var(--font-ui); color: var(--muted); overflow-wrap: anywhere; }
+.s-chat-card__row b { font-weight: 500; color: var(--text); }
+.s-chat-card__btn { flex: none; min-width: 108px; padding: 0 11px; color: #f5f5f5; box-shadow: none; }   /* 108 x 48: padding 12 incl. the 1 px border, no shadow, label #f5f5f5 */
+.s-chat-card__btn.is-done { background: var(--gray-btn-mobile); border-color: var(--gray-btn-mobile); cursor: default; }   /* history: the same button, gray and inactive */
+.s-chat-card__btn.is-done:hover { background: var(--gray-btn-mobile); }
+.s-chat__empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 0; color: var(--muted); font: 400 16px/24px var(--font-ui); }
+
+/* ================= link modal (frame 2:69028): 640 x 418, padding 40, no X ================= */
+/* title 40..72, label 99.5, input 131.5..179.5, button 332..382, bottom gap 36 */
+.demo-layer.demo-modal.ui-modal--link .demo-panel { padding: 40px 40px 36px; }
+.ui-modal--link .ui-modal-title { margin-bottom: 27px; }
+.s-link { display: flex; flex-direction: column; gap: 153px; }
+
+/* ================= below 1240 px the cards stack in one column (a 2-column card needs ~420 px for the row + button) ================= */
+@media (max-width: 1239px) {
+  .s-chat__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ================= phones (design 412 px frames 2:90601 / 2:90713 / 2:90063) ================= */
+@media (max-width: 900px) {
+  /* teacher pages: heading Roboto SemiBold 20/26 at y = 80, cards from y = 136 (gap 16), card pad 12: text column + a full-width 40 px button underneath */
+  .s-chat__title { font: 600 20px/26px var(--font); }
+  .s-chat__list { gap: 16px; margin-top: 30px; }
+  .s-chat-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 12px; }
+  .s-chat-card__btn { width: 100%; min-width: 0; min-height: 40px; padding: 7px 11px; }
+  /* link modal: padding 16 (card 380 wide on a 412 screen) */
+  .demo-layer.demo-modal.ui-modal--link .demo-panel { padding: 40px 16px 36px; }
+
+  /* staff-login: no photo and no card - logo 48 x 32, the title/fields block from y = 212 and the button pinned to the bottom */
+  .s-stafflogin .auth-side { align-items: stretch; padding: clamp(88px, 23.3vh, 212px) 16px 16px; }
+  .s-stafflogin .auth-logo { left: 16px; top: 12px; }
+  .s-stafflogin .auth-logo img { width: 48px; height: 32px; }
+  .s-stafflogin .auth-stack { display: flex; flex-direction: column; flex: 1 1 auto; max-width: none; }
+  .s-stafflogin .auth-card { flex: 1 1 auto; align-items: stretch; gap: 64px; padding: 0; border: 0; background: none; box-shadow: none; }
+  .s-stafflogin .auth-title { font: 600 24px/32px var(--font); }
+  .s-stafflogin .auth-form { flex: 1 1 auto; max-width: none; }
+  .s-stafflogin .s-login__actions { min-height: 0; margin-top: auto; padding-top: 24px; }
+  .s-stafflogin .auth-stack > .auth-aside { display: none; }                  /* the hint moves into the free space above the pinned button */
+  .s-stafflogin .s-login__hint-m { display: flex; position: static; margin-top: 0; }
+  .s-stafflogin .field__label { font-family: var(--font); color: var(--text); }
+  .s-stafflogin .input { font-family: var(--font); }
+}

@@ -1,0 +1,194 @@
+/* hotel.css - Hotel page (package "hotel"): Figma 2:42691 (light, 1512), sold-out 2:42748, tablet 2:40534 (768), mobile 2:41890 (375), dark twin 2:46383.
+   Class prefix .hd-. Shared pieces (stepper, chip, stars, popover, calendar, guests, modal, toast) come from components.css. */
+body[data-page="hotel"] { --hd-strong: #000; --hd-fade: rgba(248, 248, 248, .9); }
+[data-theme="dark"] body[data-page="hotel"] { --hd-strong: var(--text); --hd-fade: rgba(30, 30, 30, .9); }
+body[data-page="hotel"] .stepper { padding-bottom: 15px; }   /* Figma: the 1 px bottom stroke sits INSIDE the 52 px strip (components.css adds it on top = 53) */
+
+.hd { display: flex; flex-direction: column; max-width: calc(var(--content-w) + var(--page-pad) * 2); margin: 0 auto; padding: 25px var(--page-pad) 0; }
+
+/* ---------- head: stars + kind, title ---------- */
+.hd-head { display: flex; flex-direction: column; }
+.hd-kind { display: flex; align-items: center; gap: 12px; height: 20px; color: var(--muted); font: 400 14px/20px var(--font); }
+.hd-title { margin-top: 12px; color: var(--text); font: 500 32px/40px var(--font); }
+
+/* ---------- gallery: 1 big + 4 tiles, last tile = "83 Photos" ---------- */
+.hd-gal { position: relative; margin-top: 24px; }
+.hd-gallery { display: grid; grid-template-columns: minmax(0, 708fr) minmax(0, 342fr) minmax(0, 342fr); grid-template-rows: 1fr 1fr; gap: 24px; aspect-ratio: 1440 / 478; }
+.hd-tile { position: relative; display: block; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--border); cursor: zoom-in; }
+.hd-tile:first-child { grid-row: 1 / span 2; }
+.hd-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.hd-tile:hover img { transform: scale(1.03); }
+.hd-tile__more { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(0, 0, 0, .5); color: #fff; font: 500 16px/24px var(--font); }
+.hd-tile__more b { font: 500 32px/40px var(--font); }
+.hd-pill { display: none; position: absolute; right: 12px; bottom: 12px; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--r-xs); background: rgba(0, 0, 0, .2); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; font: 400 12px/18px var(--font); pointer-events: none; }
+
+/* ---------- two columns: main (chips, about, rooms) + side (map, dates) ---------- */
+.hd-grid { display: grid; grid-template-columns: minmax(0, 952fr) minmax(0, 464fr); column-gap: 24px; align-items: start; margin-top: 24px; }
+.hd-main, .hd-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.hd-chips { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+.hd-chips::-webkit-scrollbar { display: none; }
+.hd-chips > * { flex: none; }
+.hd .chip { background: #d5f3fa; }   /* Figma dark twin keeps the light chip (components.css uses #173b47 there) */
+.hd button.chip { cursor: pointer; transition: filter .15s; }
+.hd button.chip:hover { filter: brightness(.96); }
+
+/* about card */
+.hd-about { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--r-2xl); background: var(--surface); }
+.hd-h2 { color: var(--hd-strong); font: 500 24px/32px var(--font); }
+.hd-p { color: var(--text); font: 400 16px/24px var(--font); }
+.hd-more { display: flex; flex-direction: column; }
+.hd-more__clip { height: 42px; overflow: hidden; transition: height .28s ease; }
+.hd-more__fade { position: relative; display: flex; align-items: flex-end; margin-top: -20px; padding: 30px 0 20px; background: var(--hd-fade); transition: background .2s ease; }
+.hd-more.is-open .hd-more__fade { background: transparent; }
+.hd-more__btn { color: var(--brand); font: 400 16px/24px var(--font); text-align: left; cursor: pointer; }
+.hd-more__btn:hover { text-decoration: underline; }
+.hd-about hr { height: 0; margin: 0 0 -1px; border: 0; border-top: 1px solid var(--border); }
+.hd-rules { display: flex; flex-direction: column; gap: 12px; }
+.hd-rules__row { display: flex; gap: 36px; }
+.hd-rule { display: flex; gap: 12px; }
+.hd-rule svg { width: 24px; height: 24px; }
+.hd-rule b { display: block; color: var(--hd-strong); font: 500 16px/24px var(--font); }
+.hd-rule span { display: block; margin-top: 4px; color: var(--hd-strong); font: 400 14px/20px var(--font); }
+
+/* ---------- rooms ---------- */
+.hd-rooms { display: flex; flex-direction: column; gap: 16px; }
+.hd-rooms__title { color: var(--hd-strong); font: 500 24px/32px var(--font); }
+.hd-rooms__list { display: flex; flex-direction: column; gap: 16px; }
+.hd-room { position: relative; display: flex; flex-direction: column; padding-top: 24px; border-radius: var(--r-2xl); background: var(--surface); overflow: hidden; }
+.hd-room__media { position: relative; margin: 0 24px; }
+.hd-room__imgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hd-room__img { display: block; height: 157px; min-width: 0; padding: 0; overflow: hidden; border-radius: var(--r-sm); background: var(--border); cursor: zoom-in; }
+.hd-room__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.hd-room__img:hover img { transform: scale(1.04); }
+.hd-room__title { margin: 16px 24px 0; color: var(--hd-strong); font: 500 20px/28px var(--font); }
+.hd-room__chips { display: flex; gap: 16px; margin: 16px 24px 0; overflow-x: auto; scrollbar-width: none; }
+.hd-room__chips::-webkit-scrollbar { display: none; }
+.hd-room__chips > * { flex: none; }
+.hd-room__extra { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 16px; padding: 15px 24px 16px; border-top: 1px solid var(--border); }
+.hd-room__terms { display: flex; flex-direction: column; gap: 12px; min-width: 0; font: 400 14px/20px var(--font); }
+.hd-room__terms div { display: flex; align-items: center; gap: 4px; }
+.hd-room__terms svg { width: 20px; height: 20px; }
+.hd-room__terms .is-ok { color: var(--success); }
+.hd-room__terms .is-ok svg { color: var(--success); }
+.hd-room__terms .is-off { color: var(--muted); }
+.hd-room__terms .is-off svg { color: var(--text-2); }
+.hd-room__buy { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.hd-room__nights { color: var(--text); font: 400 14px/20px var(--font); }
+.hd-book { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 170px; height: 68px; padding: 12px 32px; border-radius: var(--r-sm); background: var(--brand); color: #fff; text-align: center; transition: background .15s ease; }
+.hd-book:hover { background: var(--brand-hover); }
+.hd-book span { font: 400 14px/20px var(--font); white-space: nowrap; }
+.hd-book b { font: 500 16px/24px var(--font); white-space: nowrap; }
+
+/* sold-out notice (Figma 2:42748) */
+.hd-soldout { display: flex; align-items: center; gap: 12px; padding: 24px; border-radius: var(--r-2xl); background: var(--surface); }
+.hd-soldout__ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-md); background: rgba(26, 158, 219, .1); color: var(--brand); }
+.hd-soldout div b { display: block; color: var(--text); font: 500 16px/24px var(--font); }
+.hd-soldout div span { display: block; margin-top: 4px; color: var(--muted); font: 400 14px/20px var(--font); }
+
+/* ---------- side cards: map, dates + guests ---------- */
+.hd-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--r-2xl); background: var(--surface); }
+.hd-map { display: block; width: 100%; height: 251px; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--border); cursor: pointer; }
+.hd-map img { width: 100%; height: 100%; object-fit: cover; }
+.hd-addr { display: flex; gap: 4px; color: var(--hd-strong); font: 400 14px/20px var(--font); }
+.hd-addr svg { width: 24px; height: 24px; color: var(--brand); }
+.hd-field { display: flex; flex-direction: column; justify-content: center; height: 56px; padding: 0 16px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); text-align: left; cursor: pointer; transition: border-color .15s; }
+.hd-field:hover, .hd-field.is-open { border-color: var(--brand); }
+.hd-field small { display: block; color: var(--muted); font: 400 12px/18px var(--font); }
+.hd-field span { display: block; overflow: hidden; color: var(--text); font: 400 16px/24px var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.hd-refresh { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: var(--r-sm); background: var(--soft); color: var(--brand); font: 500 14px/20px var(--font); cursor: pointer; transition: background .15s; }
+.hd-refresh:hover { background: var(--border); }
+.hd-refresh svg { width: 24px; height: 24px; }
+
+/* calendar legend for the sold-out demo days + guests popover */
+.hd-cal .cal__day { position: relative; }
+.hd-cal .cal__day.is-busy::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--danger); }
+.hd-cal .cal__day.is-start::after, .hd-cal .cal__day.is-end::after { background: #fff; }
+.hd-cal .cal__foot { gap: 12px; }
+.hd-cal .cal__foot i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--danger); vertical-align: 1px; }
+
+/* ---------- lightbox + info modals ---------- */
+.hd-lbwrap .demo-panel { background: #0c1017; color: #fff; overflow: hidden; }
+.hd-lb { position: relative; display: flex; flex-direction: column; }
+.hd-lb__close { position: absolute; right: 16px; top: 16px; z-index: 2; background: rgba(255, 255, 255, .92); }
+.hd-lb__stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(72vh, 680px); padding: 24px 72px; }
+.hd-lb__img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: var(--r-md); object-fit: contain; }
+.hd-lb__nav { position: absolute; top: 50%; margin-top: -24px; }
+.hd-lb__nav--prev { left: 16px; }
+.hd-lb__nav--prev svg { transform: rotate(180deg); }
+.hd-lb__nav--next { right: 16px; }
+.hd-lb__bar { display: flex; justify-content: space-between; gap: 16px; padding: 12px 24px 20px; color: rgba(255, 255, 255, .75); font: 400 14px/20px var(--font); }
+.hd-modal { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.hd-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hd-modal__head h2 { font: 700 24px/32px var(--font-head); }
+.hd-modal h3 { margin-bottom: 8px; font: 500 16px/24px var(--font); }
+.hd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font: 400 14px/20px var(--font); }
+.hd-list li { display: flex; align-items: flex-start; gap: 8px; }
+.hd-list svg { width: 20px; height: 20px; margin-top: 0; color: var(--success); }
+.hd-modal__photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hd-modal__photos img { width: 100%; height: 88px; border-radius: var(--r-sm); object-fit: cover; }
+.hd-modal__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.hd-modal__price { font: 500 24px/32px var(--font); color: var(--teal); }
+.hd-modal__price small { display: block; color: var(--muted); font: 400 14px/20px var(--font); }
+.hd-modal .btn { text-decoration: none; }
+
+/* ---------- tablet (Figma 2:40534, 768): one column, map card above the about card, dates card inside the rooms block ---------- */
+@media (max-width: 1099px) {
+  .hd { padding-top: 16px; }
+  .hd-title { margin-top: 16px; font-size: 24px; line-height: 32px; }
+  .hd-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; aspect-ratio: 696 / 232; }
+  .hd-tile { border-radius: var(--r-sm); }
+  .hd-tile:first-child { grid-column: 1 / span 2; }
+  .hd-tile__more { gap: 0; }
+  .hd-tile__more b { font: 500 20px/28px var(--font); }
+  .hd-tile__more span { font: 400 12px/18px var(--font); }
+  .hd-grid { display: flex; flex-direction: column; }
+  .hd-main, .hd-side, .hd-rooms, .hd-rooms__list { display: contents; }
+  .hd-chips { order: 1; }
+  .hd-mapcard { order: 2; margin-top: 24px; }
+  .hd-about { order: 3; margin-top: 24px; }
+  .hd-rooms__title { order: 4; margin-top: 24px; }
+  .hd-datecard { order: 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .hd-datecard .hd-refresh { grid-column: 1 / -1; }
+  .hd-room, .hd-soldout { order: 6; margin-top: 16px; }
+  .hd-addr { min-height: 24px; }
+}
+
+/* ---------- mobile (Figma 2:41890, 375): gallery first (one photo + counter), stacked cards ---------- */
+@media (max-width: 599px) {
+  .hd-gal { order: -1; margin: 0 0 8px; }
+  .hd-gallery { display: flex; gap: 0; height: clamp(190px, 60.3vw, 330px); aspect-ratio: auto; overflow-x: auto; border-radius: var(--r-sm); scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hd-gallery::-webkit-scrollbar { display: none; }
+  .hd-tile, .hd-tile:first-child { flex: 0 0 100%; grid-area: auto; border-radius: 0; scroll-snap-align: start; }
+  .hd-tile__more { display: none; }
+  .hd-pill { display: inline-flex; }
+  .hd-gal .hd-pill { z-index: 1; }
+  .hd-title { margin-top: 8px; font: 500 20px/28px var(--font); }
+  .hd-grid { margin-top: 16px; }
+  .hd-mapcard { padding: 8px; border-radius: var(--r-lg); }
+  .hd-map { height: 160px; }
+  .hd-about { padding: 12px; }
+  .hd-about .hd-h2 { font-size: 20px; line-height: 28px; }
+  .hd-about .hd-p, .hd-more__clip { font: 500 14px/20px var(--font); }
+  .hd-more__clip .hd-p { font: inherit; }
+  .hd-rule b { font: 500 14px/20px var(--font); }
+  .hd-rule span { font: 400 12px/18px var(--font); }
+  .hd-datecard { display: flex; padding: 12px; }
+  .hd-room { padding: 12px 12px 0; border-radius: var(--r-lg); }
+  .hd-room__media { margin: 0; }
+  .hd-room__imgs { display: flex; gap: 0; height: 200px; overflow-x: auto; border-radius: var(--r-sm); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hd-room__imgs::-webkit-scrollbar { display: none; }
+  .hd-room__img { flex: 0 0 100%; height: 100%; border-radius: 0; scroll-snap-align: start; }
+  .hd-room__title { margin: 15px 0 0; }
+  .hd-room__chips { margin: 15px 0 0; }
+  .hd-room__extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 15px 0 0; padding: 15px 0 16px; }
+  .hd-room__terms { gap: 12px; font: 400 12px/18px var(--font); }
+  .hd-room__terms div { align-items: center; }
+  .hd-room__buy { align-items: stretch; }
+  .hd-book { width: 100%; padding: 12px 8px; }
+  .hd-room__nights { align-self: flex-end; font: 400 12px/18px var(--font); }
+  .hd-soldout { padding: 16px; }
+  .hd-list { grid-template-columns: minmax(0, 1fr); }
+  .hd-modal__photos img { height: 64px; }
+  .hd-lb__stage { padding: 16px 12px 8px; height: 56vh; }
+  .hd-lb__nav { top: auto; bottom: 8px; margin: 0; }
+}

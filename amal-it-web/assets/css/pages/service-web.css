@@ -1,0 +1,75 @@
+/* service-web.css - page-only rules of service-web.html (builder: package "services"; class prefix .sw-).
+ * Design frame 2:102275 (1440 px): h1 at y=160, the four blocks start at y = 297 / 881 / 1737 / 2203 with 140 px between them (--section-gap),
+ * the footer starts 67 px under the last block. Pattern: the desktop value from the design first, the smaller one in the media query of the narrow layout.
+ * Shared pieces (not restyled here): .page-title .section-title .grid--3 .advantage-card .btn--lg  (components.css / base.css). */
+#main { padding-bottom: 67px; }
+
+.sw-sections { display: flex; flex-direction: column; gap: var(--section-gap); }
+
+/* ---------- 1. intro: h2 + bullet list + CTA (left, 612) and the photo (right, 612 x 420, bottom-aligned with the button) ---------- */
+.sw-intro { display: flex; align-items: flex-end; gap: var(--grid-gap); }
+.sw-intro__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-24); }
+.sw-intro__cta { display: flex; }
+.sw-intro__photo { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 612 / 420; object-fit: cover; border-radius: var(--r-16); }
+
+/* the Figma text is ONE bulleted list: 20 px / 150 % navy, text indented 30 px, bullet 6 px at x = 12..18 */
+.sw-list { width: 100%; font-size: var(--fs-20); font-weight: 500; line-height: var(--lh-150); color: var(--navy); }
+.sw-list li { position: relative; padding-left: 1.5em; }
+.sw-list li::before { content: ""; position: absolute; left: .595em; top: .655em; width: .31em; height: .31em; border-radius: 50%; background: currentColor; }
+/* Inter 4.x draws the straight apostrophe ~5 px wider than the design's Inter 3.19 at 48 px ("yo'nalishida:" ended 6 px late): pull it back */
+.sw-apos { margin-inline: -.05em -.08em; }
+
+/* ---------- 2 - 4. blocks: h2, 64 px, content ---------- */
+.sw-block { display: flex; flex-direction: column; gap: var(--sp-64); }
+.sw-block--devs { width: 100%; max-width: 1244px; margin-inline: auto; }   /* the designer's developer block is 1244 wide, centred: title and cards start at x = 98 */
+
+/* technologies: 6 tiles 188 x 200, gap 24 (the design shows the same JavaScript logo six times) */
+.sw-tech { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--grid-gap); }
+.sw-tech img { width: 100%; height: auto; aspect-ratio: 188 / 200; object-fit: contain; }
+
+/* developers: 4 cards 293 x 360 (r8). Default = photo only. Variant "hover" (Figma component set 2:102484): 25 % black layer, shadow, name 24 Bold + role 16
+ * in a 16 px padded strip at the bottom. Card 1 shows the variant while no card is hovered (that is how the frame is drawn); hovering any card moves it there.
+ * Touch screens have no hover, so every card shows the strip there. */
+.sw-devs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); }
+.sw-dev { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-8); background: var(--tint); transition: box-shadow .2s var(--ease); }
+.sw-dev__img { width: 100%; height: auto; aspect-ratio: 293 / 360; object-fit: cover; }
+.sw-dev::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .25); opacity: 0; transition: opacity .2s var(--ease); pointer-events: none; }
+.sw-dev__info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 5px; padding: var(--sp-16);
+  opacity: 0; transform: translateY(8px); transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.sw-dev__name { font-size: var(--fs-24); font-weight: 700; line-height: var(--lh-130); color: #fff; overflow-wrap: anywhere; }
+.sw-dev__role { font-size: var(--fs-16); font-weight: 500; line-height: var(--lh-130); color: var(--muted-3); }
+.sw-dev:hover { box-shadow: var(--shadow-dev); }
+.sw-dev:hover::after { opacity: 1; }
+.sw-dev:hover .sw-dev__info { opacity: 1; transform: none; }
+/* card 1 at rest (needs :has(); without it card 1 simply starts like the others) */
+.sw-devs:not(:has(.sw-dev:hover)) .sw-dev:first-child { box-shadow: var(--shadow-dev); }
+.sw-devs:not(:has(.sw-dev:hover)) .sw-dev:first-child::after { opacity: 1; }
+.sw-devs:not(:has(.sw-dev:hover)) .sw-dev:first-child .sw-dev__info { opacity: 1; transform: none; }
+@media (hover: none) {
+  .sw-devs .sw-dev, .sw-devs:not(:has(.sw-dev:hover)) .sw-dev:first-child { box-shadow: none; }
+  .sw-dev::after { opacity: 1; background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, .22) 55%, rgba(0, 0, 0, .1)); }   /* scrim instead of the flat 25 %: the role line stays readable on light photos */
+  .sw-dev__info { opacity: 1; transform: none; }
+}
+
+/* ---------- narrower windows (the design only exists at 1440 px) ---------- */
+@media (max-width: 1099px) {
+  .sw-tech { grid-template-columns: repeat(3, minmax(0, 188px)); justify-content: space-between; row-gap: var(--sp-32); }
+}
+@media (max-width: 899px) {
+  .sw-intro { flex-direction: column; align-items: stretch; gap: var(--sp-32); }
+  .sw-devs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-24); }
+  .sw-block--devs { max-width: none; }
+}
+@media (max-width: 767px) {
+  #main { padding-bottom: 56px; }
+  .sw-block { gap: var(--sp-32); }
+  .sw-list { font-size: var(--fs-18); }
+  .sw-dev__name { font-size: 20px; }
+  .sw-dev__role { font-size: 14px; }
+  .sw-dev__info { padding: 12px; }
+}
+@media (max-width: 599px) {
+  .sw-tech { grid-template-columns: repeat(2, minmax(0, 188px)); }
+}

@@ -1,0 +1,9 @@
+/* contact.css - page-only rules of contact.html (builder: package "company").
+ * Design (1440 px frame 2:102376): h1 at y=160, the light panel (.contact-block, shared) at y=297 / 494 px high, the panel ends 95 px above the footer
+ * (the gap differs per page: 91 services / 95 contact / 67 service-web). Everything else lives in components.css (section 7 contact block, section 6 forms). */
+#main { padding-bottom: 95px; }
+@media (max-width: 767px) { #main { padding-bottom: 56px; } }
+
+/* The shared panel has no side padding: at 1440 px the two columns float in 163 px of free space on each side, but between 900 and ~1000 px they fill the
+ * panel and touch its rounded edges. Keep a 32 px inset there (the desktop look does not change; below 900 px components.css stacks the columns with 20 px). */
+@media (min-width: 900px) { .contact-block { padding-inline: 32px; } }

@@ -1,0 +1,100 @@
+/* product package: product/:id, add-listing, edit-listing.  Screen prefix: pr-
+ * Numbers come from the Figma dumps (frames 2:21221 / 2:24135 / 2:24300 product, 2:21309 / 2:21399 / 2:21495 add, 2:24387 edit). */
+
+/* ============ product/:id ============ */
+.pr-page { padding: 24px var(--pad-x) 50px; }
+.pr-gallery { display: flex; flex-direction: column; gap: 16px; }
+.pr-hero { height: 180px; border-radius: var(--r-16); overflow: hidden; background: var(--surface); }
+.pr-hero img { width: 100%; height: 100%; object-fit: cover; }
+/* shared .thumb.is-active paints its green ring under the photo: draw it above (NEED: components.css) */
+.pr-gallery .thumb.is-active { box-shadow: none; }
+.pr-gallery .thumb.is-active::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--brand); }
+
+.pr-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; color: var(--text-2); line-height: 22px; }
+.pr-meta > span { display: inline-flex; align-items: center; gap: 4px; }
+.pr-meta .pr-views { opacity: .8; }
+
+.pr-info { display: flex; flex-direction: column; gap: 24px; margin-top: 17px; }
+.pr-head { display: flex; flex-direction: column; gap: 16px; }
+.pr-titles { display: flex; flex-direction: column; gap: 8px; }
+.pr-title { font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); line-height: 31px; }
+.pr-loc { display: flex; align-items: center; gap: 3px; color: var(--text-2); line-height: 22px; }
+.pr-loc .ic-box { color: var(--brand); }
+.pr-desc { position: relative; width: 344px; max-width: 100%; color: var(--text-2); line-height: 22px; }
+.pr-desc__p { margin: 0; }
+.pr-desc.is-open .pr-desc__p { cursor: pointer; }
+.pr-desc__gap { display: inline-block; width: 101px; height: 1px; }                /* measuring spacer: keeps room for the "Batafsil" link on line 3 */
+.pr-more { position: absolute; left: 243px; top: 45px; color: var(--brand); font-weight: var(--fw-regular); white-space: nowrap; }
+.pr-desc:not(.is-fit) .pr-more { visibility: hidden; }
+
+.pr-price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 3px; }
+.pr-price { display: flex; flex-direction: column; gap: 8px; }
+.pr-price__lbl { color: var(--text-2); line-height: 22px; }
+.pr-price__val { font-size: var(--fs-24); font-weight: var(--fw-bold); color: var(--text); white-space: nowrap; line-height: 31px; }
+.pr-stock { font-size: var(--fs-13); font-weight: var(--fw-bold); color: var(--brand); white-space: nowrap; line-height: 17px; }
+/* the dark frames draw the price block smaller (20 px, gap 4) than the light one (24 px, gap 8): both kept */
+[data-theme="dark"] .pr-price { gap: 4px; }
+[data-theme="dark"] .pr-price__lbl { color: var(--text); }
+[data-theme="dark"] .pr-price__val { font-size: var(--fs-20); line-height: 26px; }
+
+.pr-seller { display: flex; align-items: center; gap: 8px; width: 100%; height: 60px; padding: 8px; border-radius: 50px; background: var(--surface); text-align: left; }
+.pr-seller img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #d9d9d9; }
+.pr-seller__name { font-weight: var(--fw-bold); color: var(--text); line-height: 22px; }
+
+.pr-similar { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+.pr-similar .h2 { line-height: 31px; }
+.pr-similar__row { display: flex; gap: 8px; margin: 0 calc(var(--pad-x) * -1) -8px; padding: 0 var(--pad-x) 8px; overflow-x: auto; overflow-y: hidden; }   /* the 8 px below keep the card shadow */
+.pr-similar__row::after { content: ''; flex: 0 0 16px; }
+.pr-similar__row.is-drag { cursor: grabbing; }
+
+.pr-cta { padding-bottom: 29px; }                                                    /* 8 + 48 + 29 = 85 px: the home-indicator zone of the frame */
+.pr-cta__price { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.pr-cta__lbl { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); line-height: 17px; }
+.pr-cta__val { font-size: var(--fs-20); font-weight: var(--fw-bold); color: var(--text); white-space: nowrap; line-height: 26px; }
+.pr-call { flex: none; width: 200px; height: 48px; min-height: 48px; padding: 0 16px; }
+
+/* call bottom sheet (UI.sheet with className pr-sheet): 253 px high, the dark frame fills it with the surface colour */
+.pr-sheet .demo-panel { background: var(--bar-bg); }
+[data-theme="dark"] .pr-sheet .sheet__handle { background: #fafafa; }
+.pr-callsheet { display: flex; flex-direction: column; gap: 24px; padding: 16px 0; }
+.pr-callsheet__title { font-size: var(--fs-24); font-weight: var(--fw-bold); text-align: center; color: var(--text); line-height: 31px; }
+.pr-callsheet__row { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.pr-callsheet__lbl { font-size: var(--fs-13); color: var(--text); line-height: 17px; }
+.pr-callsheet__num { font-size: var(--fs-20); font-weight: var(--fw-semibold); color: var(--text); line-height: 26px; }
+.pr-callsheet__row:active { opacity: .7; }
+
+/* ============ add-listing / edit-listing form ============ */
+.pr-form { display: flex; flex-direction: column; gap: 24px; padding: 8px var(--pad-x) 59px; }
+.pr-form .field--16 { gap: 16px; }
+/* the typed text of "Izoh" is 13/17 in the frames (the placeholder 17/22); the box grows with the text, 200 px at least */
+.pr-form .textarea { height: auto; min-height: 200px; resize: none; overflow: hidden; font-size: var(--fs-13); line-height: 17px; }
+.pr-form .textarea::placeholder { font-size: var(--fs-17); line-height: 22px; }
+.pr-in42 { height: 42px; min-height: 42px; padding: 0 16px; }
+.pr-weight { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 16px; border-radius: var(--r-8); background: var(--surface); color: var(--text); }
+.pr-weight input { flex: 1 1 auto; min-width: 0; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.pr-weight .select--inline { flex: none; color: var(--text-2); }
+.pr-weight.is-error { box-shadow: 0 0 0 1px var(--danger); }
+.pr-phone { display: flex; align-items: center; gap: 0; }
+.pr-phone input { flex: 1 1 auto; min-width: 0; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.pr-phone .input__prefix { margin-right: .27em; }
+
+/* the dashed upload tile: Figma dash pattern 5-5 instead of the browser's border (colour comes from the shared .upload) */
+.pr-form .upload { border: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='345' height='80'%3E%3Crect x='.5' y='.5' width='344' height='79' rx='11.5' ry='11.5' fill='none' stroke='%2325b679' stroke-dasharray='5 5'/%3E%3C/svg%3E"); background-size: 100% 100%; background-repeat: no-repeat; }
+.pr-form .upload.is-error { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='345' height='80'%3E%3Crect x='.5' y='.5' width='344' height='79' rx='11.5' ry='11.5' fill='none' stroke='%23ff3737' stroke-dasharray='5 5'/%3E%3C/svg%3E"); }
+
+/* picked photos: main photo (+ hint line) and a row of mini photos with delete buttons */
+.pr-photos { display: flex; flex-direction: column; gap: 16px; }
+.pr-photos__main { display: flex; flex-direction: column; gap: 8px; }
+.pr-pic { position: relative; height: 180px; border-radius: var(--r-16); overflow: hidden; background: var(--surface); outline: 1px solid var(--brand); outline-offset: -1px; }
+[data-theme="dark"] .pr-pic { outline: 0; }
+.pr-pic img { width: 100%; height: 100%; object-fit: cover; }
+.pr-note { display: flex; align-items: center; gap: 4px; min-height: 16px; font-size: var(--fs-11); color: var(--text-2); }
+.pr-note .ic { color: #fed734; }
+[data-theme="dark"] .pr-note .ic { color: var(--warning); }
+.pr-minis { display: flex; gap: 8px; }
+.pr-mini { position: relative; flex: 1 1 0; min-width: 0; height: 80px; border-radius: var(--r-16); overflow: hidden; background: var(--surface); cursor: pointer; }
+.pr-mini img { width: 100%; height: 100%; object-fit: cover; }
+.pr-trash { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; border-radius: 50%; color: #eee; transform: translate(-50%, -50%); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.pr-trash--lg { width: 40px; height: 40px; background: rgba(15, 34, 27, .3); }
+.pr-trash--sm { width: 32px; height: 32px; background: rgba(0, 0, 0, .25); }
+.pr-trash:active { opacity: .7; }

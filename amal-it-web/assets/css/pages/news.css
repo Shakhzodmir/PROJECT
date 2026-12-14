@@ -1,0 +1,5 @@
+/* news.css - page-only rules of news.html (builder: package "content").
+ * The 12 cards are the shared .news-card on the shared .grid--3 (400 px cards, 24 px column gap, 40 px row gap = the design).
+ * In the design the last row ends 91 px above the footer. */
+#main { padding-bottom: 91px; }
+@media (max-width: 767px) { #main { padding-bottom: 56px; } }

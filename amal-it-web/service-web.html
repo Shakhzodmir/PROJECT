@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Veb saytlar - Amal IT</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages/service-web.css">
+</head>
+<body data-page="service-web">
+<div id="site-header"></div>
+<main id="main" class="page">
+  <!-- page content: owned by the page builder (package "services"). Shared pieces: assets/js/ui.js (UI.*), classes in assets/css/components.css -->
+  <div class="container">
+    <h1 class="page-title">Veb saytlar</h1>
+
+    <div class="sw-sections">
+
+      <!-- 1. what we do: list + CTA (-> contact) + photo -->
+      <section class="sw-intro" aria-labelledby="sw-intro-title">
+        <div class="sw-intro__text">
+          <h2 class="section-title" id="sw-intro-title">Xizmati yo<span class="sw-apos">'</span>nalishida:</h2>
+          <ul class="sw-list">
+            <li>Axborot tizimlarini ( ERM, CRM ) ishlab chiqish;</li>
+            <li>Veb - portallar ishlab chiqish;</li>
+            <li>Turli veb- saytlar ( tashrif sayti, katalog sayti, qonunchilik talablariga muvofiq sayti, korporativ sayti va boshqalar) ishlab chiqish;</li>
+            <li>Mobil ilova ishlab chiqish;</li>
+            <li>Internet do'kon ishlab chiqish;</li>
+            <li>Tizimlarning texnik integratsiya ishlari;</li>
+            <li>Telegram bot ishlab chiqish.</li>
+          </ul>
+          <div class="sw-intro__cta" id="sw-cta"><!-- UI.button "Buyutma bering" -> contact.html, rendered by assets/js/pages/service-web.js --></div>
+        </div>
+        <img class="sw-intro__photo" src="assets/img/services/web-development.jpg" width="612" height="420" alt="Monitor va noutbukda veb-sayt ustida ishlash">
+      </section>
+
+      <!-- 2. advantages: the 6 shared .advantage-card (same as on index) -->
+      <section class="sw-block" aria-labelledby="sw-adv-title">
+        <h2 class="section-title" id="sw-adv-title">Bizning afzaliklarimiz</h2>
+        <div class="grid grid--3" id="sw-advantages"><!-- UI.advantageCards(DEMO.data.advantages), rendered by assets/js/pages/service-web.js --></div>
+      </section>
+
+      <!-- 3. technologies: 6 tiles, the design shows the same JavaScript logo six times (kept as designed) -->
+      <section class="sw-block" aria-labelledby="sw-tech-title">
+        <h2 class="section-title" id="sw-tech-title">Biz foydalanadigan texnologiyalar</h2>
+        <ul class="sw-tech">
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+          <li><img src="assets/img/services/tech-javascript.png" width="188" height="200" alt="JavaScript"></li>
+        </ul>
+      </section>
+
+      <!-- 4. developers: 4 photo cards, name + role strip on hover (card 1 shows it at rest, as in the design) -->
+      <section class="sw-block sw-block--devs" aria-labelledby="sw-devs-title">
+        <h2 class="section-title" id="sw-devs-title">Bizning dasturchilar</h2>
+        <div class="sw-devs" id="sw-devs"><!-- 4 .sw-dev cards from the DEVS list of assets/js/pages/service-web.js --></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<div id="overlays"></div>
+<script src="assets/js/routes.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/icons-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages/service-web.js"></script>
+</body>
+</html>

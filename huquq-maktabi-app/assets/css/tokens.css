@@ -1,0 +1,123 @@
+/* tokens.css - design tokens of "Huquq maktabi" (measured from the Figma file).
+ * Light theme on :root; [data-theme="dark"] is INFERRED (the Figma file has no dark frames): it exists so the
+ * shared components obey DEMO.theme.toggle(), nothing more. Screens must use these variables, never raw colours,
+ * unless the design uses a one-off colour (then write the hex in the screen css).
+ * stage.css needs --bg and --sheet-bg. */
+:root {
+  /* ---- font stacks (Satoshi in the design -> Figtree here, measured closest; Inter / Roboto are the design's own) ---- */
+  --font: 'Figtree', 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;      /* text, fields, titles (design: Satoshi) */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;                         /* buttons, profile menu rows (design: Inter) */
+  --font-alt: 'Roboto', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;              /* course descriptions, counters (design: Roboto) */
+
+  /* ---- brand ---- */
+  --brand: #6b4eff;
+  --brand-press: #5b3ff0;
+  --brand-tint: #f6f5ff;          /* selected row / soft fill */
+  --brand-100: #e7e7ff;
+  --brand-200: #d4ccff;
+  --brand-300: #c6c4ff;
+  --on-brand: #ffffff;
+  --link: #1d7afc;
+
+  /* ---- surfaces ---- */
+  --bg: #ffffff;                  /* screen background */
+  --sheet-bg: #ffffff;            /* white content sheet, dialogs, bottom sheets, tab bar */
+  --surface: #f1f2f4;             /* cards, tiles, list cards, stat boxes */
+  --surface-2: #f2f4f5;           /* segmented / pill-tab container */
+  --surface-3: #f2f4f7;           /* round icon bubbles */
+  --field-bg: #ffffff;
+  --overlay: rgba(0, 0, 0, .25);  /* dialog backdrop (leaderboard filter overlay uses #090a0a @ .7) */
+
+  /* ---- text ---- */
+  --text: #090a0a;                /* default: titles, field text */
+  --text-strong: #1b1d20;         /* dialog / card titles */
+  --text-body: #303437;           /* paragraphs, course descriptions */
+  --text-muted: #758195;          /* secondary text, notification excerpt */
+  --text-helper: #6c7072;         /* helper text under fields, inactive pill tab */
+  --text-placeholder: #72777a;
+  --text-disabled: #979c9e;
+  --text-dialog: #333333;
+
+  /* ---- lines ---- */
+  --border: #dcdfe3;              /* cards, FAQ rows, dividers */
+  --border-input: #e3e5e5;        /* text field outline (1px, drawn OUTSIDE the box) */
+  --border-textarea: #d9d9d9;     /* textarea, emoji cards */
+  --border-radio: #cdcfd0;
+  --border-drop: #e4e7ec;         /* dropzone */
+
+  /* ---- semantic ---- */
+  --danger: #ff5247;
+  --success: #22a06b;
+  --success-2: #23c16b;
+  --info: #1677ff;
+  --warning: #ff8f1f;
+  --star: #ffa500;
+
+  /* ---- icons ---- */
+  --icon: #131214;                /* dark line icon */
+  --icon-muted: #667da3;          /* inactive tab icon */
+  --icon-dark: #465670;
+
+  /* ---- buttons ---- */
+  --btn-disabled-bg: #e3e5e5;
+  --btn-disabled-text: #979c9e;
+  --btn-grey: #8490a1;            /* "Yuborish" (advice) disabled look, r8 */
+
+  /* ---- switch ---- */
+  --switch-off: #e3e5e5;
+
+  /* ---- radii ---- */
+  --r-input: 8px;
+  --r-card: 16px;
+  --r-tile: 8px;
+  --r-sheet: 24px;
+  --r-pill: 100px;
+  --r-btn: 48px;
+
+  /* ---- shadows ---- */
+  --sh-tabbar: 0 1px 24px 8px rgba(20, 20, 20, .08), 0 0 1px rgba(20, 20, 20, .08);
+  --sh-tile: 0 0 8px rgba(20, 20, 20, .08), 0 0 1px rgba(20, 20, 20, .04);
+  --sh-fab: 0 3.3px 3.3px rgba(0, 0, 0, .05);
+  --sh-dropdown: 0 2px 4px rgba(0, 0, 0, .12);
+
+  /* ---- misc ---- */
+  --story-ring: linear-gradient(135deg, #6b4eff, #912d94 55%, #259af4);
+  --appbar-h: 120px;              /* purple header incl. 44px for the status bar (the stage draws its own) */
+  --sheet-overlap: 20px;          /* the white sheet starts 20px above the header's bottom edge (y=100) */
+  --tabbar-h: 72px;
+  --safe-bottom: 16px;
+}
+
+/* INFERRED dark theme (not in the design). Keep it cheap: only what the shared components read. */
+[data-theme="dark"] {
+  --bg: #121316;
+  --sheet-bg: #1b1d22;
+  --surface: #25282e;
+  --surface-2: #2a2d34;
+  --surface-3: #2f333b;
+  --field-bg: #1b1d22;
+  --overlay: rgba(0, 0, 0, .6);
+  --text: #f4f5f6;
+  --text-strong: #ffffff;
+  --text-body: #c9ced6;
+  --text-muted: #98a2b3;
+  --text-helper: #98a2b3;
+  --text-placeholder: #7d8591;
+  --text-disabled: #6a7280;
+  --text-dialog: #e6e8ec;
+  --border: #353941;
+  --border-input: #3a3e47;
+  --border-textarea: #3a3e47;
+  --border-radio: #4a4f59;
+  --border-drop: #3a3e47;
+  --brand-tint: #2a2650;
+  --brand-100: #34306a;
+  --icon: #e8eaee;
+  --icon-muted: #8497b8;
+  --icon-dark: #a9b4c7;
+  --btn-disabled-bg: #2f333b;
+  --btn-disabled-text: #6a7280;
+  --switch-off: #3a3e47;
+  --sh-tabbar: 0 1px 24px 8px rgba(0, 0, 0, .35), 0 0 1px rgba(0, 0, 0, .4);
+  --sh-tile: 0 0 8px rgba(0, 0, 0, .35), 0 0 1px rgba(0, 0, 0, .4);
+}

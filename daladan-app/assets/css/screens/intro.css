@@ -1,0 +1,42 @@
+/* intro package: splash + onboarding carousel.  Screen prefix: in-
+ * Frames: splash 2:12753 (dark 2:15932), onboarding slides 2:12785 / 2:13853 / 2:15609 (dark 2:15964 / 2:17032 / 2:18788).
+ * Every colour comes from tokens.css, so the dark twins need no extra rules. */
+
+/* ============ splash ============ */
+.in-splash { position: absolute; inset: 0; cursor: pointer; }
+.in-splash:focus-visible { outline-offset: -4px; }
+/* logo frame 300x77 at y 320 of 852 (= 50 % - 106 px: stays near the optical centre on other heights); art = 3x export of the Figma frame */
+.in-logo { position: absolute; left: 0; right: 0; top: calc(50% - 106px); width: 300px; height: auto; margin: 0 auto; -webkit-user-drag: none; user-select: none; }
+/* loading ring: ELLIPSE 64x64 at y 724 (64 px above the bottom edge); Figma arc inner radius 0.613 (ring 12.4 px);
+ * angular gradient #25b478 -> transparent, starts at 6 o'clock and runs clockwise */
+.in-spinner { position: absolute; left: 0; right: 0; bottom: 64px; display: block; width: 64px; height: 64px; margin: 0 auto; border-radius: 50%;
+  background: conic-gradient(from 180deg, #25b478, rgba(37, 180, 120, 0));
+  -webkit-mask: radial-gradient(circle farthest-side, transparent 19.6px, #000 20px);
+          mask: radial-gradient(circle farthest-side, transparent 19.6px, #000 20px);
+  animation: in-spin 1s linear infinite; }
+@keyframes in-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .in-spinner { animation: none; } }
+
+/* ============ onboarding ============ */
+/* column: 94 px top (status bar zone + 40) | carousel 526 = art 345 + 40 + text 141 | free space (100 px at 852) | dots 10 | 24 | CTA 58 | 40 bottom.
+ * .in-onb is a size container (height = the screen): on a shorter screen the top space shrinks to 24 px and the art shrinks, so the CTA stays on the first screen
+ * (iPhone Safari shows ~660-750 px); at the design height 852 and above nothing changes. */
+.in-onb { container-type: size; height: 100%; }
+.in-page { display: flex; flex-direction: column; height: 100%; padding-top: 94px; }
+@supports (width: 1cqh) { .in-page { padding-top: clamp(24px, calc(100cqh - 758px), 94px); } }
+.in-viewport { position: relative; flex: none; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.in-track { display: flex; transition: transform .4s cubic-bezier(.22, .8, .24, 1); will-change: transform; }
+.in-track.is-drag { transition: none; }
+.in-slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 0 var(--pad-x); }
+.in-art { display: block; width: 100%; max-width: 345px; height: auto; aspect-ratio: 1; pointer-events: none; -webkit-user-drag: none; }
+@supports (width: 1cqh) { .in-art { width: min(100%, 345px, max(120px, calc(100cqh - 361px))); } }   /* 361 = 24 (short-screen top space) + 337 of fixed parts */
+.in-text { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+/* both texts have opacity .78 in the design; the heights are the Figma text boxes (36 / 93 px), the 130 % lines are 36.4 / 93.6 */
+.in-title { width: 100%; height: 36px; font-size: var(--fs-28); font-weight: var(--fw-bold); color: var(--text); opacity: .78; }
+.in-body { width: 100%; height: 93px; font-size: var(--fs-24); font-weight: var(--fw-regular); color: var(--text-2); opacity: .78; }
+.in-bottom { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px var(--pad-x) 40px; }
+.in-dots { display: flex; align-items: center; gap: 4px; height: 10px; }
+.in-dot { position: relative; flex: none; width: 10px; height: 10px; border-radius: 40px; background: var(--surface); transition: width .25s ease, background-color .25s ease; }
+.in-dot::after { content: ''; position: absolute; inset: -9px -2px; }        /* tap area 14 x 28 around the 10 px dot */
+.in-dot[aria-current="true"] { width: 20px; background: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .in-track, .in-dot { transition: none; } }

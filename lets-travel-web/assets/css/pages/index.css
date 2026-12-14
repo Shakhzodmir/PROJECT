@@ -1,0 +1,193 @@
+/* index.css - Home. Figma desktop 2:39313 (1512), tablet 2:39396 (768), mobile 2:41090 (375); dark twins use the same tokens.
+   Own breakpoints for the content: desktop >= 1200, tablet 600-1199, mobile < 600 (header + search switch at 1099/599 in components.css). Prefix ix- */
+
+/* ---------- hero ---------- */
+.ix-hero__inner { display: flex; flex-direction: column; align-items: stretch; }
+.ix-hero__title { margin: 0 0 24px; text-align: center; font: 700 24px/32px var(--font-head); color: #fff; }
+.ix-hero__title span { color: #12a196; }
+.ix-tabs { align-self: center; max-width: 100%; display: flex; gap: 0; padding: 8px; margin-bottom: 16px; border-radius: 12px; background: rgba(0, 0, 0, .2); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); overflow-x: auto; scrollbar-width: none; }
+.ix-tabs::-webkit-scrollbar { display: none; }
+.ix-tab { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: 8px; color: rgba(255, 255, 255, .8); font: 500 14px/20px var(--font); white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.ix-tab img { width: 24px; height: 24px; flex: none; opacity: .8; }
+.ix-tab:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.ix-tab.is-active, .ix-tab.is-active:hover { background: var(--brand); color: #fff; cursor: default; }
+.ix-tab.is-active img { opacity: 1; }
+@media (min-width: 1100px) {
+  .hero-band.ix-hero { padding: 48px var(--page-pad) 48px; }
+  .ix-hero__title { margin-bottom: 48px; font-size: 32px; line-height: 40px; }
+  .ix-tabs { height: 64px; margin-bottom: 32px; }
+  .ix-tab { height: 48px; gap: 8px; padding: 0 24px; font-size: 16px; line-height: 24px; }
+}
+@media (min-width: 600px) and (max-width: 1099px) { .ix-tabs { height: 56px; } }
+@media (max-width: 599px) {
+  .ix-hero__title { margin-bottom: 16px; font: 500 20px/28px var(--font); }
+  .ix-hero__title span { display: block; }
+  .ix-tabs { align-self: stretch; padding: 4px; gap: 0; margin: 0 calc(var(--page-pad) * -1) 16px 0; border-radius: 12px 0 0 12px; }
+  .ix-tab { height: 40px; }
+}
+
+/* ---------- page column + section frame ---------- */
+.ix-page { max-width: calc(var(--content-w) + var(--page-pad) * 2); margin: 0 auto; padding: 24px var(--page-pad) 0; display: flex; flex-direction: column; gap: 48px; }
+.ix-sec { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.ix-title { margin: 0; font: 700 24px/32px var(--font-head); color: var(--text); }
+.ix-sec--head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 16px; }
+.ix-sec--head > .ix-sec__body { grid-column: 1 / -1; grid-row: 2; }
+.ix-old { font: 400 14px/20px var(--font); color: var(--muted); text-decoration: line-through; }
+.ix-now { font: 700 16px/24px var(--font); color: var(--teal); }
+.ix-stretch { color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.ix-stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.ix-stretch:focus-visible { outline: none; }
+.ix-stretch:focus-visible::after { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: inherit; }
+
+.ix-all { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 16px; border-radius: 8px; background: var(--soft); color: var(--brand); font: 500 14px/20px var(--font); white-space: nowrap; cursor: pointer; transition: filter .15s; }
+.ix-all:hover { filter: brightness(.96); }
+.ix-all--lg { height: 56px; width: 100%; }
+
+.ix-badge { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 6px; border-radius: var(--r-xl); font: 500 14px/20px var(--font); white-space: nowrap; }
+.ix-badge--hot { background: #f4f001; color: #1b1b1b; }
+[data-theme="dark"] .ix-badge--hot { color: #101111; }
+
+.ix-chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.ix-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); color: var(--muted); font: 400 12px/18px var(--font); }
+.ix-chip svg { flex: none; color: var(--text-2); }
+.ix-chip--ok, .ix-chip--ok svg { color: var(--success); }
+
+/* ---------- popular destinations ---------- */
+.ix-dest__row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--page-pad) * -1); padding-right: var(--page-pad); }
+.ix-dest__row::-webkit-scrollbar, .ix-tours::-webkit-scrollbar, .ix-cars::-webkit-scrollbar { display: none; }
+.ix-country { position: relative; flex: none; display: block; width: 165px; height: 240px; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.ix-country img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.ix-country:hover img { transform: scale(1.04); }
+.ix-country__name { position: absolute; left: 12px; top: 12px; right: 12px; color: #fff; font: 500 16px/24px var(--font); text-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
+
+/* ---------- bonus banner ---------- */
+.ix-ads { position: relative; display: flex; align-items: center; height: 296px; padding: 0 38px; border-radius: 24px; background: var(--surface); overflow: hidden; }
+.ix-ads__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 348px; }
+.ix-ads__head { display: flex; flex-direction: column; gap: 16px; }
+.ix-ads__title { margin: 0; font: 700 24px/32px var(--font-head); color: var(--text); }
+.ix-ads__head p { margin: 0; font: 400 16px/24px var(--font); color: var(--text); }
+.ix-ads__btn { height: 56px; padding: 12px 16px; background: var(--brand); color: #fff; font-size: 14px; line-height: 20px; }
+.ix-ads__btn:hover { background: var(--brand-hover); }
+.ix-ads__art { position: absolute; right: 10px; top: 43px; width: 356px; height: 249px; transform: scale(.8416); transform-origin: 100% 0; }
+.ix-ads__art-in { position: relative; width: 100%; height: 100%; }
+.ix-ads__art img { position: absolute; left: 70px; top: 0; width: 202px; height: 202px; }
+.ix-ads__shadow { position: absolute; left: 8px; top: 98px; width: 340px; height: 108px; border-radius: 50%; background: var(--border); transform: rotate(-15.05deg); }
+
+/* ---------- hot tours ---------- */
+.ix-city { display: inline-flex; align-items: center; gap: 0; color: var(--brand); font: inherit; cursor: pointer; }
+.ix-city__name { text-decoration: underline; text-underline-offset: 3px; }
+.ix-city svg { flex: none; }
+.ix-tours { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--page-pad) * -1); padding-right: var(--page-pad); }
+.ix-tour { position: relative; flex: none; width: 310px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px; border-radius: 24px; background: var(--surface); overflow: hidden; }
+.ix-tour__photo { display: block; width: 100%; height: 226px; object-fit: cover; border-radius: 24px; }
+.ix-tour__sale { position: absolute; left: 12px; top: 12px; z-index: 2; }
+.ix-tour__left { position: absolute; right: 12px; top: 12px; z-index: 2; }
+.ix-tour__body { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+.ix-tour__title { margin: 0; font: 400 20px/28px var(--font); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ix-tour__place { font: 400 14px/20px var(--font); color: var(--muted); }
+.ix-tour__price { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding-top: 8px; box-shadow: inset 0 1px 0 var(--border); min-height: 52px; }
+.ix-tour__for { font: 400 12px/18px var(--font); color: var(--text); }
+.ix-tour__sum { display: flex; flex-direction: column; align-items: flex-end; }
+.ix-tour__sum .ix-old { font-size: 12px; line-height: 18px; }
+
+/* ---------- excursions ---------- */
+.ix-exc__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ix-exc__col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ix-ecard { position: relative; display: flex; flex-direction: column; border-radius: 12px; background: var(--surface); overflow: hidden; }
+.ix-ecard__img { display: block; width: 100%; object-fit: cover; border-radius: 12px; }
+.ix-ecard__body { display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 12px; }
+.ix-ecard__title { margin: 0; font: 400 14px/20px var(--font); color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ix-ecard__price { display: flex; flex-direction: column; }
+.ix-ecard__price .ix-old { font-size: 12px; line-height: 18px; }
+.ix-ecard__price .ix-now { font-size: 14px; line-height: 20px; }
+.ix-ecard--tashkent, .ix-ecard--khiva { height: 177px; }
+.ix-ecard--tashkent .ix-ecard__img, .ix-ecard--khiva .ix-ecard__img { height: 75px; }
+.ix-ecard--samarkand { height: 366px; }
+.ix-ecard--samarkand .ix-ecard__img { height: 264px; }
+.ix-ecard--bukhara { height: 302px; }
+.ix-ecard--bukhara .ix-ecard__img { height: 200px; }
+
+/* ---------- rent a car ---------- */
+.ix-cars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 26px; }
+.ix-car { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; border-radius: 24px; background: var(--surface); overflow: hidden; }
+.ix-car__photo { display: block; width: 100%; height: 240px; object-fit: cover; border-radius: 24px; }
+.ix-car__sale { position: absolute; left: 12px; top: 12px; z-index: 2; }
+.ix-car__body { display: flex; flex-direction: column; gap: 12px; padding: 0 12px 12px; }
+.ix-car__title { margin: 0; display: flex; align-items: center; gap: 8px; font: 400 14px/20px var(--font); color: var(--text); }
+.ix-car__title > .ix-stretch { font: 400 16px/24px var(--font); }
+.ix-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--text); }
+.ix-car__price { display: flex; flex-direction: column; padding-top: 8px; box-shadow: inset 0 1px 0 var(--border); }
+.ix-car__price .ix-old { font-size: 14px; line-height: 20px; }
+.ix-car__price .ix-now { font-size: 16px; line-height: 24px; }
+
+/* ---------- desktop: >= 1200 ---------- */
+@media (min-width: 1200px) {
+  .ix-page { padding-top: 104px; }
+  .ix-page > .ix-exc { margin-top: -4px; }
+  .ix-title { font-size: 32px; line-height: 40px; }
+  .ix-dest__row { gap: 24px; margin-right: 0; padding-right: 0; overflow: visible; }
+  .ix-country { flex: 1 1 0; width: auto; height: 390px; border-radius: 24px; }
+  .ix-country__name { left: 24px; top: 24px; right: 24px; font: 600 24px/32px var(--font-head); text-shadow: none; }
+  .ix-ads { height: 250px; }
+  .ix-ads__text { width: 743px; }
+  .ix-ads__title { font-size: 32px; line-height: 40px; }
+  .ix-ads__art { right: 58px; top: 1px; transform: none; }
+  .ix-tours { margin-right: 0; padding-right: 0; overflow: visible; }
+  .ix-tour { flex: 1 1 0; width: auto; min-width: 0; }
+  .ix-tour__sum .ix-now { font-size: 20px; line-height: 28px; }
+  .ix-tour__sum .ix-old { font-size: 14px; line-height: 20px; }
+  .ix-tour__price { min-height: 56px; }
+  .ix-exc__grid { gap: 24px; }
+  .ix-exc__col { gap: 24px; }
+  .ix-ecard { border-radius: 24px; }
+  .ix-ecard__img { border-radius: 24px; }
+  .ix-ecard__body { padding: 16px 16px 20px; }
+  .ix-ecard__title { font-size: 20px; line-height: 28px; display: block; white-space: nowrap; text-overflow: ellipsis; }
+  .ix-ecard__price .ix-old { font-size: 14px; line-height: 20px; }
+  .ix-ecard__price .ix-now { font-size: 16px; line-height: 24px; }
+  .ix-ecard--tashkent, .ix-ecard--khiva { height: 300px; }
+  .ix-ecard--tashkent .ix-ecard__img, .ix-ecard--khiva .ix-ecard__img { height: 188px; }
+  .ix-ecard--samarkand { height: 624px; }
+  .ix-ecard--samarkand .ix-ecard__img { height: 512px; }
+  .ix-ecard--bukhara { height: 544px; }
+  .ix-ecard--bukhara .ix-ecard__img { height: 432px; }
+  .ix-cars { gap: 24px; }
+  .ix-car { flex-direction: row; gap: 16px; height: 226px; }
+  .ix-car__photo { flex: none; width: 250px; height: 226px; }
+  .ix-car__body { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 11px 16px 11px 0; }
+  .ix-car__title { gap: 12px; font-size: 16px; line-height: 24px; }
+  .ix-car__title > .ix-stretch { font: 400 20px/28px var(--font); }
+  .ix-car__price .ix-now { font-size: 20px; line-height: 28px; }
+}
+
+/* ---------- mobile: < 600 ---------- */
+@media (max-width: 599px) {
+  .ix-page { gap: 40px; }
+  .ix-title { font: 700 20px/28px var(--font); }
+  .ix-sec { gap: 16px; }
+  .ix-sec--head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ix-sec--head > .ix-all { grid-row: 3; grid-column: 1; width: 100%; height: 56px; }
+  .ix-dest__row { gap: 8px; }
+  .ix-country { width: 104px; height: 150px; border-radius: 8px; }
+  .ix-country__name { left: 6px; top: 6px; right: 6px; font: 400 12px/18px var(--font); }
+  .ix-ads { flex-direction: column; align-items: stretch; height: auto; padding: 0 0 8px; border-radius: 16px; gap: 0; }
+  .ix-ads__art { position: relative; right: auto; top: auto; align-self: center; flex: none; width: 202px; height: 141px; transform: none; }
+  .ix-ads__art-in { width: 356px; height: 249px; transform: scale(.5674); transform-origin: 0 0; }
+  .ix-ads__text { width: auto; padding: 8px; gap: 16px; }
+  .ix-ads__btn { width: 100%; }
+  .ix-tours { gap: 8px; }
+  .ix-tour { width: 315px; border-radius: 12px; }
+  .ix-tour__photo { border-radius: 12px; }
+  .ix-tour__sale, .ix-tour__left { top: 8px; }
+  .ix-tour__sale { left: 8px; }
+  .ix-tour__left { right: 8px; }
+  .ix-exc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ix-exc__col { display: contents; }
+  .ix-ecard, .ix-ecard--tashkent, .ix-ecard--khiva, .ix-ecard--samarkand, .ix-ecard--bukhara { height: auto; min-height: 214px; }
+  .ix-ecard .ix-ecard__img { height: 120px !important; }
+  .ix-ecard__title { font-size: 12px; line-height: 18px; }
+  .ix-exc__col .ix-all--lg { grid-column: 1 / -1; }
+  .ix-cars { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--page-pad) * -1); padding-right: var(--page-pad); }
+  .ix-car { flex: none; width: 315px; border-radius: 12px; }
+  .ix-car__photo { border-radius: 12px; }
+}

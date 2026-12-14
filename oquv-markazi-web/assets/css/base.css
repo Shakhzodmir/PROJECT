@@ -1,0 +1,34 @@
+/* base.css - reset + typography. Tokens come from tokens.css. */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 16px/24px var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+::selection { background: rgba(29, 122, 252, .22); }
+
+/* headings used by the design (Roboto SemiBold) */
+.h-page   { font: 600 28px/36px var(--font); }          /* "Mening kurslarim" */
+.h-section { font: 600 24px/32px var(--font); }          /* "Yaqinda qo'shilgan kurslar", modal titles */
+.h-hero   { font: 600 40px/48px var(--font); }          /* index section titles */
+.t-small  { font: 400 14px/20px var(--font); }
+.t-muted  { color: var(--muted); }
+.t-center { text-align: center; }
+
+/* page containers */
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* responsive helpers: "md" = the 900px hamburger breakpoint */
+@media (min-width: 901px) { .only-md { display: none !important; } }
+@media (max-width: 900px) { .hide-md { display: none !important; } }

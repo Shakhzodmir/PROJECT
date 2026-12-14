@@ -1,0 +1,7 @@
+/* screens/start.css - styles of package "start" (device-home, splash, signup, signup-code, signup-profile).
+ * Prefix every class with the screen name: su- signup, sc- signup-code, sp- signup-profile, sl- splash, dh- device-home. */
+
+/* ----- su- : signup (foundation reference screen) ----- */
+.su-main { padding-top: 62px; }                              /* title block starts at y=116 = 54 (safe top) + 62 */
+.su-field { margin-top: 24px; padding: 0 var(--pad-x); }     /* phone field at y=244 */
+.su-cta { flex: none; padding: 0 var(--pad-x) 14px; }        /* CTA sits 14 px above the keypad (y=495..547, keypad from y=561) */

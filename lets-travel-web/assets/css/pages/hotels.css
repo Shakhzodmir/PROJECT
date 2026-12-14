@@ -1,0 +1,68 @@
+/* hotels.css - reference screen (package "home", Figma frame 2:42485 list / 2:42587 grid). Shared pieces (hotel card, seg, checkbox, search) are in components.css */
+.hotels { display: grid; grid-template-columns: 342px minmax(0, 1fr); column-gap: 24px; align-items: start; max-width: calc(var(--content-w) + var(--page-pad) * 2); margin: 0 auto; padding: 24px var(--page-pad) 0; }
+.hotels__aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hotels__title { font: 700 24px/32px var(--font-head); color: var(--text); }
+.hotels__main { min-width: 0; }
+
+/* filter panel */
+.filter { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); }
+.filter__group { display: flex; flex-direction: column; gap: 12px; }
+.filter__group--price, .filter__group--cancel { gap: 16px; }
+.filter > .divider { margin-top: -1px; }   /* Figma: 15px from the last row to the divider */
+.filter__title { font: 500 20px/28px var(--font); color: var(--text); }
+.filter__rows { display: flex; flex-direction: column; gap: 16px; }
+.filter__actions { display: flex; gap: 16px; }
+.filter__actions .btn { flex: 1 1 0; padding: 0; font-size: 14px; line-height: 20px; }
+.price-inputs { display: flex; gap: 8px; }
+.price-input { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; border-radius: var(--r-sm); background: var(--surface-2); font: 400 14px/20px var(--font); cursor: text; }
+.price-input span { flex: none; color: var(--muted); }
+.price-input input { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: 400 14px/20px var(--font); }
+.price-input input:focus { outline: 0; }
+.range { position: relative; height: 21px; }
+.range__track { position: absolute; left: 0; right: 0; top: 8.5px; height: 4px; border-radius: 2px; background: var(--border); }
+.range__fill { position: absolute; top: 8.5px; height: 4px; background: var(--brand); }
+.range input { position: absolute; left: 0; top: 0; width: 100%; height: 21px; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.range input::-webkit-slider-runnable-track { -webkit-appearance: none; height: 21px; background: transparent; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; pointer-events: auto; width: 21px; height: 21px; border: 0; border-radius: 50%; background: var(--brand); cursor: grab; }
+.range input::-moz-range-track { height: 21px; background: transparent; }
+.range input::-moz-range-thumb { pointer-events: auto; width: 21px; height: 21px; border: 0; border-radius: 50%; background: var(--brand); cursor: grab; }
+.range input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* toolbar: count, sort, view toggle */
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; margin-bottom: 24px; }
+.toolbar__left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.toolbar__count { white-space: nowrap; }
+.sort-btn { display: inline-flex; align-items: center; color: var(--brand); font: 400 16px/24px var(--font); white-space: nowrap; }
+.filter-open { display: none; }
+
+/* list / grid */
+.list { display: flex; flex-direction: column; gap: 24px; padding-right: 3px; }   /* Figma: list cards are 1071 wide inside the 1074 column */
+.list--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-right: 0; }
+.list--grid > .hotel-card { height: auto; }
+.empty { align-items: center; text-align: center; padding: 48px 24px; }
+.empty h3 { font: 500 20px/28px var(--font); }
+.empty p { color: var(--muted); }
+
+/* tablet + mobile. Figma tablet: ONE 48 px toolbar row (count, sort, view toggle) and no filters at all; the "Фильтр" button
+   (opens the filter sheet) is our addition, so the toolbar becomes a 2x2 grid: count | filter button / sort | view toggle. */
+@media (max-width: 1099px) {
+  .list { padding-right: 0; gap: 32px; }   /* Figma tablet: 32 px between list cards */
+  .list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .hotels { display: block; padding-top: 16px; }
+  .hotels__aside { display: none; }
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; height: auto; margin-bottom: 24px; font: 400 14px/20px var(--font); }
+  .toolbar__left { display: contents; }
+  .toolbar__count { grid-area: 1 / 1; }
+  .filter-open { display: inline-flex; grid-area: 1 / 2; justify-self: end; }
+  .sort-btn { grid-area: 2 / 1; justify-self: start; font: 400 14px/20px var(--font); }
+  .seg { grid-area: 2 / 2; }
+}
+/* Figma mobile: toolbar = one 12 px row, one card per row (the tablet / mobile card itself is styled in components.css, so every page that uses UI.hotelCard gets it) */
+@media (max-width: 599px) {
+  .hotels { padding-top: 16px; }
+  .seg { display: none; }
+  .toolbar { font: 400 12px/18px var(--font); }
+  .sort-btn { grid-column: 1 / -1; font: 400 12px/18px var(--font); }
+  .sort-btn svg { width: 16px; height: 16px; }
+  .list--grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

@@ -1,0 +1,28 @@
+/* portfolio.css - page-only rules of portfolio.html (builder: package "content").
+ * Design (1440 px): h1 at y=160, tab strip 64 px below (35 px high), 40 px, then 7 rows of 3 cards (400x332: cover 400x285 r8, 16 px, title 24 px),
+ * 24 px between columns, 40 px between rows; the last row ends 91 px above the footer. The grid sits on the container (x=96); the Figma frame starts at x=87
+ * (a 9 px misalignment of the designer, not copied). The tabs are the shared .tabs / .tab (components.css), the grid the shared .grid--3. */
+#main { padding-bottom: 91px; }
+
+.portfolio-tabs { margin-bottom: var(--row-gap); }
+
+.portfolio-card {
+  display: flex; flex-direction: column; gap: 16px; width: 100%; padding: 0; text-align: left; color: inherit;
+  transition: transform .2s var(--ease);
+}
+.portfolio-card__img {
+  width: 100%; height: auto; aspect-ratio: 400 / 285; object-fit: cover;
+  border-radius: var(--r-8); background: var(--tint);
+  transition: box-shadow .2s var(--ease);
+}
+.portfolio-card__title { font-size: var(--fs-24); font-weight: 600; line-height: var(--lh-130); color: var(--ink); transition: color var(--t-fast) ease; }
+.portfolio-card:hover { transform: translateY(-3px); }
+.portfolio-card:hover .portfolio-card__img { box-shadow: var(--shadow-hover); }
+.portfolio-card:hover .portfolio-card__title { color: var(--blue); }
+
+@media (max-width: 767px) {
+  #main { padding-bottom: 56px; }
+  .portfolio-tabs { margin-bottom: 24px; }
+  .portfolio-tabs .tabs { gap: 8px 20px; }
+  .portfolio-tabs .tab { font-size: 20px; }
+}
